@@ -14,6 +14,7 @@ object Constants {
     // -------------------------------------------------------------------------
 
     const val THEME_PREF_KEY = "select_theme"
+    const val DYNAMIC_COLOR_PREF_KEY = "dynamic_color"
 
     // -------------------------------------------------------------------------
     // Preferences keys — selector

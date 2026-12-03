@@ -1,5 +1,6 @@
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <Preference
         android:icon="@drawable/header_appearance"
@@ -17,4 +18,14 @@
         app:iconSpaceReserved="false"
         app:layout="@layout/preference_material_single"
         app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="dynamic_color"
+        android:summary="@string/pref_dynamic_color_summary"
+        android:title="@string/pref_dynamic_color"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false"
+        app:layout="@layout/preference_material_bottom"
+        tools:widgetLayout="@layout/preference_material_switch" />
 </androidx.preference.PreferenceScreen>
