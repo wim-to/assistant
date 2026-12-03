@@ -83,6 +83,8 @@
     <!--appearance-->
 
     <string name="pref_theme">Тема</string>
+    <string name="pref_dynamic_color">Динамические цвета</string>
+    <string name="pref_dynamic_color_summary">Использовать цвета обоев</string>
 
     <!--selector-->
 

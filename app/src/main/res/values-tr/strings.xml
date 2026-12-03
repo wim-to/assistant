@@ -83,6 +83,8 @@
     <!--appearance-->
 
     <string name="pref_theme">Tema</string>
+    <string name="pref_dynamic_color">Dinamik renk</string>
+    <string name="pref_dynamic_color_summary">Duvar kağıdınızın renklerini kullanın</string>
 
     <!--selector-->
 
