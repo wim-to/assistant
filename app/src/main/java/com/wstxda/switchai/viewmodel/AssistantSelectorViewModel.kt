@@ -127,7 +127,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
             AssistantSearch.filter(visibleAssistants, searchQuery)
                 .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
         } else {
-            buildCategorizedList(visibleAssistants)
+            buildCategorizedList(foldModes(visibleAssistants))
         }
         _assistantItems.value = items
         _emptyState.value = when {
@@ -142,7 +142,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
         pinnedAssistantKeys = if (isCurrentlyPinned) {
             pinnedAssistantKeys - assistantKey
         } else {
-            insertPin(pinnedAssistantKeys, assistantKey)
+            pinnedAssistantKeys + assistantKey
         }
         visibleAssistants = visibleAssistants.map { item ->
             if (item.key == assistantKey) item.copy(isPinned = !isCurrentlyPinned) else item
@@ -152,9 +152,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     }
 
     fun updatePinnedAssistantsOrder(newOrder: List<AssistantItem>) {
-        // A grouped row moves together with the modes shown on it.
-        val dragged = newOrder.flatMap { item -> listOf(item.key) + item.modes.map { it.key } }
-        val reordered = AssistantSearch.mergeOrder(pinnedAssistantKeys, dragged)
+        val reordered = AssistantSearch.mergeOrder(pinnedAssistantKeys, newOrder.map { it.key })
         if (reordered == pinnedAssistantKeys) return
         pinnedAssistantKeys = reordered
         publish()
@@ -162,42 +160,21 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     }
 
     /**
-     * Adds [key] to the pins. A mode of an app that is pinned goes right after that app and its
-     * pinned modes, so the picker and the widget show them together; anything else goes last.
+     * Puts each mode on its app's row as a round button, such as New chat on Claude's row,
+     * wherever the app is listed. A mode whose app isn't listed keeps a row of its own.
      */
-    private fun insertPin(pins: List<String>, key: String): List<String> {
-        val app = AssistantsMap.assistantMode[key]?.first ?: return pins + key
-        val appIndex = pins.indexOf(app)
-        if (appIndex < 0) return pins + key
-        var end = appIndex + 1
-        while (end < pins.size && AssistantsMap.assistantMode[pins[end]]?.first == app) end++
-        return pins.subList(0, end) + key + pins.subList(end, pins.size)
-    }
-
-    /**
-     * Folds each run of an app and its modes that sit next to each other into one row: the app,
-     * with the modes as round buttons. Modes without their app beside them stay rows of their own.
-     */
-    private fun groupModes(items: List<AssistantItem>): List<AssistantItem> {
-        fun appOf(item: AssistantItem) = AssistantsMap.assistantMode[item.key]?.first ?: item.key
-        val result = mutableListOf<AssistantItem>()
-        var index = 0
-        while (index < items.size) {
-            val app = appOf(items[index])
-            var end = index
-            while (end < items.size && appOf(items[end]) == app) end++
-            val run = items.subList(index, end)
-            val base = run.find { it.key == app }
-            val modes = run.filter { it.key != app && it.badgeRes != null }
-            if (base != null && modes.isNotEmpty()) {
-                result += base.copy(modes = modes)
-                result += run.filter { it.key != app && it.badgeRes == null }
-            } else {
-                result += run
-            }
-            index = end
+    private fun foldModes(items: List<AssistantItem>): List<AssistantItem> {
+        val byKey = items.associateBy { it.key }
+        fun appOf(item: AssistantItem) = AssistantsMap.assistantMode[item.key]?.first
+            ?.takeIf { app -> byKey[app]?.isInstalled == item.isInstalled }
+        val modesByApp = items.filter { appOf(it) != null && it.badgeRes != null }
+            .groupBy { appOf(it)!! }
+        val folded = modesByApp.values.flatten().map { it.key }.toSet()
+        return items.filterNot { it.key in folded }.map { item ->
+            modesByApp[item.key]?.let { modes ->
+                item.copy(modes = modes.sortedBy { it.mode.orEmpty().lowercase() })
+            } ?: item
         }
-        return result
     }
 
     private fun savePinnedAssistantsOrder() {
@@ -261,16 +238,16 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
             val pinnedAssistants = installedAssistants.filter { it.isPinned }
             val otherItems = installedAssistants.filterNot { it.isPinned }
 
-            val pinnedItems = groupModes(
+            val pinnedItems =
                 pinnedAssistantKeys.mapNotNull { key -> pinnedAssistants.find { it.key == key } }
-            ).map { AssistantSelectorRecyclerView.AssistantSelector(it) }
+                    .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
 
 
             if (pinnedItems.isNotEmpty()) {
                 add(
                     AssistantSelectorRecyclerView.CategoryHeader(
                         title = context.getString(R.string.selector_category_pin),
-                        count = pinnedAssistants.size
+                        count = pinnedItems.size
                     )
                 )
                 val tipDismissed = assistantStatePreferences.getBoolean(
@@ -288,7 +265,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                         count = otherItems.size
                     )
                 )
-                val sortedOthers = groupModes(otherItems.sortedWith(nameComparator))
+                val sortedOthers = otherItems.sortedWith(nameComparator)
                     .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
                 addAll(sortedOthers)
             }

@@ -1,18 +1,22 @@
 package com.wstxda.switchai.widget.utils
 
 import android.content.Context
+import androidx.core.content.edit
 import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
 
 /**
- * The assistants the widget shows. They are the pinned assistants, so the widget, the picker
- * and the "Widget assistants" setting all share one ordered list.
+ * The assistants the widget shows. The widget has its own ordered list, set in the widget's
+ * settings, apart from the picker's pinned assistants. Until it is set, it starts from the pins.
  */
 object WidgetAssistants {
 
     const val FALLBACK_DEFAULT = "chatgpt_assistant"
     private val INITIAL_PINS = listOf("instinct_assistant")
+
+    /** How many modes of the main assistant can show as round buttons on its button. */
+    const val MAX_FOLDED_MODES = 2
 
     fun defaultAssistant(context: Context): String {
         val selected = PreferenceHelper(context).getString(
@@ -31,9 +35,37 @@ object WidgetAssistants {
         return keys.filter { it in AssistantsMap.assistantActivity }.distinct()
     }
 
-    /** Pinned assistants without the default one, which already has the big button. */
+    /** The widget's assistants in order, the default assistant included where the user put it. */
+    fun widgetList(context: Context): List<String> {
+        val prefs = context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
+        val stored = prefs.getString(Constants.WIDGET_ASSISTANTS_KEY, null)
+            ?: return pinned(context)
+        return stored.split(',').filter { it in AssistantsMap.assistantActivity }.distinct()
+    }
+
+    fun setWidgetList(context: Context, keys: List<String>) {
+        context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit {
+            putString(Constants.WIDGET_ASSISTANTS_KEY, keys.distinct().joinToString(","))
+        }
+        AssistantWidgetUpdater.updateAllWidgets(context)
+    }
+
+    /** The widget's assistants without the default one, which already has the big button. */
     fun shortcuts(context: Context): List<String> {
         val default = defaultAssistant(context)
-        return pinned(context).filterNot { it == default }
+        return widgetList(context).filterNot { it == default }
+    }
+
+    /**
+     * Modes of [default] placed right next to it in [list], such as Claude New chat just after
+     * Claude. They show as round buttons on the main button instead of as pins of their own.
+     */
+    fun foldedModes(default: String, list: List<String>): List<String> {
+        val index = list.indexOf(default)
+        if (index < 0) return emptyList()
+        fun isMode(key: String) = AssistantsMap.assistantMode[key]?.first == default
+        val after = list.drop(index + 1).takeWhile(::isMode)
+        val before = list.take(index).takeLastWhile(::isMode)
+        return (after + before).take(MAX_FOLDED_MODES)
     }
 }

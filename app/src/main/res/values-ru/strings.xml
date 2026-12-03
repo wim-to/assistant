@@ -188,4 +188,10 @@
     <string name="widget_open_assistant">Открыть %1$s</string>
     <string name="widget_add_assistants">Добавить</string>
     <string name="widget_instinct_subtitle">Чат в WhatsApp</string>
+    <string name="widget_settings_title">Виджет</string>
+    <string name="widget_settings_summary">Выберите ассистентов виджета и их порядок</string>
+    <string name="widget_settings_hint">Отмеченные ассистенты показываются в виджете в этом порядке. Ассистент по умолчанию — большая кнопка. Поставьте его режимы сразу после него, например Claude Новый чат после Claude, и они появятся на ней круглыми кнопками.</string>
+    <string name="widget_settings_main_button">Главная кнопка</string>
+    <string name="widget_settings_on_main_button">Круглая кнопка на главной кнопке</string>
+    <string name="widget_settings_drag">Перетащите, чтобы переместить %1$s</string>
 </resources>

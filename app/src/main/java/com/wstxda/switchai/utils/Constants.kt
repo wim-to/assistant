@@ -81,6 +81,9 @@ object Constants {
 
     /** Category keys for AssistantSelectorBottomSheet. */
     const val CAT_PINNED_ASSISTANTS_KEY = "pinned_assistants"
+
+    /** The widget's own ordered assistants, apart from the picker's pins. */
+    const val WIDGET_ASSISTANTS_KEY = "widget_assistants"
     const val CAT_RECENTLY_USED_ASSISTANTS_KEY = "recently_used_assistants"
 
     /** Persistence key for the reorder tip dismissal state. */

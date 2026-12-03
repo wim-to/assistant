@@ -128,4 +128,10 @@
     <string name="widget_open_assistant">%1$s openen</string>
     <string name="widget_add_assistants">Toevoegen</string>
     <string name="widget_instinct_subtitle">WhatsApp-chat</string>
+    <string name="widget_settings_title">Widget</string>
+    <string name="widget_settings_summary">Kies de assistenten van de widget en hun volgorde</string>
+    <string name="widget_settings_hint">Aangevinkte assistenten staan in de widget, in deze volgorde. Je standaardassistent is de grote knop. Zet de modi ervan er direct na, zoals Claude Nieuwe chat na Claude, dan verschijnen ze als ronde knoppen op die knop.</string>
+    <string name="widget_settings_main_button">Hoofdknop</string>
+    <string name="widget_settings_on_main_button">Ronde knop op de hoofdknop</string>
+    <string name="widget_settings_drag">Sleep om %1$s te verplaatsen</string>
 </resources>

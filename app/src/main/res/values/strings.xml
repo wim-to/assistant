@@ -194,4 +194,10 @@
 
     <string name="assistant_open_error">Failed to open assistant</string>
     <string name="assistant_application_not_found">App not found. Install it first.</string>
+    <string name="widget_settings_title">Widget</string>
+    <string name="widget_settings_summary">Choose the widget\'s assistants and their order</string>
+    <string name="widget_settings_hint">Checked assistants show in the widget, in this order. Your default assistant is the big button. Put its modes right after it, like Claude New chat after Claude, to show them as round buttons on it.</string>
+    <string name="widget_settings_main_button">Main button</string>
+    <string name="widget_settings_on_main_button">Round button on the main button</string>
+    <string name="widget_settings_drag">Drag to reorder %1$s</string>
 </resources>
