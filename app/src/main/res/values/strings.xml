@@ -277,13 +277,24 @@
 
     <!--app widgets-->
 
-    <string name="widget_label">Material style</string>
+    <string name="widget_label">Assistants</string>
     <string name="widget_invisible_label">Invisible</string>
     <!--widget description-->
-    <string name="widget_description">A Material-styled widget to access your assistant</string>
+    <string name="widget_description">Your default assistant and the ones you pin, each one tap away</string>
     <string name="widget_invisible_description">An invisible widget to access your assistant</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Your launcher does not support widget pinning</string>
+    <string name="widget_assistants_title">Assistants</string>
+    <string name="widget_default_assistant">Default assistant</string>
+    <string name="widget_all_assistants">All assistants</string>
+    <string name="widget_open_assistant">Open %1$s</string>
+    <string name="widget_add_assistants">Add</string>
+    <string name="widget_instinct_subtitle">WhatsApp chat</string>
+    <string name="pref_widget_assistants">Widget assistants</string>
+    <string name="pref_widget_assistants_none">None yet. Tap to choose.</string>
+    <string name="pref_widget_assistants_hint">Checked assistants show in the widget and at the top of the picker. Drag to change the order.</string>
+    <string name="pref_widget_assistants_save">Save</string>
+    <string name="pref_widget_assistants_drag">Drag to reorder %1$s</string>
 
     <!--open assistant messages-->
 

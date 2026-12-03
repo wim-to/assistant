@@ -258,10 +258,10 @@
 
     <!--app widgets-->
 
-    <string name="widget_label">Material-стиль</string>
+    <string name="widget_label">Ассистенты</string>
     <string name="widget_invisible_label">Невидимый</string>
     <!--widget description-->
-    <string name="widget_description">Виджет в стиле Material для доступа к вашему ассистенту</string>
+    <string name="widget_description">Ассистент по умолчанию и закреплённые ассистенты в одно касание</string>
     <string name="widget_invisible_description">Невидимый виджет для доступа к вашему ассистенту</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Ваш лаунчер не поддерживает закрепление виджетов</string>
@@ -272,4 +272,15 @@
     <string name="assistant_open_error">Не удалось открыть ассистента</string>
     <string name="assistant_application_not_found">Приложение не найдено. Пожалуйста, сначала установите его.</string>
     <string name="assistant_not_implemented">Ассистент пока не реализован…</string>
+    <string name="widget_assistants_title">Ассистенты</string>
+    <string name="widget_default_assistant">Ассистент по умолчанию</string>
+    <string name="widget_all_assistants">Все ассистенты</string>
+    <string name="widget_open_assistant">Открыть %1$s</string>
+    <string name="widget_add_assistants">Добавить</string>
+    <string name="widget_instinct_subtitle">Чат в WhatsApp</string>
+    <string name="pref_widget_assistants">Ассистенты виджета</string>
+    <string name="pref_widget_assistants_none">Пока нет. Нажмите, чтобы выбрать.</string>
+    <string name="pref_widget_assistants_hint">Отмеченные ассистенты показываются в виджете и вверху списка выбора. Перетащите, чтобы изменить порядок.</string>
+    <string name="pref_widget_assistants_save">Сохранить</string>
+    <string name="pref_widget_assistants_drag">Перетащите, чтобы переместить %1$s</string>
 </resources>

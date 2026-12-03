@@ -150,7 +150,7 @@ Select which assistant to use each time you trigger your digital assistant—per
 Hands-free support for AI assistants that enable voice commands.
 
 #### Shortcuts & Widgets
-Launch your selected assistant or the assistant selector directly from your home screen widget or Quick Settings tile.
+Launch your selected assistant or the assistant selector directly from your home screen widget or Quick Settings tile. The widget shows your default assistant as a big button with your pinned assistants beside it, each one tap away, and it resizes from a single row to a scrolling list. Choose and order its assistants in Settings > Widget assistants. It works whether or not Assistant is your device assistant.
 
 #### Broad compatibility
 Supports 40+ popular AI assistant apps including ChatGPT, Claude, DeepSeek, Gemini, and many more.
