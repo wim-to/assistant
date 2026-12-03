@@ -20,7 +20,6 @@ class DeepSeekAssistant : AssistantActivity() {
 
     private fun createDeepSeekIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.deepseek.chat.MainActivity",
-        voiceInputActivity = "com.deepseek.chat.MainActivity"
+        defaultActivity = "com.deepseek.chat.MainActivity"
     )
 }

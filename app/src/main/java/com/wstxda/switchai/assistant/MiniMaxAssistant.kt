@@ -20,7 +20,6 @@ class MiniMaxAssistant : AssistantActivity() {
 
     private fun createMiniMaxIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.xproducer.yingshi.app.MainSplashActivity",
-        voiceInputActivity = "com.xproducer.yingshi.app.MainSplashActivity"
+        defaultActivity = "com.xproducer.yingshi.app.MainSplashActivity"
     )
 }

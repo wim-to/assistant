@@ -20,7 +20,6 @@ class BixbyAssistant : AssistantActivity() {
 
     private fun createBixbyIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.samsung.android.bixby.assistanthome.AssistantHomeLauncherActivity",
-        voiceInputActivity = "com.samsung.android.bixby.assistanthome.AssistantHomeLauncherActivity"
+        defaultActivity = "com.samsung.android.bixby.assistanthome.AssistantHomeLauncherActivity"
     )
 }

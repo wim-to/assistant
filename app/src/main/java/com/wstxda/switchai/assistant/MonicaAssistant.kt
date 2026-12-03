@@ -20,7 +20,6 @@ class MonicaAssistant : AssistantActivity() {
 
     private fun createMonicaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "im.monica.app.monica.MainActivity",
-        voiceInputActivity = "im.monica.app.monica.MainActivity"
+        defaultActivity = "im.monica.app.monica.MainActivity"
     )
 }

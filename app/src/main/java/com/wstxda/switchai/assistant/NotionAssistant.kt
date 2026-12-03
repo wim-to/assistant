@@ -20,7 +20,6 @@ class NotionAssistant : AssistantActivity() {
 
     private fun createNotionIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "notion.local.id.MainActivity",
-        voiceInputActivity = "notion.local.id.MainActivity"
+        defaultActivity = "notion.local.id.MainActivity"
     )
 }

@@ -20,7 +20,6 @@ class BreenoAssistant : AssistantActivity() {
 
     private fun createBreenoIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.heytap.speechassist.launcher.SpeechAssistMainActivity",
-        voiceInputActivity = "com.heytap.speechassist.business.lockscreen.FloatSpeechActivity"
+        defaultActivity = "com.heytap.speechassist.launcher.SpeechAssistMainActivity"
     )
 }

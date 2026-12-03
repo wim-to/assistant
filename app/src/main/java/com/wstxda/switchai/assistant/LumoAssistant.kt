@@ -20,7 +20,6 @@ class LumoAssistant : AssistantActivity() {
 
     private fun createLumoIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "me.proton.android.lumo.MainActivity",
-        voiceInputActivity = "me.proton.android.lumo.MainActivity"
+        defaultActivity = "me.proton.android.lumo.MainActivity"
     )
 }

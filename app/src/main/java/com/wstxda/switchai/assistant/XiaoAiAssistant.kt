@@ -20,7 +20,6 @@ class XiaoAiAssistant : AssistantActivity() {
 
     private fun createXiaoAiIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.xiaomi.voiceassistant.LaunchHomeRouterActivity",
-        voiceInputActivity = "com.xiaomi.voiceassistant.MiuiVoiceAssistActivity"
+        defaultActivity = "com.xiaomi.voiceassistant.LaunchHomeRouterActivity"
     )
 }

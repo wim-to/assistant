@@ -20,7 +20,6 @@ class UltimateAlexaAssistant : AssistantActivity() {
 
     private fun createUltimateAlexaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.customsolutions.android.alexa.MainActivity",
-        voiceInputActivity = "com.customsolutions.android.alexa.MainActivity"
+        defaultActivity = "com.customsolutions.android.alexa.MainActivity"
     )
 }

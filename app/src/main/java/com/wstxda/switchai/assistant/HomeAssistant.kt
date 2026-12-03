@@ -20,7 +20,6 @@ class HomeAssistant : AssistantActivity() {
 
     private fun createHomeIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "io.homeassistant.companion.android.launch.LaunchActivity",
-        voiceInputActivity = "io.homeassistant.companion.android.assist.AssistActivity"
+        defaultActivity = "io.homeassistant.companion.android.launch.LaunchActivity"
     )
 }

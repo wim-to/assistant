@@ -22,10 +22,6 @@
          granted only because Clauder is signed with the same key. -->
     <uses-permission android:name="to.wim.clauder.permission.READ_STATUS" />
 
-    <queries>
-        <package android:name="moe.shizuku.privileged.api" />
-    </queries>
-
     <application
         android:name=".SwitchAI"
         android:allowBackup="false"
@@ -38,13 +34,6 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:targetApi="tiramisu">
-
-        <provider
-            android:name="rikka.shizuku.ShizukuProvider"
-            android:authorities="${applicationId}.shizuku"
-            android:exported="true"
-            android:multiprocess="false"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -79,17 +68,6 @@
         <activity
             android:name=".activity.LibraryActivity"
             android:configChanges="screenSize|keyboard|keyboardHidden"
-            android:exported="false"
-            android:launchMode="singleTop"
-            android:theme="@style/AppTheme.Animation"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!--shizuku setup activity-->
-
-        <activity
-            android:name=".activity.ShizukuSetupActivity"
-            android:configChanges="screenSize|keyboard|keyboardHidden"
-            android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTop"
             android:theme="@style/AppTheme.Animation"
@@ -386,15 +364,6 @@
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
-            android:name=".assistant.ChatGPTVoiceAssistant"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:label="@string/chatgpt_voice"
-            android:launchMode="singleTop"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent" />
-
-        <activity
             android:name=".assistant.ChatGPTImagesAssistant"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -426,15 +395,6 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/google_ai_mode"
-            android:launchMode="singleTop"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent" />
-
-        <activity
-            android:name=".assistant.GoogleSearchLiveAssistant"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:label="@string/google_search_live"
             android:launchMode="singleTop"
             android:noHistory="true"
             android:theme="@style/AppTheme.Transparent" />

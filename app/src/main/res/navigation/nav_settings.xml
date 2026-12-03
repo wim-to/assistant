@@ -15,10 +15,6 @@
             app:destination="@id/selectorPreferencesFragment" />
 
         <action
-            android:id="@+id/settingsFragmentVoiceInput"
-            app:destination="@id/voiceInputPreferencesFragment" />
-
-        <action
             android:id="@+id/settingsFragmentAccessibility"
             app:destination="@id/accessibilityPreferencesFragment" />
 
@@ -39,12 +35,6 @@
         android:id="@+id/selectorPreferencesFragment"
         android:name="com.wstxda.switchai.fragment.preferences.SelectorPreferencesFragment"
         android:label="@string/pref_screen_selector"
-        tools:layout="@layout/activity_main" />
-
-    <fragment
-        android:id="@+id/voiceInputPreferencesFragment"
-        android:name="com.wstxda.switchai.fragment.preferences.VoiceInputPreferencesFragment"
-        android:label="@string/pref_screen_voice_input"
         tools:layout="@layout/activity_main" />
 
     <fragment

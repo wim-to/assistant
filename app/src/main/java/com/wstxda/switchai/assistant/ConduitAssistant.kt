@@ -20,7 +20,6 @@ class ConduitAssistant : AssistantActivity() {
 
     private fun createConduitIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "app.cogwheel.conduit.MainActivity",
-        voiceInputActivity = "app.cogwheel.conduit.MainActivity"
+        defaultActivity = "app.cogwheel.conduit.MainActivity"
     )
 }

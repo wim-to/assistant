@@ -62,7 +62,6 @@
 
     <string name="pref_screen_appearance">디자인</string>
     <string name="pref_screen_selector">선택기</string>
-    <string name="pref_screen_voice_input">음성 입력</string>
     <string name="pref_screen_accessibility">접근성</string>
     <string name="pref_screen_shortcuts">바로가기</string>
     <string name="pref_screen_about">정보</string>
@@ -71,7 +70,6 @@
 
     <string name="pref_category_manager">관리자</string>
     <string name="pref_category_appearance">디자인</string>
-    <string name="pref_category_advanced">고급</string>
 
     <!--digital assistant header-->
 
@@ -103,16 +101,6 @@
     <!--appearance-->
     <string name="pref_selector_grid">어시스턴트 그리드</string>
     <string name="pref_selector_grid_summary">어시스턴트 그리드의 열 수를 설정합니다</string>
-
-    <!--voice input-->
-
-    <string name="pref_voice_input">음성 입력 사용</string>
-    <string name="pref_voice_input_summary">활성화되면 지원되는 어시스턴트에서 메인 액티비티 대신 음성 입력 액티비티가 사용됩니다.</string>
-
-    <string name="pref_voice_input_support">지원되는 어시스턴트:</string>
-    <!--shizuku-->
-    <string name="pref_voice_input_shizuku">Shizuku 사용</string>
-    <string name="pref_voice_input_shizuku_summary">Shizuku를 사용하여 특정 어시스턴트의 음성 입력을 활성화하고 사용성을 개선합니다</string>
 
     <!--accessibility-->
 
@@ -151,25 +139,6 @@
     <string name="theme_system">기기 테마 사용</string>
     <string name="theme_light">밝은 테마</string>
     <string name="theme_dark">어두운 테마</string>
-
-    <!--shizuku setup-->
-
-    <string name="app_shizuku_setup">Shizuku 설정</string>
-    <string name="shizuku_start_title">Shizuku 시작</string>
-    <string name="shizuku_permission_title">접근 허용</string>
-    <!--messages-->
-    <string name="shizuku_start_message">기기에 서비스를 설치하고 시작하세요</string>
-    <string name="shizuku_permission_message">Assistant에서 Shizuku를 사용하도록 허용하세요</string>
-    <string name="shizuku_unsupported_message">계속하려면 Shizuku를 업데이트하세요</string>
-    <string name="browser_not_found_message">브라우저를 찾을 수 없습니다. 브라우저를 설치하거나 활성화하세요</string>
-    <string name="shizuku_info_message">Shizuku를 사용하면 일부 어시스턴트에서 다른 앱이 일반적으로 사용할 수 없는 음성 입력 액티비티를 열 수 있습니다.</string>
-    <!--buttons-->
-    <string name="shizuku_install_button">설치</string>
-    <string name="shizuku_open_button">열기</string>
-    <string name="shizuku_ready_button">준비됨</string>
-    <string name="shizuku_grant_access_button">접근 허용</string>
-    <string name="shizuku_granted_button">허용됨</string>
-    <string name="shizuku_continue_button">계속</string>
 
     <!--setup digital assistant dialog-->
 

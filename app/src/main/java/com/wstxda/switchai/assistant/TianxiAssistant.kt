@@ -20,7 +20,6 @@ class TianxiAssistant : AssistantActivity() {
 
     private fun createTianxiIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.lenovo.menu_assistant.MainActivity",
-        voiceInputActivity = "com.lenovo.menu_assistant.MainActivity"
+        defaultActivity = "com.lenovo.menu_assistant.MainActivity"
     )
 }

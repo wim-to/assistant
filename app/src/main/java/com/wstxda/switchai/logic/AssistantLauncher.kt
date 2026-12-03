@@ -4,10 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.widget.Toast
 import androidx.core.net.toUri
-import com.wstxda.switchai.activity.AssistantActivity
-import com.wstxda.switchai.activity.ShizukuSetupActivity
-import com.wstxda.switchai.data.ShizukuLaunchResult
-import com.wstxda.switchai.data.ShizukuState
 import com.wstxda.switchai.ui.utils.SoundService.openAssistantSound
 import com.wstxda.switchai.ui.utils.VibrationService.openAssistantVibration
 import com.wstxda.switchai.utils.AssistantProperties
@@ -46,52 +42,6 @@ fun Context.openAssistant(intent: Intent): Boolean = runCatching {
     startActivity(intent)
     true
 }.getOrElse { false }
-
-fun Context.openAssistantShizuku(
-    intent: Intent,
-    errorMessage: Int,
-): Boolean {
-    if (!PreferenceHelper(this).isShizukuVoiceInputEnabled()) return false
-
-    val component = intent.component ?: run {
-        showToast(errorMessage)
-        return false
-    }
-
-    val isInstalled = runCatching {
-        packageManager.getApplicationInfo(component.packageName, 0)
-    }.isSuccess
-
-    if (!isInstalled) {
-        showToast(errorMessage)
-        return openOnStore(component.packageName)
-    }
-
-    fun openSetup(): Boolean = runCatching {
-        startActivity(
-            ShizukuSetupActivity.createIntent(this, component, errorMessage)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
-        true
-    }.getOrElse {
-        showToast(errorMessage)
-        false
-    }
-
-    if (this is AssistantActivity && ShizukuChecker.getState(this) == ShizukuState.READY) {
-        openAndFinish {
-            when (ShizukuLauncher.launch(this, component)) {
-                ShizukuLaunchResult.SUCCESS -> onAssistantOpened()
-                ShizukuLaunchResult.PERMISSION_REQUIRED, ShizukuLaunchResult.UNAVAILABLE -> openSetup()
-
-                ShizukuLaunchResult.TARGET_FAILED -> showToast(errorMessage)
-            }
-        }
-        return true
-    }
-
-    return openSetup()
-}
 
 fun Context.openOnStore(packageName: String): Boolean {
     if (packageName.isBlank()) return false

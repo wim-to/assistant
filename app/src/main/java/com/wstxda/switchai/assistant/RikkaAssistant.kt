@@ -20,7 +20,6 @@ class RikkaAssistant : AssistantActivity() {
 
     private fun createRikkaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "me.rerere.rikkahub.RouteActivity",
-        voiceInputActivity = "me.rerere.rikkahub.RouteActivity"
+        defaultActivity = "me.rerere.rikkahub.RouteActivity"
     )
 }

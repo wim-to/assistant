@@ -20,7 +20,6 @@ class MiroMindAssistant : AssistantActivity() {
 
     private fun createMiroMindIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.tanka.npc.ui.activity.LaunchActivity",
-        voiceInputActivity = "com.tanka.npc.ui.activity.LaunchActivity"
+        defaultActivity = "com.tanka.npc.ui.activity.LaunchActivity"
     )
 }

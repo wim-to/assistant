@@ -62,7 +62,6 @@
 
     <string name="pref_screen_appearance">المظهر</string>
     <string name="pref_screen_selector">المُحدِّد</string>
-    <string name="pref_screen_voice_input">الإدخال الصوتي</string>
     <string name="pref_screen_accessibility">إمكانية الوصول</string>
     <string name="pref_screen_shortcuts">الاختصارات</string>
     <string name="pref_screen_about">حول</string>
@@ -71,7 +70,6 @@
 
     <string name="pref_category_manager">الإدارة</string>
     <string name="pref_category_appearance">المظهر</string>
-    <string name="pref_category_advanced">متقدم</string>
 
     <!--digital assistant header-->
 
@@ -103,16 +101,6 @@
     <!--appearance-->
     <string name="pref_selector_grid">شبكة المساعدين</string>
     <string name="pref_selector_grid_summary">تخصيص عدد الأعمدة في شبكة المساعدين</string>
-
-    <!--voice input-->
-
-    <string name="pref_voice_input">استخدام الإدخال الصوتي</string>
-    <string name="pref_voice_input_summary">عند تفعيله، سيتم استخدام نشاط الإدخال الصوتي بدلًا من النشاط الرئيس في المساعدين المدعومين.</string>
-
-    <string name="pref_voice_input_support">المساعدون المدعومون:</string>
-    <!--shizuku-->
-    <string name="pref_voice_input_shizuku">استخدام Shizuku</string>
-    <string name="pref_voice_input_shizuku_summary">استخدم Shizuku لتمكين الإدخال الصوتي لمساعدين محددين وتحسين سهولة الاستخدام</string>
 
     <!--accessibility-->
 
@@ -152,25 +140,6 @@
     <string name="theme_system">الوضع الإفتراضي للنظام</string>
     <string name="theme_light">الوضع المضيء</string>
     <string name="theme_dark">الوضع المظلم</string>
-
-    <!--shizuku setup-->
-
-    <string name="app_shizuku_setup">إعداد Shizuku</string>
-    <string name="shizuku_start_title">تشغيل Shizuku</string>
-    <string name="shizuku_permission_title">منح الوصول</string>
-    <!--messages-->
-    <string name="shizuku_start_message">ثبّت الخدمة وشغّلها على الجهاز</string>
-    <string name="shizuku_permission_message">اسمح لـ Assistant باستخدام Shizuku</string>
-    <string name="shizuku_unsupported_message">حدّث Shizuku للمتابعة</string>
-    <string name="browser_not_found_message">لم يتم العثور على متصفح، الرجاء تثبيت أو تفعيل المتصفح</string>
-    <string name="shizuku_info_message">يتيح Shizuku لبعض المساعدين فتح أنشطة الإدخال الصوتي التي لا تكون متاحة عادةً للتطبيقات الأخرى.</string>
-    <!--buttons-->
-    <string name="shizuku_install_button">تثبيت</string>
-    <string name="shizuku_open_button">فتح</string>
-    <string name="shizuku_ready_button">جاهز</string>
-    <string name="shizuku_grant_access_button">منح الوصول</string>
-    <string name="shizuku_granted_button">تم المنح</string>
-    <string name="shizuku_continue_button">متابعة</string>
 
     <!--setup digital assistant dialog-->
 

@@ -53,12 +53,10 @@
         <item>@string/yuanbao</item>
         <item>@string/zapia</item>
         <item>@string/chatgpt_new_chat</item>
-        <item>@string/chatgpt_voice</item>
         <item>@string/chatgpt_images</item>
         <item>@string/claude_new_chat</item>
         <item>@string/claude_code</item>
         <item>@string/google_ai_mode</item>
-        <item>@string/google_search_live</item>
         <item>@string/notion_ai</item>
     </string-array>
 
@@ -113,12 +111,10 @@
         <item>yuanbao_assistant</item>
         <item>zapia_assistant</item>
         <item>chatgpt_new_chat_assistant</item>
-        <item>chatgpt_voice_assistant</item>
         <item>chatgpt_images_assistant</item>
         <item>claude_new_chat_assistant</item>
         <item>claude_code_assistant</item>
         <item>google_ai_mode_assistant</item>
-        <item>google_search_live_assistant</item>
         <item>notion_ai_assistant</item>
     </string-array>
 

@@ -20,7 +20,6 @@ class CopilotAssistant : AssistantActivity() {
 
     private fun createCopilotIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.microsoft.copilotn.MainActivity",
-        voiceInputActivity = "com.microsoft.copilotn.MainActivity"
+        defaultActivity = "com.microsoft.copilotn.MainActivity"
     )
 }
