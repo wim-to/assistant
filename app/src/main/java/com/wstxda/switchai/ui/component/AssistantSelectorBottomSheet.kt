@@ -11,7 +11,6 @@ import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -72,15 +71,6 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
     }
 
     private fun setupRecyclerView() {
-        val isLandscape =
-            resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
-
-        // A list in portrait, a grid in landscape where a list would be too long.
-        val columnCount = if (isLandscape) Constants.DEFAULT_GRID_COLUMNS_LAND
-        else Constants.DEFAULT_GRID_COLUMNS_PORT
-
-        val isGridMode = columnCount > 1
-
         assistantSelectorAdapter = AssistantSelectorAdapter(
             onAssistantClicked = { key ->
                 openAssistant(key)
@@ -88,22 +78,9 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             },
             onPinClicked = { key -> viewModel.togglePinAssistant(key) },
             onDismissTipClicked = { viewModel.dismissReorderTip() },
-            isGridMode = isGridMode,
             showCounter = Constants.SELECTOR_COMPONENT_COUNTER in activeComponents(),
-            columnCount = columnCount,
         )
-
-        binding.dialogRecyclerView.layoutManager = if (isGridMode) {
-            GridLayoutManager(requireContext(), columnCount).also { glm ->
-                glm.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
-                    override fun getSpanSize(position: Int) =
-                        if (assistantSelectorAdapter.getItemViewType(position) == Constants.VIEW_TYPE_ASSISTANT_GRID_ITEM) 1
-                        else columnCount
-                }
-            }
-        } else {
-            LinearLayoutManager(requireContext())
-        }
+        binding.dialogRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.dialogRecyclerView.adapter = assistantSelectorAdapter
     }
 
