@@ -176,6 +176,6 @@ object Constants {
     const val GITHUB_PAGE_URL = "page_url"
     const val GITHUB_UPDATE_CHECKED = "update_checked"
 
-    const val GITHUB_API_URL = "https://api.github.com/repos/WSTxda/SwitchAI/releases/latest"
-    const val GITHUB_RELEASE_URL = "https://github.com/WSTxda/SwitchAI/releases/latest"
+    const val GITHUB_API_URL = "https://api.github.com/repos/wimvdon/assistant/releases/latest"
+    const val GITHUB_RELEASE_URL = "https://github.com/wimvdon/assistant/releases/latest"
 }

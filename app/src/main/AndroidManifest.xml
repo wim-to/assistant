@@ -256,6 +256,15 @@
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
+            android:name=".assistant.InstinctAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/instinct"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
             android:name=".assistant.KimiAssistant"
             android:excludeFromRecents="true"
             android:exported="false"

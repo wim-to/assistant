@@ -24,6 +24,7 @@
     <string name="grok">Grok</string>
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
+    <string name="instinct">Instinct</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -77,7 +78,7 @@
     <string name="pref_digital_assistant">Цифровий асистент</string>
     <!--setup-->
     <string name="pref_setup_digital_assistant">Налаштування цифрового асистента</string>
-    <string name="pref_setup_digital_assistant_summary">Встановіть SwitchAI як стандартний застосунок цифрового асистента</string>
+    <string name="pref_setup_digital_assistant_summary">Встановіть Assistant як стандартний застосунок цифрового асистента</string>
 
     <!--appearance-->
 
@@ -156,7 +157,7 @@
     <string name="shizuku_permission_title">Надайте доступ</string>
     <!--messages-->
     <string name="shizuku_start_message">Установіть і запустіть службу на пристрої</string>
-    <string name="shizuku_permission_message">Дозвольте SwitchAI використовувати Shizuku</string>
+    <string name="shizuku_permission_message">Дозвольте Assistant використовувати Shizuku</string>
     <string name="shizuku_unsupported_message">Оновіть Shizuku, щоб продовжити</string>
     <string name="browser_not_found_message">Браузер не знайдено. Установіть або ввімкніть браузер</string>
     <string name="shizuku_info_message">Shizuku дозволяє деяким асистентам відкривати дії голосового введення, які зазвичай недоступні іншим застосункам.</string>
@@ -172,7 +173,7 @@
 
     <string name="digital_assistant_setup_title">Стандартний застосунок цифрового асистента</string>
     <!--messages-->
-    <string name="digital_assistant_setup_message">У налаштуваннях оберіть <b>SwitchAI</b> як стандартний застосунок цифрового асистента для швидкого доступу до обраного асистента за допомогою жестів, кнопок тощо…</string>
+    <string name="digital_assistant_setup_message">У налаштуваннях оберіть <b>Assistant</b> як стандартний застосунок цифрового асистента для швидкого доступу до обраного асистента за допомогою жестів, кнопок тощо…</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">Встановити за замовчуванням</string>
 

@@ -24,6 +24,7 @@
     <string name="grok">Grok</string>
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
+    <string name="instinct">Instinct</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -77,7 +78,7 @@
     <string name="pref_digital_assistant">Цифровой ассистент</string>
     <!--setup-->
     <string name="pref_setup_digital_assistant">Настройка цифрового ассистента</string>
-    <string name="pref_setup_digital_assistant_summary">Установите SwitchAI как приложение цифрового ассистента по умолчанию</string>
+    <string name="pref_setup_digital_assistant_summary">Установите Assistant как приложение цифрового ассистента по умолчанию</string>
 
     <!--appearance-->
 
@@ -156,7 +157,7 @@
     <string name="shizuku_permission_title">Предоставьте доступ</string>
     <!--messages-->
     <string name="shizuku_start_message">Установите и запустите службу на устройстве</string>
-    <string name="shizuku_permission_message">Разрешите SwitchAI использовать Shizuku</string>
+    <string name="shizuku_permission_message">Разрешите Assistant использовать Shizuku</string>
     <string name="shizuku_unsupported_message">Обновите Shizuku, чтобы продолжить</string>
     <string name="browser_not_found_message">Браузер не найден. Установите или включите браузер</string>
     <string name="shizuku_info_message">Shizuku позволяет некоторым ассистентам открывать действия голосового ввода, которые обычно недоступны другим приложениям.</string>
@@ -172,7 +173,7 @@
 
     <string name="digital_assistant_setup_title">Приложение цифрового ассистента по умолчанию</string>
     <!--messages-->
-    <string name="digital_assistant_setup_message">В настройках выберите <b>SwitchAI</b> в качестве приложения цифрового ассистента по умолчанию для быстрого доступа к выбранному ассистенту с помощью жестов, кнопок и многого другого…</string>
+    <string name="digital_assistant_setup_message">В настройках выберите <b>Assistant</b> в качестве приложения цифрового ассистента по умолчанию для быстрого доступа к выбранному ассистенту с помощью жестов, кнопок и многого другого…</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">Установить по умолчанию</string>
 

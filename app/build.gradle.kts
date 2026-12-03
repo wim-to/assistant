@@ -10,7 +10,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.wstxda.switchai"
+        applicationId = "to.wim.assistant"
         minSdk = 26
         targetSdk = 37
         versionCode = 420

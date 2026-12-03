@@ -24,6 +24,7 @@
     <string name="grok">Grok</string>
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
+    <string name="instinct">Instinct</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -77,7 +78,7 @@
     <string name="pref_digital_assistant">디지털 어시스턴트</string>
     <!--setup-->
     <string name="pref_setup_digital_assistant">디지털 어시스턴트 설정</string>
-    <string name="pref_setup_digital_assistant_summary">SwitchAI를 기본 디지털 어시스턴트 앱으로 설정합니다</string>
+    <string name="pref_setup_digital_assistant_summary">Assistant를 기본 디지털 어시스턴트 앱으로 설정합니다</string>
 
     <!--appearance-->
 
@@ -156,7 +157,7 @@
     <string name="shizuku_permission_title">접근 허용</string>
     <!--messages-->
     <string name="shizuku_start_message">기기에 서비스를 설치하고 시작하세요</string>
-    <string name="shizuku_permission_message">SwitchAI에서 Shizuku를 사용하도록 허용하세요</string>
+    <string name="shizuku_permission_message">Assistant에서 Shizuku를 사용하도록 허용하세요</string>
     <string name="shizuku_unsupported_message">계속하려면 Shizuku를 업데이트하세요</string>
     <string name="browser_not_found_message">브라우저를 찾을 수 없습니다. 브라우저를 설치하거나 활성화하세요</string>
     <string name="shizuku_info_message">Shizuku를 사용하면 일부 어시스턴트에서 다른 앱이 일반적으로 사용할 수 없는 음성 입력 액티비티를 열 수 있습니다.</string>
@@ -172,7 +173,7 @@
 
     <string name="digital_assistant_setup_title">기본 디지털 어시스턴트 앱</string>
     <!--messages-->
-    <string name="digital_assistant_setup_message">설정에서 기본 디지털 어시스턴트 앱으로 <b>SwitchAI</b>를 선택하면, 제스처, 버튼 등 다양한 방법으로 선택된 어시스턴트에 빠르게 접근할 수 있습니다</string>
+    <string name="digital_assistant_setup_message">설정에서 기본 디지털 어시스턴트 앱으로 <b>Assistant</b>를 선택하면, 제스처, 버튼 등 다양한 방법으로 선택된 어시스턴트에 빠르게 접근할 수 있습니다</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">기본값으로 설정</string>
 
