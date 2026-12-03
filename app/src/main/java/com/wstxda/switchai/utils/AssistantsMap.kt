@@ -55,16 +55,13 @@ object AssistantsMap {
         "xiaoai_assistant" to XiaoAiAssistant::class.java,
         "yuanbao_assistant" to YuanbaoAssistant::class.java,
         "zapia_assistant" to ZapiaAssistant::class.java,
+        "chatgpt_new_chat_assistant" to ChatGPTNewChatAssistant::class.java,
         "chatgpt_voice_assistant" to ChatGPTVoiceAssistant::class.java,
         "chatgpt_images_assistant" to ChatGPTImagesAssistant::class.java,
-        "chatgpt_temporary_assistant" to ChatGPTTemporaryAssistant::class.java,
         "claude_new_chat_assistant" to ClaudeNewChatAssistant::class.java,
-        "claude_voice_assistant" to ClaudeVoiceAssistant::class.java,
         "claude_code_assistant" to ClaudeCodeAssistant::class.java,
-        "gemini_voice_assistant" to GeminiVoiceAssistant::class.java,
         "google_ai_mode_assistant" to GoogleAIModeAssistant::class.java,
         "google_search_live_assistant" to GoogleSearchLiveAssistant::class.java,
-        "google_lens_assistant" to GoogleLensAssistant::class.java,
         "notion_ai_assistant" to NotionAIAssistant::class.java,
     )
 
@@ -117,17 +114,14 @@ object AssistantsMap {
         "wenxiaoyan_assistant" to "com.baidu.newapp",
         "xiaoai_assistant" to "com.miui.voiceassist",
         "yuanbao_assistant" to "com.tencent.hunyuan.app.chat",
-        "zapia_assistant" to "com.brainlogic.zapia"
+        "zapia_assistant" to "com.brainlogic.zapia",
+        "chatgpt_new_chat_assistant" to "com.openai.chatgpt",
         "chatgpt_voice_assistant" to "com.openai.chatgpt",
         "chatgpt_images_assistant" to "com.openai.chatgpt",
-        "chatgpt_temporary_assistant" to "com.openai.chatgpt",
         "claude_new_chat_assistant" to "com.anthropic.claude",
-        "claude_voice_assistant" to "com.anthropic.claude",
         "claude_code_assistant" to "com.anthropic.claude",
-        "gemini_voice_assistant" to "com.google.android.googlequicksearchbox",
         "google_ai_mode_assistant" to "com.google.android.googlequicksearchbox",
         "google_search_live_assistant" to "com.google.android.googlequicksearchbox",
-        "google_lens_assistant" to "com.google.android.googlequicksearchbox",
         "notion_ai_assistant" to "notion.id",
     )
 
@@ -153,16 +147,13 @@ object AssistantsMap {
 
     // Entries that open one mode of another assistant: key to (base assistant, mode label).
     internal val assistantMode = mapOf(
+        "chatgpt_new_chat_assistant" to ("chatgpt_assistant" to R.string.mode_new_chat),
         "chatgpt_voice_assistant" to ("chatgpt_assistant" to R.string.mode_voice),
         "chatgpt_images_assistant" to ("chatgpt_assistant" to R.string.mode_images),
-        "chatgpt_temporary_assistant" to ("chatgpt_assistant" to R.string.mode_temporary_chat),
         "claude_new_chat_assistant" to ("claude_assistant" to R.string.mode_new_chat),
-        "claude_voice_assistant" to ("claude_assistant" to R.string.mode_voice),
         "claude_code_assistant" to ("claude_assistant" to R.string.mode_code),
-        "gemini_voice_assistant" to ("gemini_assistant" to R.string.mode_voice),
         "google_ai_mode_assistant" to ("google_assistant" to R.string.mode_ai_mode),
         "google_search_live_assistant" to ("google_assistant" to R.string.mode_search_live),
-        "google_lens_assistant" to ("google_assistant" to R.string.mode_lens),
         "notion_ai_assistant" to ("notion_assistant" to R.string.mode_ai),
     )
 }

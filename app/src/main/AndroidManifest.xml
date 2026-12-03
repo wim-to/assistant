@@ -373,6 +373,15 @@
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
+            android:name=".assistant.ChatGPTNewChatAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/chatgpt_new_chat"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
             android:name=".assistant.ChatGPTVoiceAssistant"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -391,15 +400,6 @@
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
-            android:name=".assistant.ChatGPTTemporaryAssistant"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:label="@string/chatgpt_temporary"
-            android:launchMode="singleTop"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent" />
-
-        <activity
             android:name=".assistant.ClaudeNewChatAssistant"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -409,28 +409,10 @@
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
-            android:name=".assistant.ClaudeVoiceAssistant"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:label="@string/claude_voice"
-            android:launchMode="singleTop"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent" />
-
-        <activity
             android:name=".assistant.ClaudeCodeAssistant"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/claude_code"
-            android:launchMode="singleTop"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent" />
-
-        <activity
-            android:name=".assistant.GeminiVoiceAssistant"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:label="@string/gemini_voice"
             android:launchMode="singleTop"
             android:noHistory="true"
             android:theme="@style/AppTheme.Transparent" />
@@ -449,15 +431,6 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/google_search_live"
-            android:launchMode="singleTop"
-            android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent" />
-
-        <activity
-            android:name=".assistant.GoogleLensAssistant"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:label="@string/google_lens"
             android:launchMode="singleTop"
             android:noHistory="true"
             android:theme="@style/AppTheme.Transparent" />

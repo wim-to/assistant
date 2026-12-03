@@ -9,7 +9,7 @@ import com.wstxda.switchai.utils.AssistantProperties
 
 // Entries that open one specific mode of an assistant app (voice, new chat, camera...).
 // Each one uses a public deep link or an exported activity of that app, checked on a
-// real device, so it keeps working without Shizuku.
+// Pixel 9a (December 2026), so it works without Shizuku.
 abstract class ModeAssistant : AssistantActivity() {
 
     abstract fun createIntents(): List<Intent>
@@ -28,7 +28,6 @@ private const val CHATGPT = "com.openai.chatgpt"
 private const val CLAUDE = "com.anthropic.claude"
 private const val GOOGLE = "com.google.android.googlequicksearchbox"
 private const val NOTION = "notion.id"
-private const val AI_MODE_URL = "https://www.google.com/search?udm=50"
 
 class ChatGPTVoiceAssistant : ModeAssistant() {
     companion object : AssistantProperties {
@@ -36,9 +35,17 @@ class ChatGPTVoiceAssistant : ModeAssistant() {
     }
 
     override fun createIntents() = listOf(
-        viewIntent("https://chatgpt.com/voice", CHATGPT),
         viewIntent("https://chatgpt.com/?mode=voice", CHATGPT),
+        viewIntent("https://chatgpt.com/voice", CHATGPT),
     )
+}
+
+class ChatGPTNewChatAssistant : ModeAssistant() {
+    companion object : AssistantProperties {
+        override val packageName = CHATGPT
+    }
+
+    override fun createIntents() = listOf(viewIntent("https://chatgpt.com/", CHATGPT))
 }
 
 class ChatGPTImagesAssistant : ModeAssistant() {
@@ -49,15 +56,6 @@ class ChatGPTImagesAssistant : ModeAssistant() {
     override fun createIntents() = listOf(viewIntent("https://chatgpt.com/images", CHATGPT))
 }
 
-class ChatGPTTemporaryAssistant : ModeAssistant() {
-    companion object : AssistantProperties {
-        override val packageName = CHATGPT
-    }
-
-    override fun createIntents() =
-        listOf(viewIntent("chatgpt://privacy-center/temporary-chat", CHATGPT))
-}
-
 class ClaudeNewChatAssistant : ModeAssistant() {
     companion object : AssistantProperties {
         override val packageName = CLAUDE
@@ -66,40 +64,12 @@ class ClaudeNewChatAssistant : ModeAssistant() {
     override fun createIntents() = listOf(viewIntent("https://claude.ai/new", CLAUDE))
 }
 
-class ClaudeVoiceAssistant : ModeAssistant() {
-    companion object : AssistantProperties {
-        override val packageName = CLAUDE
-    }
-
-    override fun createIntents() = listOf(
-        Intent(Intent.ACTION_VOICE_ASSIST).setClassName(
-            CLAUDE, "com.anthropic.claude.mainactivity.AssistantOverlayActivity"
-        )
-    )
-}
-
 class ClaudeCodeAssistant : ModeAssistant() {
     companion object : AssistantProperties {
         override val packageName = CLAUDE
     }
 
     override fun createIntents() = listOf(viewIntent("claude://code/new", CLAUDE))
-}
-
-class GeminiVoiceAssistant : ModeAssistant() {
-    companion object : AssistantProperties {
-        override val packageName = GOOGLE
-    }
-
-    override fun createIntents() = listOf(Intent(Intent.ACTION_VOICE_ASSIST).setPackage(GOOGLE))
-}
-
-class GoogleLensAssistant : ModeAssistant() {
-    companion object : AssistantProperties {
-        override val packageName = GOOGLE
-    }
-
-    override fun createIntents() = listOf(viewIntent("googleapp://lens", GOOGLE))
 }
 
 class NotionAIAssistant : ModeAssistant() {
@@ -116,10 +86,10 @@ class GoogleAIModeAssistant : ModeAssistant() {
         override val packageName = GOOGLE
     }
 
-    // The Google app may not take this link; then it opens AI Mode in the browser.
+    // Opens AI Mode in the Google app; without the app it opens AI Mode in the browser.
     override fun createIntents() = listOf(
-        viewIntent(AI_MODE_URL, GOOGLE),
-        Intent(Intent.ACTION_VIEW, AI_MODE_URL.toUri()),
+        viewIntent("https://www.google.com/gasearch?udm=50", GOOGLE),
+        Intent(Intent.ACTION_VIEW, "https://www.google.com/search?udm=50".toUri()),
     )
 }
 

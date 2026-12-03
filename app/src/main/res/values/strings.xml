@@ -27,25 +27,20 @@
     <string name="ima">ima</string>
     <string name="instinct">Instinct</string>
     <string name="google" translatable="false">Google</string>
+    <string name="chatgpt_new_chat" translatable="false">ChatGPT · New chat</string>
     <string name="chatgpt_voice" translatable="false">ChatGPT · Voice</string>
     <string name="chatgpt_images" translatable="false">ChatGPT · Images</string>
-    <string name="chatgpt_temporary" translatable="false">ChatGPT · Temporary chat</string>
     <string name="claude_new_chat" translatable="false">Claude · New chat</string>
-    <string name="claude_voice" translatable="false">Claude · Voice</string>
     <string name="claude_code" translatable="false">Claude · Code</string>
-    <string name="gemini_voice" translatable="false">Gemini · Voice</string>
     <string name="google_ai_mode" translatable="false">Google · AI Mode</string>
     <string name="google_search_live" translatable="false">Google · Search Live</string>
-    <string name="google_lens" translatable="false">Google · Lens</string>
     <string name="notion_ai" translatable="false">Notion · AI</string>
     <string name="mode_voice" translatable="false">Voice</string>
     <string name="mode_images" translatable="false">Images</string>
-    <string name="mode_temporary_chat" translatable="false">Temporary chat</string>
     <string name="mode_new_chat" translatable="false">New chat</string>
     <string name="mode_code" translatable="false">Code</string>
     <string name="mode_ai_mode" translatable="false">AI Mode</string>
     <string name="mode_search_live" translatable="false">Search Live</string>
-    <string name="mode_lens" translatable="false">Lens</string>
     <string name="mode_ai" translatable="false">AI</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
