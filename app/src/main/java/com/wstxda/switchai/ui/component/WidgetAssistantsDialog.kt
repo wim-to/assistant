@@ -20,13 +20,16 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.wstxda.switchai.R
 import com.wstxda.switchai.logic.PackageChecker
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
+import com.wstxda.switchai.ui.utils.showModeBadge
 import com.wstxda.switchai.widget.utils.WidgetAssistants
 import kotlinx.coroutines.launch
 
 /** Lets the user choose which assistants the widget shows, and in which order. */
 class WidgetAssistantsDialog : DialogFragment() {
 
-    private data class Row(val key: String, val name: String, val iconRes: Int, var checked: Boolean)
+    private data class Row(
+        val key: String, val name: String, val iconRes: Int, val badgeRes: Int?, var checked: Boolean,
+    )
 
     private val rows = mutableListOf<Row>()
     private val adapter = RowAdapter()
@@ -78,6 +81,7 @@ class WidgetAssistantsDialog : DialogFragment() {
                     key = key,
                     name = resources.getAssistantFullName(key),
                     iconRes = resources.getAssistantIcon(key),
+                    badgeRes = resources.getModeBadge(key),
                     checked = key in checked
                 )
             }
@@ -105,6 +109,7 @@ class WidgetAssistantsDialog : DialogFragment() {
     private inner class RowHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val check: MaterialCheckBox = view.findViewById(R.id.widget_assistant_check)
         private val icon: ImageView = view.findViewById(R.id.widget_assistant_icon)
+        private val badge: ImageView = view.findViewById(R.id.widget_assistant_badge)
         private val name: TextView = view.findViewById(R.id.widget_assistant_name)
         private val drag: ImageView = view.findViewById(R.id.widget_assistant_drag)
 
@@ -118,6 +123,7 @@ class WidgetAssistantsDialog : DialogFragment() {
 
         fun bind(row: Row) {
             icon.setImageResource(row.iconRes)
+            badge.showModeBadge(row.badgeRes)
             name.text = row.name
             drag.contentDescription = getString(R.string.pref_widget_assistants_drag, row.name)
             check.setOnCheckedChangeListener(null)

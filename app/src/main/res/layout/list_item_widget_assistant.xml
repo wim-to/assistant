@@ -16,14 +16,31 @@
         android:layout_height="48dp"
         android:importantForAccessibility="no" />
 
-    <ImageView
-        android:id="@+id/widget_assistant_icon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginStart="8dp"
-        android:importantForAccessibility="no"
-        app:tint="?attr/colorSecondary"
-        tools:src="@drawable/ic_assistant" />
+    <FrameLayout
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="4dp">
+
+        <ImageView
+            android:id="@+id/widget_assistant_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+                android:importantForAccessibility="no"
+            app:tint="?attr/colorSecondary"
+            tools:src="@drawable/ic_assistant" />
+
+        <ImageView
+            android:id="@+id/widget_assistant_badge"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/mode_badge"
+            android:importantForAccessibility="no"
+            android:padding="2.5dp"
+            android:visibility="gone"
+            app:tint="?attr/colorOnPrimary" />
+    </FrameLayout>
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/widget_assistant_name"

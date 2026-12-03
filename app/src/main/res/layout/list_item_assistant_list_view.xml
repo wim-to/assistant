@@ -25,6 +25,20 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/ic_assistant" />
 
+        <ImageView
+            android:id="@+id/assistant_badge"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="-6dp"
+            android:layout_marginBottom="-6dp"
+            android:background="@drawable/mode_badge"
+            android:importantForAccessibility="no"
+            android:padding="2.5dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/assistant_icon"
+            app:layout_constraintEnd_toEndOf="@id/assistant_icon"
+            app:tint="?attr/colorOnPrimary" />
+
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="0dp"
             android:layout_height="wrap_content"
