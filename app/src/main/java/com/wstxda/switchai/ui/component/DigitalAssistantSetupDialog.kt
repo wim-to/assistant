@@ -1,11 +1,8 @@
 package com.wstxda.switchai.ui.component
 
-import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.view.LayoutInflater
-import androidx.activity.result.ActivityResultLauncher
 import androidx.fragment.app.FragmentManager
 import androidx.preference.PreferenceFragmentCompat
 import com.wstxda.switchai.R
@@ -15,12 +12,14 @@ import com.wstxda.switchai.utils.Constants
 
 class DigitalAssistantSetupDialog : BaseDialog<DialogAssistantSetupBinding>() {
 
-    private lateinit var launcher: ActivityResultLauncher<Intent>
-
     companion object {
-        fun show(fragmentManager: FragmentManager, launcher: ActivityResultLauncher<Intent>) {
-            DigitalAssistantSetupDialog().apply { this.launcher = launcher }
-                .showSafely(fragmentManager, Constants.DIGITAL_ASSISTANT_DIALOG)
+        /** Sent to the fragment manager the dialog is shown in when the user confirms. */
+        const val REQUEST_OPEN_SETTINGS = "digital_assistant_setup_open_settings"
+
+        fun show(fragmentManager: FragmentManager) {
+            DigitalAssistantSetupDialog().showSafely(
+                fragmentManager, Constants.DIGITAL_ASSISTANT_DIALOG
+            )
         }
     }
 
@@ -46,9 +45,8 @@ class DigitalAssistantSetupDialog : BaseDialog<DialogAssistantSetupBinding>() {
                 DigitalAssistantPreference(it).setDigitalAssistSetupStatus(true)
             }
         }
-        runCatching {
-            launcher.launch(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS))
-        }
+        // The host opens the settings: its launcher survives a rotation, a reference kept here doesn't.
+        parentFragmentManager.setFragmentResult(REQUEST_OPEN_SETTINGS, Bundle.EMPTY)
         dismiss()
     }
 }

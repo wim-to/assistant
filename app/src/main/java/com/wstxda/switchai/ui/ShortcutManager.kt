@@ -13,13 +13,11 @@ import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.drawable.toDrawable
 import com.wstxda.switchai.R
 import com.wstxda.switchai.activity.AssistantSelectorActivity
-import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.service.AssistantService
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
-import com.wstxda.switchai.utils.Constants
+import com.wstxda.switchai.widget.utils.WidgetAssistants
 
 class ShortcutManager(private val context: Context) {
-    private val prefs by lazy { PreferenceHelper(context) }
     private val resources by lazy { AssistantResourcesManager(context) }
 
     fun updateDynamicShortcuts() {
@@ -27,13 +25,12 @@ class ShortcutManager(private val context: Context) {
             return
         }
 
+        val defaultAssistant = WidgetAssistants.defaultAssistant(context)
         val assistantShortcut = createShortcut(
             id = "assistant_shortcut",
-            label = prefs.getString(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, null)
-                ?.let { resources.getAssistantFullName(it) },
+            label = resources.getAssistantFullName(defaultAssistant),
             longLabel = null,
-            iconRes = prefs.getString(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, null)
-                ?.let { resources.getAssistantIcon(it) },
+            iconRes = resources.getAssistantIcon(defaultAssistant),
             target = AssistantService::class.java
         )
 

@@ -136,12 +136,12 @@ adb logcat -c
 FLOW=start
 start_app
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
-check_text opens "Digital assistant" 30
+check_text opens "Default assistant" 30
 
 # ------------------------------------------------------------------ assistant list
 # The list of assistants opens.
 FLOW=selector
-check_tap open-list "Digital assistant"
+check_tap open-list "Default assistant"
 check_text list-shows "Select assistant" 10
 adb shell input keyevent KEYCODE_BACK
 sleep 1
@@ -149,15 +149,15 @@ sleep 1
 # ------------------------------------------------------------------ rotation
 FLOW=rotation
 rotate 1
-check_text landscape "Digital assistant" 10
+check_text landscape "Default assistant" 10
 rotate 0
-check_text portrait "Digital assistant" 10
+check_text portrait "Default assistant" 10
 
 # ------------------------------------------------------------------ dark theme
 FLOW=dark
 adb shell cmd uimode night yes
 sleep 3
-check_text opens "Digital assistant" 10
+check_text opens "Default assistant" 10
 adb shell cmd uimode night no
 sleep 2
 
@@ -165,7 +165,7 @@ sleep 2
 FLOW=large-text
 adb shell settings put system font_scale 2.0
 start_app
-check_text opens "Digital assistant" 20
+check_text opens "Default assistant" 20
 adb shell settings put system font_scale 1.0
 
 # ================================================================== End of the app flows

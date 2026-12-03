@@ -7,9 +7,8 @@ import com.wstxda.switchai.utils.Constants
 class AssistantService : AssistantActivity() {
 
     override fun onCreateInternal() {
-        val key = intent?.getStringExtra(Constants.EXTRA_ASSISTANT_KEY)
-        // A key means a widget button: open that app's main screen, as the launcher would.
-        Assistant.open(this, key, openMainScreen = key != null)
+        // A key means a widget button; without one the default assistant opens.
+        Assistant.open(this, intent?.getStringExtra(Constants.EXTRA_ASSISTANT_KEY))
         finish()
     }
 }

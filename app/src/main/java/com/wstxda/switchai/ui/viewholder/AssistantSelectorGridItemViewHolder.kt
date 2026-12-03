@@ -1,6 +1,7 @@
 package com.wstxda.switchai.ui.viewholder
 
 import android.view.View
+import androidx.appcompat.widget.TooltipCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.wstxda.switchai.R
@@ -25,6 +26,9 @@ class AssistantSelectorGridItemViewHolder(
         val showName = columnCount <= Constants.MAX_GRID_COLUMNS_WITH_LABEL
         binding.assistantName.isVisible = showName
 
+        // Without a visible name the card still needs one for screen readers.
+        itemView.contentDescription = if (showName) null else listOfNotNull(item.name, item.mode).joinToString(" · ")
+
         binding.assistantName.text = item.name
         binding.assistantMode.text = item.mode
         binding.assistantMode.isVisible = showName && item.mode != null
@@ -40,6 +44,13 @@ class AssistantSelectorGridItemViewHolder(
         binding.pinButton.setIconResource(
             if (item.isPinned) R.drawable.ic_pin_filled else R.drawable.ic_pin_outline
         )
+
+        val fullName = listOfNotNull(item.name, item.mode).joinToString(" · ")
+        val pinLabel = itemView.context.getString(
+            if (item.isPinned) R.string.selector_unpin else R.string.selector_pin, fullName
+        )
+        binding.pinButton.contentDescription = pinLabel
+        TooltipCompat.setTooltipText(binding.pinButton, pinLabel)
 
         binding.pinButton.setOnClickListener {
             onPinClicked(item.key)

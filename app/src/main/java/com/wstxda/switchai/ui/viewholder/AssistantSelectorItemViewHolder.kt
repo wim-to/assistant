@@ -1,6 +1,7 @@
 package com.wstxda.switchai.ui.viewholder
 
 import android.view.View
+import androidx.appcompat.widget.TooltipCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.wstxda.switchai.R
@@ -34,6 +35,13 @@ class AssistantSelectorItemViewHolder(
         binding.pinButton.setIconResource(
             if (item.isPinned) R.drawable.ic_pin_filled else R.drawable.ic_pin_outline
         )
+
+        val fullName = listOfNotNull(item.name, item.mode).joinToString(" · ")
+        val pinLabel = itemView.context.getString(
+            if (item.isPinned) R.string.selector_unpin else R.string.selector_pin, fullName
+        )
+        binding.pinButton.contentDescription = pinLabel
+        TooltipCompat.setTooltipText(binding.pinButton, pinLabel)
 
         binding.pinButton.setOnClickListener {
             onPinClicked(item.key)
