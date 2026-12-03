@@ -1,7 +1,6 @@
 package com.wstxda.switchai.widget.utils
 
 import android.content.Context
-import androidx.core.content.edit
 import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
@@ -30,13 +29,6 @@ object WidgetAssistants {
             else -> INITIAL_PINS
         }
         return keys.filter { it in AssistantsMap.assistantActivity }.distinct()
-    }
-
-    fun setPinned(context: Context, keys: List<String>) {
-        context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit {
-            putString(Constants.CAT_PINNED_ASSISTANTS_KEY, keys.distinct().joinToString(","))
-        }
-        AssistantWidgetUpdater.updateAllWidgets(context)
     }
 
     /** Pinned assistants without the default one, which already has the big button. */

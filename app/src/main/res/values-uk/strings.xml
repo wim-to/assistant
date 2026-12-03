@@ -68,7 +68,6 @@
     <string name="pref_screen_appearance">Зовнішній вигляд</string>
     <string name="pref_screen_selector">Вибір асистента</string>
     <string name="pref_screen_shortcuts">Ярлики</string>
-    <string name="pref_screen_about">Про додаток</string>
     <string name="pref_footer_credit">Засновано на SwitchAI від WSTxda · Ліцензія GPL-3.0</string>
 
     <!--categories-->
@@ -77,7 +76,7 @@
 
     <!--digital assistant header-->
 
-    <string name="pref_digital_assistant">Цифровий асистент</string>
+    <string name="pref_digital_assistant">Асистент за замовчуванням</string>
     <!--setup-->
     <string name="pref_setup_digital_assistant">Налаштування цифрового асистента</string>
     <string name="pref_setup_digital_assistant_summary">Встановіть Assistant як стандартний застосунок цифрового асистента</string>
@@ -91,7 +90,7 @@
     <!--selector-->
 
     <string name="pref_selector">Використовувати вибір асистента</string>
-    <string name="pref_selector_summary">Коли увімкнено, обирайте асистента щоразу, коли запускаєте цифрового асистента пристрою. Інакше буде використано параметр <b>Цифровий асистент</b> із поточним встановленим асистентом.</string>
+    <string name="pref_selector_summary">Обирайте асистента щоразу, коли відкриваєте Assistant. Якщо вимкнено, одразу відкривається ваш <b>асистент за замовчуванням</b>.</string>
     <!--manager-->
     <string name="pref_selector_manager_components">Керування компонентами</string>
     <string name="pref_selector_manager_components_summary">Оберіть, які компоненти відображаються в меню вибору</string>
@@ -137,8 +136,11 @@
     <!--search-->
     <string name="selector_search_hint">Пошук асистентів</string>
     <string name="selector_search_empty">Асистентів не знайдено</string>
+    <string name="selector_empty">Немає асистентів для показу</string>
+    <string name="selector_pin">Закріпити %1$s</string>
+    <string name="selector_unpin">Відкріпити %1$s</string>
     <!--categories-->
-    <string name="selector_category_pin">Закреплені</string>
+    <string name="selector_category_pin">Закріплені</string>
     <string name="selector_category_all">Асистенти</string>
     <string name="selector_category_not_installed">Не встановлені</string>
     <!--tips-->
@@ -178,10 +180,8 @@
 
     <!--open assistant messages-->
 
-    <string name="assistant_open">Відкрити асистента</string>
     <string name="assistant_open_error">Не вдалося відкрити асистента</string>
     <string name="assistant_application_not_found">Застосунок не знайдено. Будь ласка, спочатку встановіть його.</string>
-    <string name="assistant_not_implemented">Асистент ще не реалізований…</string>
     <string name="widget_assistants_title">Асистенти</string>
     <string name="widget_default_assistant">Асистент за замовчуванням</string>
     <string name="widget_all_assistants">Усі асистенти</string>

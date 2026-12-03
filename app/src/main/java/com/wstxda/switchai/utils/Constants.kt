@@ -111,9 +111,7 @@ object Constants {
     // Assistant widget
     // -------------------------------------------------------------------------
 
-    const val ACTION_ASSISTANT_SELECTED = "com.wstxda.switchai.ACTION_ASSISTANT_SELECTED"
     const val EXTRA_ASSISTANT_KEY = "assistant_key"
-    const val EXTRA_OPEN_MAIN_SCREEN = "open_main_screen"
 
     // -------------------------------------------------------------------------
     // SharedPreferences

@@ -72,7 +72,8 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         views.setImageViewResource(R.id.button_assistant_icon, resources.getAssistantIcon(default))
         views.setTextViewText(R.id.button_assistant_title, defaultName)
         views.setContentDescription(
-            R.id.button_assistant, context.getString(R.string.widget_open_assistant, defaultName)
+            R.id.button_assistant,
+            context.getString(R.string.widget_open_assistant, resources.getAssistantFullName(default))
         )
         views.setOnClickPendingIntent(
             R.id.button_assistant, openPendingIntent(context, appWidgetId, SLOT_DEFAULT, default)
