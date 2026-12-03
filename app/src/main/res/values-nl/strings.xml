@@ -163,13 +163,24 @@
     <string name="assistant_label_long_selector">Kiezer openen</string>
     <string name="tile_added_success">Toegevoegd aan Snelle instellingen</string>
     <string name="tile_already_added">Staat al in Snelle instellingen</string>
-    <string name="widget_label">Material-stijl</string>
+    <string name="widget_label">Assistenten</string>
     <string name="widget_invisible_label">Onzichtbaar</string>
-    <string name="widget_description">Een widget in Material-stijl om je assistent te openen</string>
+    <string name="widget_description">Je standaardassistent en je vastgezette assistenten, telkens met één tik</string>
     <string name="widget_invisible_description">Een onzichtbare widget om je assistent te openen</string>
     <string name="widget_launcher_not_supported">Je launcher kan geen widgets vastzetten</string>
     <string name="assistant_open">Assistent openen</string>
     <string name="assistant_open_error">Kan de assistent niet openen</string>
     <string name="assistant_application_not_found">App niet gevonden. Installeer ze eerst.</string>
     <string name="assistant_not_implemented">Deze assistent werkt nog niet…</string>
+    <string name="widget_assistants_title">Assistenten</string>
+    <string name="widget_default_assistant">Standaardassistent</string>
+    <string name="widget_all_assistants">Alle assistenten</string>
+    <string name="widget_open_assistant">%1$s openen</string>
+    <string name="widget_add_assistants">Toevoegen</string>
+    <string name="widget_instinct_subtitle">WhatsApp-chat</string>
+    <string name="pref_widget_assistants">Assistenten in de widget</string>
+    <string name="pref_widget_assistants_none">Nog geen. Tik om te kiezen.</string>
+    <string name="pref_widget_assistants_hint">Aangevinkte assistenten staan in de widget en bovenaan de kiezer. Sleep om de volgorde te wijzigen.</string>
+    <string name="pref_widget_assistants_save">Opslaan</string>
+    <string name="pref_widget_assistants_drag">Volgorde van %1$s wijzigen</string>
 </resources>

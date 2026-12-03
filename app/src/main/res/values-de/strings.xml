@@ -163,13 +163,24 @@
     <string name="assistant_label_long_selector">Auswahl öffnen</string>
     <string name="tile_added_success">Zu den Schnelleinstellungen hinzugefügt</string>
     <string name="tile_already_added">Schon in den Schnelleinstellungen</string>
-    <string name="widget_label">Material-Stil</string>
+    <string name="widget_label">Assistenten</string>
     <string name="widget_invisible_label">Unsichtbar</string>
-    <string name="widget_description">Ein Widget im Material-Stil, um deinen Assistenten zu öffnen</string>
+    <string name="widget_description">Dein Standardassistent und deine angehefteten Assistenten, jeweils mit einem Tippen</string>
     <string name="widget_invisible_description">Ein unsichtbares Widget, um deinen Assistenten zu öffnen</string>
     <string name="widget_launcher_not_supported">Dein Launcher kann keine Widgets anheften</string>
     <string name="assistant_open">Assistenten öffnen</string>
     <string name="assistant_open_error">Assistent konnte nicht geöffnet werden</string>
     <string name="assistant_application_not_found">App nicht gefunden. Installiere sie zuerst.</string>
     <string name="assistant_not_implemented">Dieser Assistent wird noch nicht unterstützt…</string>
+    <string name="widget_assistants_title">Assistenten</string>
+    <string name="widget_default_assistant">Standardassistent</string>
+    <string name="widget_all_assistants">Alle Assistenten</string>
+    <string name="widget_open_assistant">%1$s öffnen</string>
+    <string name="widget_add_assistants">Hinzufügen</string>
+    <string name="widget_instinct_subtitle">WhatsApp-Chat</string>
+    <string name="pref_widget_assistants">Assistenten im Widget</string>
+    <string name="pref_widget_assistants_none">Noch keine. Tippe zum Auswählen.</string>
+    <string name="pref_widget_assistants_hint">Markierte Assistenten erscheinen im Widget und oben in der Auswahl. Zieh sie, um die Reihenfolge zu ändern.</string>
+    <string name="pref_widget_assistants_save">Speichern</string>
+    <string name="pref_widget_assistants_drag">%1$s neu anordnen</string>
 </resources>
