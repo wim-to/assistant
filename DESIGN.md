@@ -23,7 +23,7 @@ rules too: copy this file into it and fill in "This app".
 | Snoozer | Nine-lobed "cookie" (the home screen toggle) with a bell | `#22C3B4` → `#3E7BDA` → `#4E5BB0` |
 | RSS Reader | The feed symbol on its own (owner's choice, see its "This app") | `#4FC3F7` → `#0091EA` → `#0D47A1` |
 | Noter for Notion | Sticky note on a 3D box with a folded corner | `#FFC94D` → `#F5A623` → `#E8710A` |
-| Assistant | Speech bubble with a sparkle | `#8BD650` → `#1FAA6B` → `#0B7C72` |
+| Assistant | A sparkle on its own (owner's choice, see its "This app") | `#8BD650` → `#1FAA6B` → `#0B7C72` |
 
 ## Colour
 
@@ -236,7 +236,7 @@ shared rules for the icon, colour and wording.
   sets, generated with Material Color Utilities (`SchemeTonalSpot`).
 - Settings › Appearance has Theme (System / Light / Dark) and, on Android 12+, Dynamic color,
   off by default. Dynamic color is applied per activity in `SwitchAI.kt`.
-- The launcher icon is a speech bubble (lime to green to teal) with a white four-point
-  sparkle, on white. The splash screen shows the same icon.
+- The launcher icon is a four-point sparkle on its own (lime to green to teal) on white, by the
+  owner's choice, without the usual white detail. The splash screen shows the same icon.
 - Languages: English, Dutch, French, German, Spanish and Italian, plus the upstream
   translations (Arabic, Korean, Brazilian Portuguese, Russian, Turkish, Ukrainian).
