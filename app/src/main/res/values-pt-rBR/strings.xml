@@ -56,20 +56,17 @@
     <string name="yuanbao">Yuanbao</string>
     <string name="zapia">Zapia</string>
 
-    <!--preferences-->
-
     <!--screens-->
 
     <string name="pref_screen_appearance">Aparência</string>
     <string name="pref_screen_selector">Seletor</string>
-    <string name="pref_screen_accessibility">Acessibilidade</string>
     <string name="pref_screen_shortcuts">Atalhos</string>
     <string name="pref_screen_about">Sobre</string>
+    <string name="pref_footer_credit">Baseado no SwitchAI de WSTxda · Licença GPL-3.0</string>
 
     <!--categories-->
 
     <string name="pref_category_manager">Gerenciador</string>
-    <string name="pref_category_appearance">Aparência</string>
 
     <!--digital assistant header-->
 
@@ -98,17 +95,10 @@
 
     <string name="pref_selector_manager_manual">Gerenciar assistentes</string>
     <string name="pref_selector_manager_manual_summary">Escolha quais assistentes serão exibidos no seletor</string>
-    <!--appearance-->
-    <string name="pref_selector_grid">Grade de assistentes</string>
-    <string name="pref_selector_grid_summary">Personalize o número de colunas na grade de assistentes</string>
-
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Vibrar ao abrir</string>
     <string name="pref_accessibility_vibration_summary">Fornece feedback tátil ao abrir o assistente. Isso pode ser afetado pelas configurações do sistema</string>
-
-    <string name="pref_accessibility_sound">Som ao abrir</string>
-    <string name="pref_accessibility_sound_summary">Fornece feedback sonoro ao abrir o assistente. Pode ser silenciado pelo modo de som do dispositivo ou pela reprodução de mídia ativa</string>
 
     <!--shortcuts-->
 
@@ -117,20 +107,6 @@
 
     <string name="pref_shortcut_widget">Adicionar widget do assistente</string>
     <string name="pref_shortcut_widget_summary">Adicione um widget à sua tela inicial para acessar rapidamente os seus assistentes</string>
-
-    <!--about-->
-
-    <string name="pref_version_number">Versão %s</string>
-    <!--links-->
-    <string name="pref_developer">Desenvolvedor</string>
-
-    <string name="pref_source_code">Repositório com o código fonte</string>
-
-    <string name="pref_license">Licença</string>
-    <string name="pref_license_version">GNU General Public License v3.0</string>
-    <!--aboutLibraries-->
-    <string name="pref_used_library">Bibliotecas</string>
-    <string name="pref_used_library_summary">Licenças de código aberto</string>
 
     <!--themes-->
 
@@ -147,22 +123,6 @@
     <string name="digital_assistant_setup_message">Nas configurações, selecione o <b>Assistant</b> como o aplicativo de assistente digital padrão para acessar rapidamente o assistente selecionado usando gestos, botões e muito mais…</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">Definir como padrão</string>
-
-    <!--tutorial digital assistant dialog-->
-
-    <string name="digital_assistant_tutorial_title">Como usar o assistente digital</string>
-    <!--tutorials-->
-    <string name="assistant_tutorial_edge_gestures">Usando gestos na borda da tela</string>
-    <string name="assistant_tutorial_edge_gestures_summary">Em dispositivos que usam navegação por gestos (Android 10+), deslize para cima e para dentro a partir de um dos cantos inferiores da tela. Um arco brilhante aparecerá no canto para confirmar que o assistente digital está abrindo. Para isso funcionar, a <b>Navegação por gestos</b> deve estar selecionada como o modo de navegação do sistema nas configurações do seu dispositivo.</string>
-
-    <string name="assistant_tutorial_home_button">Usando o botão de navegação home</string>
-    <string name="assistant_tutorial_home_button_summary">Se o seu dispositivo usa a navegação de 3 botões, pressione e segure o botão Home central por alguns instantes. Esta ação é normalmente reservada para abrir o assistente digital. Se esta ação realizar uma função diferente, pode ter sido personalizada pela fabricante do seu dispositivo.</string>
-
-    <string name="assistant_tutorial_power_button">Usando o botão liga/desliga</string>
-    <string name="assistant_tutorial_power_button_summary">Muitos dispositivos permitem que você abra o assistente digital pressionando longamente o botão liga/desliga. Se o menu de energia aparecer quando você fizer isso, o recurso provavelmente está desabilitado. Muitas vezes você pode ativá-lo nas configurações do sistema, normalmente em: <b>Configurações &gt; Sistema &gt; Gestos &gt; Pressionar e segurar o botão liga/desliga</b>.</string>
-
-    <string name="assistant_tutorial_headset_button">Usando fones de ouvido com fio e Bluetooth</string>
-    <string name="assistant_tutorial_headset_button_summary">Muitos fones de ouvido com fio e Bluetooth permitem abrir o assistente digital pressionando longamente o botão multifuncional. Este botão é geralmente usado para controlar a reprodução de mídia ou atender chamadas, mas também pode abrir o assistente, dependendo do modelo do seu fone de ouvido. Gestos de toque em alguns fones de ouvido sem fio, como <b>toque duplo</b>, também podem abrir o assistente digital se suportado e configurado no aplicativo.</string>
 
     <!--assistant selector dialog-->
 
@@ -182,33 +142,6 @@
     <string name="selector_component_title">Título</string>
     <string name="selector_component_search_bar">Barra de pesquisa</string>
     <string name="selector_component_counter">Contador</string>
-    <!--grid-->
-    <string name="selector_grid_title">Personalizar grade</string>
-
-    <string name="selector_grid_portrait">Retrato</string>
-    <string name="selector_grid_landscape">Paisagem</string>
-
-    <!--update checker dialog-->
-
-    <string name="updater_title">Nova atualização disponível!</string>
-    <string name="updater_version">Versão %s</string>
-    <!--messages-->
-    <string name="updater_no_update_message">Nenhuma atualização disponível</string>
-    <string name="updater_no_internet_message">Sem conexão com a internet</string>
-    <string name="updater_generic_error_message">Algo deu errado. Tente novamente mais tarde.</string>
-    <!--buttons-->
-    <string name="updater_download_button">Download</string>
-    <string name="updater_github_button">Ver no GitHub</string>
-
-    <!--free android warn dialog-->
-
-    <string name="free_android_warn_title">Informação importante</string>
-    <!--messages-->
-    <string name="free_android_warn_message">O Google anunciou que, a partir de 2026/2027, todos os aplicativos em dispositivos Android certificados exigirão que o desenvolvedor envie dados de identidade pessoal diretamente ao Google. Como os desenvolvedores deste aplicativo não concordam com esse requisito, este aplicativo não funcionará mais em dispositivos Android certificados após esse período.</string>
-    <!--buttons-->
-    <string name="free_android_warn_link_button"><u>Mais informações</u></string>
-    <string name="free_android_warn_solution_button">Solução</string>
-
     <!--multi select list preference selection-->
 
     <string name="error_min_selection">Selecione pelo menos %1$d opções</string>

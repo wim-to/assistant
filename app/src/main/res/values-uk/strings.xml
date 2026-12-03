@@ -56,20 +56,17 @@
     <string name="yuanbao">Yuanbao</string>
     <string name="zapia">Zapia</string>
 
-    <!--preferences-->
-
     <!--screens-->
 
     <string name="pref_screen_appearance">Зовнішній вигляд</string>
     <string name="pref_screen_selector">Вибір асистента</string>
-    <string name="pref_screen_accessibility">Спеціальні можливості</string>
     <string name="pref_screen_shortcuts">Ярлики</string>
     <string name="pref_screen_about">Про додаток</string>
+    <string name="pref_footer_credit">Засновано на SwitchAI від WSTxda · Ліцензія GPL-3.0</string>
 
     <!--categories-->
 
     <string name="pref_category_manager">Керування</string>
-    <string name="pref_category_appearance">Зовнішній вигляд</string>
 
     <!--digital assistant header-->
 
@@ -98,17 +95,10 @@
 
     <string name="pref_selector_manager_manual">Керування асистентами</string>
     <string name="pref_selector_manager_manual_summary">Оберіть, які асистенти відображаються у меню вибору</string>
-    <!--appearance-->
-    <string name="pref_selector_grid">Сітка асистентів</string>
-    <string name="pref_selector_grid_summary">Налаштуйте кількість стовпців у сітці асистентів</string>
-
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Вібрація при відкритті</string>
     <string name="pref_accessibility_vibration_summary">Тактильний зворотний зв\'язок при відкритті асистента. На нього можуть впливати системні налаштування</string>
-
-    <string name="pref_accessibility_sound">Звук при відкритті</string>
-    <string name="pref_accessibility_sound_summary">Звуковий зворотний зв\'язок при відкритті асистента. Може бути вимкнено режимом звуку пристрою або активним відтворенням медіа</string>
 
     <!--shortcuts-->
 
@@ -117,20 +107,6 @@
 
     <string name="pref_shortcut_widget">Додати віджет асистента</string>
     <string name="pref_shortcut_widget_summary">Додати віджет на головний екран для швидкого доступу до ваших асистентів</string>
-
-    <!--about-->
-
-    <string name="pref_version_number">Версія %s</string>
-    <!--links-->
-    <string name="pref_developer">Розробник</string>
-
-    <string name="pref_source_code">Репозиторій вихідного коду</string>
-
-    <string name="pref_license">Ліцензія</string>
-    <string name="pref_license_version">GNU General Public License v3.0</string>
-    <!--aboutLibraries-->
-    <string name="pref_used_library">Бібліотеки</string>
-    <string name="pref_used_library_summary">Ліцензії з відкритим вихідним кодом</string>
 
     <!--themes-->
 
@@ -147,22 +123,6 @@
     <string name="digital_assistant_setup_message">У налаштуваннях оберіть <b>Assistant</b> як стандартний застосунок цифрового асистента для швидкого доступу до обраного асистента за допомогою жестів, кнопок тощо…</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">Встановити за замовчуванням</string>
-
-    <!--tutorial digital assistant dialog-->
-
-    <string name="digital_assistant_tutorial_title">Як користуватися цифровим асистентом</string>
-    <!--tutorials-->
-    <string name="assistant_tutorial_edge_gestures">Використання жестів по краях екрана</string>
-    <string name="assistant_tutorial_edge_gestures_summary">На пристроях із навігацією жестами (Android 10+) проведіть вгору та всередину з будь-якого нижнього кута екрана. З кута з\'явиться світна дуга, що підтверджує відкриття цифрового асистента. Для цього в налаштуваннях системної навігації пристрою має бути обрано <b>Навігація жестами</b>.</string>
-
-    <string name="assistant_tutorial_home_button">Використання кнопки «Додому»</string>
-    <string name="assistant_tutorial_home_button_summary">Якщо ваш пристрій використовує навігацію з трьома кнопками, натисніть і утримуйте центральну кнопку «Додому» на мить. Зазвичай ця дія призначена для відкриття цифрового асистента. Якщо дія виконує іншу функцію, її міг налаштувати виробник пристрою.</string>
-
-    <string name="assistant_tutorial_power_button">Використання кнопки живлення</string>
-    <string name="assistant_tutorial_power_button_summary">На багатьох пристроях можна відкрити цифрового асистента, утримуючи кнопку живлення. Якщо при цьому з\'являється меню живлення, функція, ймовірно, вимкнена. Її можна увімкнути в системних налаштуваннях, як правило за шляхом <b>Налаштування &gt; Система &gt; Жести &gt; Натискання й утримання кнопки живлення</b>.</string>
-
-    <string name="assistant_tutorial_headset_button">Використання дротових і Bluetooth-гарнітур</string>
-    <string name="assistant_tutorial_headset_button_summary">Багато дротових і Bluetooth-гарнітур дозволяють відкрити цифрового асистента, утримуючи багатофункціональну кнопку. Зазвичай вона використовується для керування відтворенням або відповіді на дзвінки, але також може відкривати асистента залежно від моделі гарнітури. Жести натискання на деяких бездротових навушниках, наприклад <b>подвійне натискання</b>, також можуть відкривати цифрового асистента, якщо це підтримується та налаштовано в застосунку.</string>
 
     <!--assistant selector dialog-->
 
@@ -182,33 +142,6 @@
     <string name="selector_component_title">Заголовок</string>
     <string name="selector_component_search_bar">Рядок пошуку</string>
     <string name="selector_component_counter">Лічильник</string>
-    <!--grid-->
-    <string name="selector_grid_title">Налаштування сітки</string>
-
-    <string name="selector_grid_portrait">Портретна</string>
-    <string name="selector_grid_landscape">Альбомна</string>
-
-    <!--update checker dialog-->
-
-    <string name="updater_title">Доступне нове оновлення!</string>
-    <string name="updater_version">Версія %s</string>
-    <!--messages-->
-    <string name="updater_no_update_message">Оновлень немає</string>
-    <string name="updater_no_internet_message">Немає підключення до інтернету</string>
-    <string name="updater_generic_error_message">Щось пішло не так. Будь ласка, спробуйте пізніше.</string>
-    <!--buttons-->
-    <string name="updater_download_button">Завантажити</string>
-    <string name="updater_github_button">Відкрити в GitHub</string>
-
-    <!--free android warn dialog-->
-
-    <string name="free_android_warn_title">Важлива інформація</string>
-    <!--messages-->
-    <string name="free_android_warn_message">Google оголосила, що починаючи з 2026/2027 року для всіх додатків на сертифікованих пристроях Android вимагатиметься, щоб розробник безпосередньо надавав Google свої особисті дані. Оскільки розробники цього додатка не згодні з цією вимогою, після зазначеного часу цей додаток більше не працюватиме на сертифікованих пристроях Android.</string>
-    <!--buttons-->
-    <string name="free_android_warn_link_button"><u>Детальніше</u></string>
-    <string name="free_android_warn_solution_button">Рішення</string>
-
     <!--multi select list preference selection-->
 
     <string name="error_min_selection">Оберіть щонайменше %1$d варіанти</string>

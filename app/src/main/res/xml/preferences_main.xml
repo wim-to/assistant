@@ -1,5 +1,6 @@
 <androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <Preference
         android:icon="@drawable/ic_open"
@@ -22,22 +23,19 @@
         app:useSimpleSummaryProvider="true" />
 
     <Preference
-        android:icon="@drawable/ic_appearance"
-        android:key="nav_appearance"
-        android:title="@string/pref_screen_appearance"
-        app:layout="@layout/preference_material_top" />
-
-    <Preference
         android:icon="@drawable/ic_select"
         android:key="nav_selector"
         android:title="@string/pref_screen_selector"
-        app:layout="@layout/preference_material_middle" />
+        app:layout="@layout/preference_material_top" />
 
-    <Preference
-        android:icon="@drawable/ic_accessibility"
-        android:key="nav_accessibility"
-        android:title="@string/pref_screen_accessibility"
-        app:layout="@layout/preference_material_middle" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:icon="@drawable/ic_vibration"
+        android:key="accessibility_vibration"
+        android:summary="@string/pref_accessibility_vibration_summary"
+        android:title="@string/pref_accessibility_vibration"
+        app:layout="@layout/preference_material_middle"
+        tools:widgetLayout="@layout/preference_material_switch" />
 
     <Preference
         android:icon="@drawable/ic_shortcut"
@@ -46,8 +44,14 @@
         app:layout="@layout/preference_material_middle" />
 
     <Preference
-        android:icon="@drawable/ic_info"
-        android:key="nav_about"
-        android:title="@string/pref_screen_about"
+        android:icon="@drawable/ic_appearance"
+        android:key="nav_appearance"
+        android:title="@string/pref_screen_appearance"
         app:layout="@layout/preference_material_bottom" />
+
+    <Preference
+        android:key="footer"
+        android:summary="@string/pref_footer_credit"
+        android:title="@string/app_name"
+        app:layout="@layout/preference_footer" />
 </androidx.preference.PreferenceScreen>

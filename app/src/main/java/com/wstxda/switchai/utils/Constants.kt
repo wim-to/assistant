@@ -22,7 +22,6 @@ object Constants {
 
     const val SELECTOR_PREF_KEY = "assistant_selector"
     const val SELECTOR_COMPONENTS_PREF_KEY = "selector_components"
-    const val SELECTOR_GRID_PREF_KEY = "selector_grid"
     const val SELECTOR_MANAGER_MANUAL_PREF_KEY = "selector_manager_manual"
     const val SELECTOR_MANAGER_DYNAMIC_PREF_KEY = "selector_manager_dynamic"
 
@@ -31,7 +30,6 @@ object Constants {
     // -------------------------------------------------------------------------
 
     const val ACCESSIBILITY_VIBRATION_PREF_KEY = "accessibility_vibration"
-    const val ACCESSIBILITY_SOUND_PREF_KEY = "accessibility_sound"
 
     // -------------------------------------------------------------------------
     // Preferences keys — shortcuts
@@ -41,11 +39,11 @@ object Constants {
     const val SHORTCUT_WIDGET_PREF_KEY = "shortcut_widget"
 
     // -------------------------------------------------------------------------
-    // Preferences keys — about
+    // Preferences keys — footer
     // -------------------------------------------------------------------------
 
-    const val LIBRARY_PREF_KEY = "library"
-    const val UPDATER_PREF_KEY = "updater"
+    const val FOOTER_PREF_KEY = "footer"
+    const val SOURCE_CODE_URL = "https://github.com/wimvdon/assistant"
 
     // -------------------------------------------------------------------------
     // Navigation preference keys (entries on the main screen)
@@ -54,10 +52,8 @@ object Constants {
     // -------------------------------------------------------------------------
 
     const val NAV_SELECTOR_PREF_KEY = "nav_selector"
-    const val NAV_ACCESSIBILITY_PREF_KEY = "nav_accessibility"
     const val NAV_SHORTCUTS_PREF_KEY = "nav_shortcuts"
     const val NAV_APPEARANCE_PREF_KEY = "nav_appearance"
-    const val NAV_ABOUT_PREF_KEY = "nav_about"
 
     // -------------------------------------------------------------------------
     // Theme values
@@ -98,17 +94,12 @@ object Constants {
     // Assistant selector grid columns configurations
     // -------------------------------------------------------------------------
 
-    const val MAX_GRID_COLUMNS = 5
     const val MAX_GRID_COLUMNS_WITH_LABEL = 3
-    const val GRID_PREVIEW_ROW_COUNT = 2
 
     /** Default grid columns based on device orientation */
     const val DEFAULT_GRID_COLUMNS_PORT = 1
     const val DEFAULT_GRID_COLUMNS_LAND = 3
 
-    /** Grid size based on device orientation */
-    const val GRID_COLUMNS_PORT = "grid_columns_portrait"
-    const val GRID_COLUMNS_LAND = "grid_columns_landscape"
 
     // -------------------------------------------------------------------------
     // Dialog / fragment tags
@@ -117,11 +108,7 @@ object Constants {
     const val ASSISTANT_MANAGER_DIALOG = "AssistantManagerDialog"
     const val DIGITAL_ASSISTANT_DIALOG = "DigitalAssistantSetupDialog"
     const val DIGITAL_ASSISTANT_SELECTOR_DIALOG = "AssistantSelectorBottomSheet"
-    const val TUTORIAL_DIALOG = "AssistantTutorialBottomSheet"
     const val PREFERENCE_DIALOG = "PreferenceDialog"
-    const val GRID_COLUMNS_DIALOG = "GridColumnsDialog"
-    const val FREE_ANDROID_WARN_DIALOG = "FreeAndroidWarnDialog"
-    const val UPDATER_DIALOG = "UpdaterBottomSheet"
 
     // -------------------------------------------------------------------------
     // Assistant widget
@@ -136,21 +123,6 @@ object Constants {
     // -------------------------------------------------------------------------
 
     const val IS_ASSIST_SETUP_DONE = "is_assist_setup_done"
-    const val IS_WARN_DISMISSED = "is_warn_dismissed"
 
     const val PREFS_NAME = "assistant_selector_prefs"
-
-    // -------------------------------------------------------------------------
-    // Updater GitHub API
-    // -------------------------------------------------------------------------
-
-    const val GITHUB_TITLE = "title"
-    const val GITHUB_VERSION = "version"
-    const val GITHUB_CHANGELOG = "changelog"
-    const val GITHUB_DOWNLOAD_URL = "download_url"
-    const val GITHUB_PAGE_URL = "page_url"
-    const val GITHUB_UPDATE_CHECKED = "update_checked"
-
-    const val GITHUB_API_URL = "https://api.github.com/repos/wimvdon/assistant/releases/latest"
-    const val GITHUB_RELEASE_URL = "https://github.com/wimvdon/assistant/releases/latest"
 }

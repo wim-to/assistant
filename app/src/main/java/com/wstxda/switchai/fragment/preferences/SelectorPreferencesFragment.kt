@@ -7,7 +7,6 @@ import com.wstxda.switchai.R
 import com.wstxda.switchai.fragment.BasePreferenceFragment
 import com.wstxda.switchai.preference.MultiSelectListPreference
 import com.wstxda.switchai.ui.component.AssistantManagerDialog
-import com.wstxda.switchai.ui.component.AssistantGridDialog
 import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.viewmodel.AssistantSelectorViewModel
 
@@ -25,14 +24,6 @@ class SelectorPreferencesFragment : BasePreferenceFragment() {
                 Constants.SELECTOR_MANAGER_MANUAL_PREF_KEY
             )?.isVisible = !isDynamic
         }
-    }
-
-    override fun onPreferenceTreeClick(preference: Preference): Boolean {
-        if (preference.key == Constants.SELECTOR_GRID_PREF_KEY) {
-            AssistantGridDialog.show(parentFragmentManager)
-            return true
-        }
-        return super.onPreferenceTreeClick(preference)
     }
 
     override fun onDisplayPreferenceDialog(preference: Preference) {

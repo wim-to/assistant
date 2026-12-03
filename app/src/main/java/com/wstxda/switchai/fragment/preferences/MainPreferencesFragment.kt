@@ -1,19 +1,19 @@
 package com.wstxda.switchai.fragment.preferences
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.net.toUri
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.transition.MaterialSharedAxis
 import com.wstxda.switchai.R
 import com.wstxda.switchai.fragment.BasePreferenceFragment
 import com.wstxda.switchai.preference.DigitalAssistantPreference
-import com.wstxda.switchai.ui.component.AssistantTutorialBottomSheet
 import com.wstxda.switchai.ui.component.DigitalAssistantSetupDialog
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.Constants
@@ -34,11 +34,7 @@ class MainPreferencesFragment : BasePreferenceFragment() {
             val isDone = digitalAssistantPreference.checkDigitalAssistSetupStatus()
             settingsViewModel.setAssistSetupDone(isDone)
             digitalAssistantPreference.updateDigitalAssistantPreferences(isDone)
-            if (isDone) {
-                AssistantTutorialBottomSheet.show(childFragmentManager)
-            } else {
-                setupDigitalAssistantClickListener()
-            }
+            if (!isDone) setupDigitalAssistantClickListener()
         }
     }
 
@@ -70,6 +66,7 @@ class MainPreferencesFragment : BasePreferenceFragment() {
         setupDigitalAssistantClickListener()
         setupDigitalAssistantIconPreferenceListener()
         setupNavigationPreferences()
+        setupFooter()
     }
 
     override fun setupObservers() {
@@ -83,27 +80,11 @@ class MainPreferencesFragment : BasePreferenceFragment() {
 
     override fun showNavigationIcon(): Boolean = false
 
-    override fun onToolbarCreated(toolbar: MaterialToolbar) {
-        toolbar.inflateMenu(R.menu.main_menu)
-        toolbar.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                R.id.action_show_tutorial -> {
-                    AssistantTutorialBottomSheet.show(childFragmentManager)
-                    true
-                }
-
-                else -> false
-            }
-        }
-    }
-
     private fun setupNavigationPreferences() {
         val navActions = mapOf(
             Constants.NAV_SELECTOR_PREF_KEY to R.id.settingsFragmentSelector,
-            Constants.NAV_ACCESSIBILITY_PREF_KEY to R.id.settingsFragmentAccessibility,
             Constants.NAV_SHORTCUTS_PREF_KEY to R.id.settingsFragmentShortcuts,
             Constants.NAV_APPEARANCE_PREF_KEY to R.id.settingsFragmentAppearance,
-            Constants.NAV_ABOUT_PREF_KEY to R.id.settingsFragmentAbout,
         )
 
         navActions.forEach { (key, actionId) ->
@@ -117,6 +98,17 @@ class MainPreferencesFragment : BasePreferenceFragment() {
         }
     }
 
+    private fun setupFooter() {
+        val footer = findPreference<Preference>(Constants.FOOTER_PREF_KEY) ?: return
+        val version = runCatching {
+            requireContext().packageManager.getPackageInfo(requireContext().packageName, 0).versionName
+        }.getOrNull()
+        footer.title = listOfNotNull(getString(R.string.app_name), version).joinToString(" ")
+        footer.setOnPreferenceClickListener {
+            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Constants.SOURCE_CODE_URL.toUri())) }
+            true
+        }
+    }
 
     private fun setupInitialVisibility() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
