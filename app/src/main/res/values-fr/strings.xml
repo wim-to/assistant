@@ -20,6 +20,13 @@
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
     <string name="instinct">Instinct</string>
+    <string name="mode_new_chat">Nouveau chat</string>
+    <string name="mode_images">Images</string>
+    <string name="mode_ai_mode">Mode IA</string>
+    <string name="chatgpt_new_chat">ChatGPT · Nouveau chat</string>
+    <string name="chatgpt_images">ChatGPT · Images</string>
+    <string name="claude_new_chat">Claude · Nouveau chat</string>
+    <string name="google_ai_mode">Google · Mode IA</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -90,7 +97,6 @@
     <string name="selector_search_hint">Rechercher des assistants</string>
     <string name="selector_search_empty">Aucun assistant trouvé</string>
     <string name="selector_category_pin">Épinglés</string>
-    <string name="selector_category_recent">Utilisés récemment</string>
     <string name="selector_category_all">Assistants</string>
     <string name="selector_category_not_installed">Non installés</string>
     <string name="selector_tip_reorder">Pour réorganiser vos assistants épinglés, appuyez de manière prolongée sur l’un d’eux, puis faites-le glisser.</string>
@@ -122,6 +128,4 @@
     <string name="widget_open_assistant">Ouvrir %1$s</string>
     <string name="widget_add_assistants">Ajouter</string>
     <string name="widget_instinct_subtitle">Discussion WhatsApp</string>
-    <string name="widget_claude_waiting">%1$s. Sessions qui vous attendent : %2$d</string>
-    <string name="widget_claude_working">%1$s. Une session est en cours</string>
 </resources>

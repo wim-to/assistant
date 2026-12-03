@@ -25,6 +25,13 @@
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
     <string name="instinct">Instinct</string>
+    <string name="mode_new_chat">Yeni sohbet</string>
+    <string name="mode_images">Görseller</string>
+    <string name="mode_ai_mode">Yapay Zeka Modu</string>
+    <string name="chatgpt_new_chat">ChatGPT · Yeni sohbet</string>
+    <string name="chatgpt_images">ChatGPT · Görseller</string>
+    <string name="claude_new_chat">Claude · Yeni sohbet</string>
+    <string name="google_ai_mode">Google · Yapay Zeka Modu</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -132,7 +139,6 @@
     <string name="selector_search_empty">Asistan bulunamadı</string>
     <!--categories-->
     <string name="selector_category_pin">Sabitlenenler</string>
-    <string name="selector_category_recent">Son kullanılanlar</string>
     <string name="selector_category_all">Asistanlar</string>
     <string name="selector_category_not_installed">Yüklü değil</string>
     <!--tips-->
@@ -182,6 +188,4 @@
     <string name="widget_open_assistant">%1$s uygulamasını aç</string>
     <string name="widget_add_assistants">Ekle</string>
     <string name="widget_instinct_subtitle">WhatsApp sohbeti</string>
-    <string name="widget_claude_waiting">%1$s. Seni bekleyen oturumlar: %2$d</string>
-    <string name="widget_claude_working">%1$s. Bir oturum çalışıyor</string>
 </resources>

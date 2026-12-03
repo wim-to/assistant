@@ -25,6 +25,13 @@
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
     <string name="instinct">Instinct</string>
+    <string name="mode_new_chat">دردشة جديدة</string>
+    <string name="mode_images">الصور</string>
+    <string name="mode_ai_mode">وضع الذكاء الاصطناعي</string>
+    <string name="chatgpt_new_chat">ChatGPT · دردشة جديدة</string>
+    <string name="chatgpt_images">ChatGPT · الصور</string>
+    <string name="claude_new_chat">Claude · دردشة جديدة</string>
+    <string name="google_ai_mode">Google · وضع الذكاء الاصطناعي</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -132,7 +139,6 @@
     <string name="selector_search_empty">لم يتم العثور على مساعدين</string>
     <!--categories-->
     <string name="selector_category_pin">مثبت</string>
-    <string name="selector_category_recent">المستخدمة مؤخرًا</string>
     <string name="selector_category_all">المساعدين</string>
     <string name="selector_category_not_installed">غير مثبت</string>
     <!--tips-->
@@ -182,6 +188,4 @@
     <string name="widget_open_assistant">فتح %1$s</string>
     <string name="widget_add_assistants">إضافة</string>
     <string name="widget_instinct_subtitle">محادثة واتساب</string>
-    <string name="widget_claude_waiting">%1$s. جلسات بانتظارك: %2$d</string>
-    <string name="widget_claude_working">%1$s. جلسة قيد العمل</string>
 </resources>

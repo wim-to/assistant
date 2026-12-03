@@ -25,6 +25,13 @@
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
     <string name="instinct">Instinct</string>
+    <string name="mode_new_chat">Новий чат</string>
+    <string name="mode_images">Зображення</string>
+    <string name="mode_ai_mode">Режим ШІ</string>
+    <string name="chatgpt_new_chat">ChatGPT · Новий чат</string>
+    <string name="chatgpt_images">ChatGPT · Зображення</string>
+    <string name="claude_new_chat">Claude · Новий чат</string>
+    <string name="google_ai_mode">Google · Режим ШІ</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -132,7 +139,6 @@
     <string name="selector_search_empty">Асистентів не знайдено</string>
     <!--categories-->
     <string name="selector_category_pin">Закреплені</string>
-    <string name="selector_category_recent">Нещодавно використані</string>
     <string name="selector_category_all">Асистенти</string>
     <string name="selector_category_not_installed">Не встановлені</string>
     <!--tips-->
@@ -182,6 +188,4 @@
     <string name="widget_open_assistant">Відкрити %1$s</string>
     <string name="widget_add_assistants">Додати</string>
     <string name="widget_instinct_subtitle">Чат у WhatsApp</string>
-    <string name="widget_claude_waiting">%1$s. Сеанси чекають на вас: %2$d</string>
-    <string name="widget_claude_working">%1$s. Сеанс виконується</string>
 </resources>

@@ -20,6 +20,13 @@
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
     <string name="instinct">Instinct</string>
+    <string name="mode_new_chat">Nieuwe chat</string>
+    <string name="mode_images">Afbeeldingen</string>
+    <string name="mode_ai_mode">AI-modus</string>
+    <string name="chatgpt_new_chat">ChatGPT · Nieuwe chat</string>
+    <string name="chatgpt_images">ChatGPT · Afbeeldingen</string>
+    <string name="claude_new_chat">Claude · Nieuwe chat</string>
+    <string name="google_ai_mode">Google · AI-modus</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -90,7 +97,6 @@
     <string name="selector_search_hint">Assistenten zoeken</string>
     <string name="selector_search_empty">Geen assistenten gevonden</string>
     <string name="selector_category_pin">Vastgezet</string>
-    <string name="selector_category_recent">Recent gebruikt</string>
     <string name="selector_category_all">Assistenten</string>
     <string name="selector_category_not_installed">Niet geïnstalleerd</string>
     <string name="selector_tip_reorder">Houd een vastgezette assistent ingedrukt en sleep hem naar de plek die je wilt.</string>
@@ -122,6 +128,4 @@
     <string name="widget_open_assistant">%1$s openen</string>
     <string name="widget_add_assistants">Toevoegen</string>
     <string name="widget_instinct_subtitle">WhatsApp-chat</string>
-    <string name="widget_claude_waiting">%1$s. Sessies die op je wachten: %2$d</string>
-    <string name="widget_claude_working">%1$s. Er loopt een sessie</string>
 </resources>

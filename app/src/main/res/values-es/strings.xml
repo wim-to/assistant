@@ -20,6 +20,13 @@
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
     <string name="instinct">Instinct</string>
+    <string name="mode_new_chat">Nuevo chat</string>
+    <string name="mode_images">Imágenes</string>
+    <string name="mode_ai_mode">Modo IA</string>
+    <string name="chatgpt_new_chat">ChatGPT · Nuevo chat</string>
+    <string name="chatgpt_images">ChatGPT · Imágenes</string>
+    <string name="claude_new_chat">Claude · Nuevo chat</string>
+    <string name="google_ai_mode">Google · Modo IA</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
@@ -90,7 +97,6 @@
     <string name="selector_search_hint">Buscar asistentes</string>
     <string name="selector_search_empty">No se han encontrado asistentes</string>
     <string name="selector_category_pin">Fijados</string>
-    <string name="selector_category_recent">Usados recientemente</string>
     <string name="selector_category_all">Asistentes</string>
     <string name="selector_category_not_installed">No instalados</string>
     <string name="selector_tip_reorder">Mantén pulsado un asistente fijado y arrástralo a la posición que quieras.</string>
@@ -122,6 +128,4 @@
     <string name="widget_open_assistant">Abrir %1$s</string>
     <string name="widget_add_assistants">Añadir</string>
     <string name="widget_instinct_subtitle">Chat de WhatsApp</string>
-    <string name="widget_claude_waiting">%1$s. Sesiones que te esperan: %2$d</string>
-    <string name="widget_claude_working">%1$s. Una sesión está en curso</string>
 </resources>

@@ -84,7 +84,6 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
         assistantSelectorAdapter = AssistantSelectorAdapter(
             onAssistantClicked = { key ->
                 openAssistant(key)
-                viewModel.updateRecentlyUsedAssistants(key)
                 dismiss()
             },
             onPinClicked = { key -> viewModel.togglePinAssistant(key) },

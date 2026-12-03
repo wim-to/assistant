@@ -26,8 +26,6 @@ import com.wstxda.switchai.widget.utils.WidgetAssistants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
 
 class AssistantSelectorViewModel(application: Application) : AndroidViewModel(application),
     SharedPreferences.OnSharedPreferenceChangeListener {
@@ -47,7 +45,6 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     val isDynamicModeEnabled: LiveData<Boolean> = _isDynamicModeEnabled
 
     private val pinnedAssistantKeys = mutableListOf<String>()
-    private val recentlyUsedAssistants = mutableListOf<Pair<String, Long>>()
 
     private val assistantStatePreferences by lazy {
         getApplication<Application>().getSharedPreferences(
@@ -171,20 +168,6 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
         }
     }
 
-    fun updateRecentlyUsedAssistants(assistantKey: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            recentlyUsedAssistants.removeAll { it.first == assistantKey }
-            recentlyUsedAssistants.add(0, Pair(assistantKey, System.currentTimeMillis()))
-            while (recentlyUsedAssistants.size > Constants.CAT_MAX_RECENTLY_USED) {
-                recentlyUsedAssistants.removeAt(recentlyUsedAssistants.size - 1)
-            }
-            val jsonString = serializeRecentlyUsedAssistantsToJson(recentlyUsedAssistants)
-            assistantStatePreferences.edit {
-                putString(Constants.CAT_RECENTLY_USED_ASSISTANTS_KEY, jsonString)
-            }
-        }
-    }
-
     private fun savePinnedAssistantsOrder() {
         assistantStatePreferences.edit {
             putString(Constants.CAT_PINNED_ASSISTANTS_KEY, pinnedAssistantKeys.joinToString(","))
@@ -214,19 +197,8 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                 pinnedAssistantKeys.addAll(WidgetAssistants.pinned(getApplication()))
             }
         }
-
-        val recentJsonString = assistantStatePreferences.getString(
-            Constants.CAT_RECENTLY_USED_ASSISTANTS_KEY, null
-        )
-        if (recentJsonString != null) {
-            try {
-                val loadedRecentAssistants = parseRecentlyUsedAssistantsFromJson(recentJsonString)
-                recentlyUsedAssistants.clear()
-                recentlyUsedAssistants.addAll(loadedRecentAssistants)
-            } catch (_: Exception) {
-                assistantStatePreferences.edit { remove(Constants.CAT_RECENTLY_USED_ASSISTANTS_KEY) }
-            }
-        }
+        // Recently used was removed; forget what older versions stored.
+        assistantStatePreferences.edit { remove(Constants.CAT_RECENTLY_USED_ASSISTANTS_KEY) }
     }
 
     private fun getVisibleAssistantDetails(installedKeys: Set<String>): List<AssistantItem> {
@@ -250,8 +222,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                 iconRes = assistantResourcesManager.getAssistantIcon(key),
                 badgeRes = assistantResourcesManager.getModeBadge(key),
                 isInstalled = key in installedKeys,
-                isPinned = key in pinnedAssistantKeys,
-                lastUsedTime = recentlyUsedAssistants.find { it.first == key }?.second ?: 0L
+                isPinned = key in pinnedAssistantKeys
             )
         }
     }
@@ -265,14 +236,12 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
 
         return buildList {
             val pinnedAssistants = installedAssistants.filter { it.isPinned }
-            val unpinnedItems = installedAssistants.filterNot { it.isPinned }
+            val otherItems = installedAssistants.filterNot { it.isPinned }
 
             val pinnedItems =
                 pinnedAssistantKeys.mapNotNull { key -> pinnedAssistants.find { it.key == key } }
                     .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
 
-            val recentKeys = recentlyUsedAssistants.map { it.first }.toSet()
-            val (recentItems, otherItems) = unpinnedItems.partition { it.key in recentKeys }
 
             if (pinnedItems.isNotEmpty()) {
                 add(
@@ -288,17 +257,6 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                     add(AssistantSelectorRecyclerView.ReorderTip)
                 }
                 addAll(pinnedItems)
-            }
-            if (recentItems.isNotEmpty()) {
-                add(
-                    AssistantSelectorRecyclerView.CategoryHeader(
-                        title = context.getString(R.string.selector_category_recent),
-                        count = recentItems.size
-                    )
-                )
-                val sortedRecent = recentItems.sortedByDescending { it.lastUsedTime }
-                    .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
-                addAll(sortedRecent)
             }
             if (otherItems.isNotEmpty()) {
                 add(
@@ -323,29 +281,6 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                 addAll(sortedNotInstalled)
             }
         }
-    }
-
-    private fun serializeRecentlyUsedAssistantsToJson(list: List<Pair<String, Long>>): String {
-        val jsonArray = JSONArray()
-        list.forEach { pair ->
-            val jsonObject = JSONObject()
-            jsonObject.put("key", pair.first)
-            jsonObject.put("ts", pair.second)
-            jsonArray.put(jsonObject)
-        }
-        return jsonArray.toString()
-    }
-
-    private fun parseRecentlyUsedAssistantsFromJson(jsonString: String): List<Pair<String, Long>> {
-        val list = mutableListOf<Pair<String, Long>>()
-        val jsonArray = JSONArray(jsonString)
-        for (i in 0 until jsonArray.length()) {
-            val jsonObject = jsonArray.getJSONObject(i)
-            val key = jsonObject.getString("key")
-            val ts = jsonObject.getLong("ts")
-            list.add(Pair(key, ts))
-        }
-        return list
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
