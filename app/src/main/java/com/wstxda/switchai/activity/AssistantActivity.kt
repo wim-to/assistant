@@ -35,11 +35,17 @@ abstract class AssistantActivity : BaseActivity() {
     fun createAssistantIntent(
         packageName: String, voiceInputActivity: String, defaultActivity: String
     ): Intent {
-        val useVoiceInput = preferenceHelper.getBoolean(Constants.VOICE_INPUT_PREF_KEY, true)
-        val className = if (useVoiceInput) voiceInputActivity else defaultActivity
+        // The widget opens apps the way the launcher does; voice input is for the assist gesture.
+        val openMainScreen = intent.getBooleanExtra(Constants.EXTRA_OPEN_MAIN_SCREEN, false)
+        val useVoiceInput = !openMainScreen &&
+            preferenceHelper.getBoolean(Constants.VOICE_INPUT_PREF_KEY, true)
+        if (useVoiceInput) return Intent().setComponent(ComponentName(packageName, voiceInputActivity))
 
-        return Intent().apply {
-            component = ComponentName(packageName, className)
-        }
+        // Start the app on its main screen, as from the launcher, instead of bringing back
+        // whatever screen (such as an old conversation) its task was left on.
+        return Intent(Intent.ACTION_MAIN)
+            .addCategory(Intent.CATEGORY_LAUNCHER)
+            .setComponent(ComponentName(packageName, defaultActivity))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
     }
 }
