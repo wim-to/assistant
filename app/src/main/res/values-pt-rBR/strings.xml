@@ -249,11 +249,6 @@
     <string name="widget_open_assistant">Abrir %1$s</string>
     <string name="widget_add_assistants">Adicionar</string>
     <string name="widget_instinct_subtitle">Conversa no WhatsApp</string>
-    <string name="pref_widget_assistants">Assistentes do widget</string>
-    <string name="pref_widget_assistants_none">Nenhum ainda. Toque para escolher.</string>
-    <string name="pref_widget_assistants_hint">Os assistentes marcados aparecem no widget e no topo do seletor. Arraste para mudar a ordem.</string>
-    <string name="pref_widget_assistants_save">Salvar</string>
-    <string name="pref_widget_assistants_drag">Arraste para reordenar %1$s</string>
     <string name="clauder_status_waiting">Precisa de você</string>
     <string name="clauder_status_working">Trabalhando</string>
     <string name="clauder_status_review">Pronto para revisão</string>

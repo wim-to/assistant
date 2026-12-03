@@ -157,11 +157,6 @@
     <string name="widget_open_assistant">%1$s openen</string>
     <string name="widget_add_assistants">Toevoegen</string>
     <string name="widget_instinct_subtitle">WhatsApp-chat</string>
-    <string name="pref_widget_assistants">Assistenten in de widget</string>
-    <string name="pref_widget_assistants_none">Nog geen. Tik om te kiezen.</string>
-    <string name="pref_widget_assistants_hint">Aangevinkte assistenten staan in de widget en bovenaan de kiezer. Sleep om de volgorde te wijzigen.</string>
-    <string name="pref_widget_assistants_save">Opslaan</string>
-    <string name="pref_widget_assistants_drag">Volgorde van %1$s wijzigen</string>
     <string name="clauder_status_waiting">Heeft je nodig</string>
     <string name="clauder_status_working">Bezig</string>
     <string name="clauder_status_review">Klaar voor review</string>

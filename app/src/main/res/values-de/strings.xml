@@ -157,11 +157,6 @@
     <string name="widget_open_assistant">%1$s öffnen</string>
     <string name="widget_add_assistants">Hinzufügen</string>
     <string name="widget_instinct_subtitle">WhatsApp-Chat</string>
-    <string name="pref_widget_assistants">Assistenten im Widget</string>
-    <string name="pref_widget_assistants_none">Noch keine. Tippe zum Auswählen.</string>
-    <string name="pref_widget_assistants_hint">Markierte Assistenten erscheinen im Widget und oben in der Auswahl. Zieh sie, um die Reihenfolge zu ändern.</string>
-    <string name="pref_widget_assistants_save">Speichern</string>
-    <string name="pref_widget_assistants_drag">%1$s neu anordnen</string>
     <string name="clauder_status_waiting">Braucht dich</string>
     <string name="clauder_status_working">Arbeitet</string>
     <string name="clauder_status_review">Bereit zur Prüfung</string>

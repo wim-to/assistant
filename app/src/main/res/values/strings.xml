@@ -257,11 +257,6 @@
     <string name="widget_open_assistant">Open %1$s</string>
     <string name="widget_add_assistants">Add</string>
     <string name="widget_instinct_subtitle">WhatsApp chat</string>
-    <string name="pref_widget_assistants">Widget assistants</string>
-    <string name="pref_widget_assistants_none">None yet. Tap to choose.</string>
-    <string name="pref_widget_assistants_hint">Checked assistants show in the widget and at the top of the picker. Drag to change the order.</string>
-    <string name="pref_widget_assistants_save">Save</string>
-    <string name="pref_widget_assistants_drag">Drag to reorder %1$s</string>
 
     <!--open assistant messages-->
 

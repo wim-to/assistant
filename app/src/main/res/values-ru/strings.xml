@@ -249,11 +249,6 @@
     <string name="widget_open_assistant">Открыть %1$s</string>
     <string name="widget_add_assistants">Добавить</string>
     <string name="widget_instinct_subtitle">Чат в WhatsApp</string>
-    <string name="pref_widget_assistants">Ассистенты виджета</string>
-    <string name="pref_widget_assistants_none">Пока нет. Нажмите, чтобы выбрать.</string>
-    <string name="pref_widget_assistants_hint">Отмеченные ассистенты показываются в виджете и вверху списка выбора. Перетащите, чтобы изменить порядок.</string>
-    <string name="pref_widget_assistants_save">Сохранить</string>
-    <string name="pref_widget_assistants_drag">Перетащите, чтобы переместить %1$s</string>
     <string name="clauder_status_waiting">Ждёт вас</string>
     <string name="clauder_status_working">Работает</string>
     <string name="clauder_status_review">Готово к проверке</string>
