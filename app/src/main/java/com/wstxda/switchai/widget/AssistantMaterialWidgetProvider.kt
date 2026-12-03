@@ -86,7 +86,11 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             val shortcuts = WidgetAssistants.shortcuts(context)
             val modes = if (layout.showSlots) foldedModes(context, default, resources) else emptyList()
             setupModeButtons(context, appWidgetId, views, layout, resources, modes)
-            setupSlots(context, appWidgetId, views, layout, resources, shortcuts - modes.toSet())
+            // A main button with a mode on it takes the room of one more pin per mode.
+            val slotCount = (layout.slots - modes.size).coerceAtLeast(0)
+            setupSlots(
+                context, appWidgetId, views, layout, slotCount, resources, shortcuts - modes.toSet()
+            )
         }
         return views
     }
@@ -96,16 +100,21 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         appWidgetId: Int,
         views: RemoteViews,
         layout: Layout,
+        slotCount: Int,
         resources: AssistantResourcesManager,
         pinned: List<String>,
     ) {
-        val shortcuts = pinned.take(layout.slots)
-        views.setViewVisibility(R.id.slot_row, if (layout.showSlots) View.VISIBLE else View.GONE)
+        val shortcuts = pinned.take(slotCount)
+        views.setViewVisibility(
+            R.id.slot_row, if (layout.showSlots && slotCount > 0) View.VISIBLE else View.GONE
+        )
 
         SLOT_IDS.take(layout.slots).forEachIndexed { index, slot ->
             val (slotId, iconId, labelId) = slot
             val key = shortcuts.getOrNull(index)
             when {
+                index >= slotCount -> views.setViewVisibility(slotId, View.GONE)
+
                 key != null -> {
                     val name = resources.getAssistantFullName(key)
                     views.setViewVisibility(slotId, View.VISIBLE)

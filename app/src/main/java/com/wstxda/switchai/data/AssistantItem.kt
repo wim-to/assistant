@@ -10,4 +10,8 @@ data class AssistantItem(
     val isInstalled: Boolean,
     /** Modes of this app listed right next to it, shown as round buttons on its row. */
     val modes: List<AssistantItem> = emptyList(),
+    /** Extra line under the name, such as where it sits on the widget. */
+    val note: String? = null,
+    /** Whether the row shows its pin (or add/remove) button. */
+    val canPin: Boolean = true,
 )

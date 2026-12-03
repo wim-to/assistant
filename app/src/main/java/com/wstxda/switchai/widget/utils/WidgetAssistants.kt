@@ -39,7 +39,7 @@ object WidgetAssistants {
     fun widgetList(context: Context): List<String> {
         val prefs = context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
         val stored = prefs.getString(Constants.WIDGET_ASSISTANTS_KEY, null)
-            ?: return pinned(context)
+            ?: return (listOf(defaultAssistant(context)) + pinned(context)).distinct()
         return stored.split(',').filter { it in AssistantsMap.assistantActivity }.distinct()
     }
 

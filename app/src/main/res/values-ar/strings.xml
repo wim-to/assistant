@@ -190,8 +190,11 @@
     <string name="widget_instinct_subtitle">محادثة واتساب</string>
     <string name="widget_settings_title">الأداة</string>
     <string name="widget_settings_summary">اختر مساعدي الأداة وترتيبهم</string>
-    <string name="widget_settings_hint">يظهر المساعدون المحددون في الأداة بهذا الترتيب. مساعدك الافتراضي هو الزر الكبير. ضع أوضاعه بعده مباشرة، مثل Claude محادثة جديدة بعد Claude، لتظهر كأزرار دائرية عليه.</string>
+    <string name="widget_settings_hint">يظهر المساعدون في الأداة بهذا الترتيب. مساعدك الافتراضي هو الزر الكبير. ضع أوضاعه بعده مباشرة، مثل Claude دردشة جديدة بعد Claude، لتظهر كأزرار دائرية عليه. المس مساعدًا مع الاستمرار لنقله.</string>
     <string name="widget_settings_main_button">الزر الرئيسي</string>
     <string name="widget_settings_on_main_button">زر دائري على الزر الرئيسي</string>
-    <string name="widget_settings_drag">اسحب لنقل %1$s</string>
+    <string name="widget_settings_category_on">في الأداة</string>
+    <string name="widget_settings_category_off">مساعدون آخرون</string>
+    <string name="widget_settings_add">إضافة %1$s إلى الأداة</string>
+    <string name="widget_settings_remove">إزالة %1$s من الأداة</string>
 </resources>

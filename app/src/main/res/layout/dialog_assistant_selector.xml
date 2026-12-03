@@ -55,7 +55,7 @@
         style="?attr/materialDividerStyle"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:dividerColor="@color/divider_color"
+        app:dividerColor="?attr/colorOutlineVariant"
         app:dividerThickness="1dp" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -101,6 +101,6 @@
         style="?attr/materialDividerStyle"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:dividerColor="@color/divider_color"
+        app:dividerColor="?attr/colorOutlineVariant"
         app:dividerThickness="1dp" />
 </androidx.appcompat.widget.LinearLayoutCompat>
