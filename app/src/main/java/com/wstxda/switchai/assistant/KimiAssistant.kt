@@ -20,7 +20,6 @@ class KimiAssistant : AssistantActivity() {
 
     private fun createKimiIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.moonshot.kimichat.MainActivity",
-        voiceInputActivity = "com.moonshot.kimichat.MainActivity"
+        defaultActivity = "com.moonshot.kimichat.MainActivity"
     )
 }

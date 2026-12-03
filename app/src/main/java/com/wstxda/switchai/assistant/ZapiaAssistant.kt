@@ -20,7 +20,6 @@ class ZapiaAssistant : AssistantActivity() {
 
     private fun createZapiaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.brainlogic.zapia.MainActivity",
-        voiceInputActivity = "com.brainlogic.zapia.MainActivity"
+        defaultActivity = "com.brainlogic.zapia.MainActivity"
     )
 }

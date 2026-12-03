@@ -34,12 +34,6 @@
         app:layout="@layout/preference_material_middle" />
 
     <Preference
-        android:icon="@drawable/ic_voice_input"
-        android:key="nav_voice_input"
-        android:title="@string/pref_screen_voice_input"
-        app:layout="@layout/preference_material_middle" />
-
-    <Preference
         android:icon="@drawable/ic_accessibility"
         android:key="nav_accessibility"
         android:title="@string/pref_screen_accessibility"

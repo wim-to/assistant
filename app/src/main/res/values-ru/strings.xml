@@ -62,7 +62,6 @@
 
     <string name="pref_screen_appearance">Внешний вид</string>
     <string name="pref_screen_selector">Выбор ассистента</string>
-    <string name="pref_screen_voice_input">Голосовой ввод</string>
     <string name="pref_screen_accessibility">Специальные возможности</string>
     <string name="pref_screen_shortcuts">Ярлыки</string>
     <string name="pref_screen_about">О приложении</string>
@@ -71,7 +70,6 @@
 
     <string name="pref_category_manager">Управление</string>
     <string name="pref_category_appearance">Внешний вид</string>
-    <string name="pref_category_advanced">Расширенные</string>
 
     <!--digital assistant header-->
 
@@ -103,16 +101,6 @@
     <!--appearance-->
     <string name="pref_selector_grid">Сетка ассистентов</string>
     <string name="pref_selector_grid_summary">Настройте количество столбцов в сетке ассистентов</string>
-
-    <!--voice input-->
-
-    <string name="pref_voice_input">Использовать голосовой ввод</string>
-    <string name="pref_voice_input_summary">Если включено, вместо главного экрана в поддерживаемых ассистентах будет использоваться активность голосового ввода.</string>
-
-    <string name="pref_voice_input_support">Поддерживаемые ассистенты:</string>
-    <!--shizuku-->
-    <string name="pref_voice_input_shizuku">Использовать Shizuku</string>
-    <string name="pref_voice_input_shizuku_summary">Используйте Shizuku для включения голосового ввода для отдельных ассистентов и улучшения удобства использования</string>
 
     <!--accessibility-->
 
@@ -151,25 +139,6 @@
     <string name="theme_system">Системная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
-
-    <!--shizuku setup-->
-
-    <string name="app_shizuku_setup">Настройка Shizuku</string>
-    <string name="shizuku_start_title">Запустите Shizuku</string>
-    <string name="shizuku_permission_title">Предоставьте доступ</string>
-    <!--messages-->
-    <string name="shizuku_start_message">Установите и запустите службу на устройстве</string>
-    <string name="shizuku_permission_message">Разрешите Assistant использовать Shizuku</string>
-    <string name="shizuku_unsupported_message">Обновите Shizuku, чтобы продолжить</string>
-    <string name="browser_not_found_message">Браузер не найден. Установите или включите браузер</string>
-    <string name="shizuku_info_message">Shizuku позволяет некоторым ассистентам открывать действия голосового ввода, которые обычно недоступны другим приложениям.</string>
-    <!--buttons-->
-    <string name="shizuku_install_button">Установить</string>
-    <string name="shizuku_open_button">Открыть</string>
-    <string name="shizuku_ready_button">Готово</string>
-    <string name="shizuku_grant_access_button">Предоставить доступ</string>
-    <string name="shizuku_granted_button">Доступ предоставлен</string>
-    <string name="shizuku_continue_button">Продолжить</string>
 
     <!--setup digital assistant dialog-->
 

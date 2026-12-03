@@ -20,7 +20,6 @@ class LinerAssistant : AssistantActivity() {
 
     private fun createLinerIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.getliner.liner.MainActivity",
-        voiceInputActivity = "com.getliner.liner.MainActivity"
+        defaultActivity = "com.getliner.liner.MainActivity"
     )
 }

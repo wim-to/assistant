@@ -20,7 +20,6 @@ class PiAssistant : AssistantActivity() {
 
     private fun createPiIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "ai.inflection.pi.MainActivity",
-        voiceInputActivity = "ai.inflection.pi.MainActivity"
+        defaultActivity = "ai.inflection.pi.MainActivity"
     )
 }

@@ -20,7 +20,6 @@ class PoeAssistant : AssistantActivity() {
 
     private fun createPoeIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.poe.MainActivity",
-        voiceInputActivity = "com.poe.MainActivity"
+        defaultActivity = "com.poe.MainActivity"
     )
 }

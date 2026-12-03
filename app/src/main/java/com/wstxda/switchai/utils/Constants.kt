@@ -27,14 +27,6 @@ object Constants {
     const val SELECTOR_MANAGER_DYNAMIC_PREF_KEY = "selector_manager_dynamic"
 
     // -------------------------------------------------------------------------
-    // Preferences keys — voice input
-    // -------------------------------------------------------------------------
-
-    const val VOICE_INPUT_PREF_KEY = "voice_input"
-    const val VOICE_INPUT_SHIZUKU_PREF_KEY = "voice_input_shizuku"
-    const val VOICE_INPUT_SHIZUKU_SETUP_PREF_KEY = "voice_input_shizuku_setup"
-
-    // -------------------------------------------------------------------------
     // Preferences keys — accessibility
     // -------------------------------------------------------------------------
 
@@ -62,7 +54,6 @@ object Constants {
     // -------------------------------------------------------------------------
 
     const val NAV_SELECTOR_PREF_KEY = "nav_selector"
-    const val NAV_VOICE_INPUT_PREF_KEY = "nav_voice_input"
     const val NAV_ACCESSIBILITY_PREF_KEY = "nav_accessibility"
     const val NAV_SHORTCUTS_PREF_KEY = "nav_shortcuts"
     const val NAV_APPEARANCE_PREF_KEY = "nav_appearance"
@@ -149,25 +140,6 @@ object Constants {
     const val IS_WARN_DISMISSED = "is_warn_dismissed"
 
     const val PREFS_NAME = "assistant_selector_prefs"
-
-    const val STATE_SHIZUKU_SETUP_SHOWN = "shizuku_setup_shown"
-    const val STATE_SHIZUKU_LAUNCH_STARTED = "shizuku_launch_started"
-    const val STATE_SHIZUKU_PERMISSION_INVALIDATED = "shizuku_permission_invalidated"
-
-    // -------------------------------------------------------------------------
-    // Shizuku
-    // -------------------------------------------------------------------------
-
-    const val SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"
-    const val SHIZUKU_PERMISSION_REQUEST_CODE = 1
-    const val SHIZUKU_SERVICE_PROCESS = "shizuku"
-    const val SHIZUKU_SERVICE_TAG = "switchai_shizuku"
-    const val SHIZUKU_SERVICE_VERSION = 1
-    const val EXTRA_SHIZUKU_SETUP_ONLY = "shizuku_setup_only"
-    const val EXTRA_SHIZUKU_TARGET_COMPONENT = "shizuku_target_component"
-    const val EXTRA_SHIZUKU_ERROR_MESSAGE = "shizuku_error_message"
-
-    const val SHIZUKU_DOWNLOAD_URL = "https://shizuku.rikka.app/download/"
 
     // -------------------------------------------------------------------------
     // Updater GitHub API

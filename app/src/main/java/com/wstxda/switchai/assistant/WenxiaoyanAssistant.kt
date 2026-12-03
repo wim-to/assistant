@@ -20,7 +20,6 @@ class WenxiaoyanAssistant : AssistantActivity() {
 
     private fun createWenxiaoyanIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.baidu.newapp.home.MainActivity",
-        voiceInputActivity = "com.baidu.newapp.home.MainActivity"
+        defaultActivity = "com.baidu.newapp.home.MainActivity"
     )
 }

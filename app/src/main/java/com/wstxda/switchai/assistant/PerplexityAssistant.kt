@@ -20,7 +20,6 @@ class PerplexityAssistant : AssistantActivity() {
 
     private fun createPerplexityIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "ai.perplexity.app.android.ui.main.MainActivity",
-        voiceInputActivity = "ai.perplexity.app.android.assistant.AssistantActivity"
+        defaultActivity = "ai.perplexity.app.android.ui.main.MainActivity"
     )
 }

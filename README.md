@@ -146,9 +146,6 @@ Quickly choose between installed AI assistant apps from your device's digital as
 #### Assistant selector
 Select which assistant to use each time you trigger your digital assistant—perfect for optimizing different workflows.
 
-#### Voice input support
-Hands-free support for AI assistants that enable voice commands.
-
 #### Shortcuts & Widgets
 Launch your selected assistant or the assistant selector directly from your home screen widget or Quick Settings tile. The widget shows your default assistant as a big button with your pinned assistants beside it, each one tap away, and it resizes from a single row to a scrolling list. Choose and order its assistants in Settings > Widget assistants. Entries that open one mode of an app, such as Claude New chat, carry a small badge so you can tell them apart. It works whether or not Assistant is your device assistant.
 

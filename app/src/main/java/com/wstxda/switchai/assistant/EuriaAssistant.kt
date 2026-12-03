@@ -20,7 +20,6 @@ class EuriaAssistant : AssistantActivity() {
 
     private fun createEuriaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.infomaniak.euria.MainActivity",
-        voiceInputActivity = "com.infomaniak.euria.MainActivity"
+        defaultActivity = "com.infomaniak.euria.MainActivity"
     )
 }

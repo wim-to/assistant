@@ -20,7 +20,6 @@ class MetaAssistant : AssistantActivity() {
 
     private fun createMetaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.facebook.stella.main.view.MainActivity",
-        voiceInputActivity = "com.facebook.stella.main.view.MainActivity"
+        defaultActivity = "com.facebook.stella.main.view.MainActivity"
     )
 }

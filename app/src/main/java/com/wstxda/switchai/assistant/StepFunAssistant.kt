@@ -20,7 +20,6 @@ class StepFunAssistant : AssistantActivity() {
 
     private fun createStepFunIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "cn.yuewen.ywapp.MainActivity",
-        voiceInputActivity = "cn.yuewen.ywapp.MainActivity"
+        defaultActivity = "cn.yuewen.ywapp.MainActivity"
     )
 }

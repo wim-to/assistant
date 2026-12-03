@@ -20,7 +20,6 @@ class GrokAssistant : AssistantActivity() {
 
     private fun createGrokIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "ai.x.grok.main.GrokActivity",
-        voiceInputActivity = "ai.x.grok.main.GrokActivity"
+        defaultActivity = "ai.x.grok.main.GrokActivity"
     )
 }

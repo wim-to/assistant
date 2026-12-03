@@ -20,7 +20,6 @@ class KrutiAssistant : AssistantActivity() {
 
     private fun createKrutiIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.app.krutrim.presentation.ui.screens.SiliconActivity",
-        voiceInputActivity = "com.app.krutrim.presentation.ui.screens.SiliconActivity"
+        defaultActivity = "com.app.krutrim.presentation.ui.screens.SiliconActivity"
     )
 }

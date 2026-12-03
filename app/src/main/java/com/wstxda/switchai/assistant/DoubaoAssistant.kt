@@ -20,7 +20,6 @@ class DoubaoAssistant : AssistantActivity() {
 
     private fun createDoubaoIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.larus.home.impl.MainActivity",
-        voiceInputActivity = "com.larus.home.impl.MainActivity"
+        defaultActivity = "com.larus.home.impl.MainActivity"
     )
 }

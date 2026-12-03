@@ -20,7 +20,6 @@ class QingyanAssistant : AssistantActivity() {
 
     private fun createQingyanIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.zhipuai.qingyan.MainActivity",
-        voiceInputActivity = "com.zhipuai.qingyan.MainActivity"
+        defaultActivity = "com.zhipuai.qingyan.MainActivity"
     )
 }

@@ -20,7 +20,6 @@ class  QwenAssistant : AssistantActivity() {
 
     private fun createQwenIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "ai.qwenlm.chat.android.MainActivity",
-        voiceInputActivity = "ai.qwenlm.chat.android.MainActivity"
+        defaultActivity = "ai.qwenlm.chat.android.MainActivity"
     )
 }
