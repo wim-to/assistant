@@ -23,10 +23,12 @@ class DigitalAssistantPreference(private val fragment: PreferenceFragmentCompat)
     fun updateDigitalAssistantPreferences(isAssistSetupDone: Boolean) {
         fragment.findPreference<Preference>(Constants.DIGITAL_ASSISTANT_SETUP_PREF_KEY)?.isVisible =
             !isAssistSetupDone
+        // The default assistant is used by the widget, shortcuts and tiles too, so it stays
+        // available even when this app is not the device assistant.
         fragment.findPreference<ListPreference>(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY)
             ?.apply {
-                isVisible = isAssistSetupDone
-                isEnabled = isAssistSetupDone
+                isVisible = true
+                isEnabled = true
             }
     }
 }

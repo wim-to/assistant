@@ -259,10 +259,10 @@
 
     <!--app widgets-->
 
-    <string name="widget_label">تصميم Material</string>
+    <string name="widget_label">المساعدون</string>
     <string name="widget_invisible_label">مخفي</string>
     <!--widget description-->
-    <string name="widget_description">ويدجيت بتصميم Material للوصول إلى مساعدك</string>
+    <string name="widget_description">مساعدك الافتراضي والمساعدون الذين تثبّتهم، كل منهم بنقرة واحدة</string>
     <string name="widget_invisible_description">ويدجيت مخفي للوصول إلى مساعدك</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">برنامج الشاشة الرئيسة لا يدعم تثبيت الويدجيت</string>
@@ -273,4 +273,15 @@
     <string name="assistant_open_error">تعذّر فتح المساعد</string>
     <string name="assistant_application_not_found">لم يتم العثور على التطبيق. برجاء تثبيته أولا.</string>
     <string name="assistant_not_implemented">لم يتم تنفيذ المساعد بعد…</string>
+    <string name="widget_assistants_title">المساعدون</string>
+    <string name="widget_default_assistant">المساعد الافتراضي</string>
+    <string name="widget_all_assistants">كل المساعدين</string>
+    <string name="widget_open_assistant">فتح %1$s</string>
+    <string name="widget_add_assistants">إضافة</string>
+    <string name="widget_instinct_subtitle">محادثة واتساب</string>
+    <string name="pref_widget_assistants">مساعدو الأداة</string>
+    <string name="pref_widget_assistants_none">لا شيء بعد. انقر للاختيار.</string>
+    <string name="pref_widget_assistants_hint">تظهر المساعدات المحددة في الأداة وفي أعلى المحدد. اسحب لتغيير الترتيب.</string>
+    <string name="pref_widget_assistants_save">حفظ</string>
+    <string name="pref_widget_assistants_drag">اسحب لإعادة ترتيب %1$s</string>
 </resources>

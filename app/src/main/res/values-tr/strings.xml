@@ -258,10 +258,10 @@
 
     <!--app widgets-->
 
-    <string name="widget_label">Material stili</string>
+    <string name="widget_label">Asistanlar</string>
     <string name="widget_invisible_label">Görünmez</string>
     <!--widget description-->
-    <string name="widget_description">Asistanınıza erişmek için Material tarzında bir widget</string>
+    <string name="widget_description">Varsayılan asistanınız ve sabitledikleriniz, tek dokunuşla</string>
     <string name="widget_invisible_description">Asistanınıza erişmek için görünmez bir widget</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Başlatıcınız widget sabitlemeyi desteklemiyor</string>
@@ -272,4 +272,15 @@
     <string name="assistant_open_error">Asistan açılamadı</string>
     <string name="assistant_application_not_found">Uygulama bulunamadı. Lütfen önce yükleyin.</string>
     <string name="assistant_not_implemented">Asistan henüz uygulanmadı…</string>
+    <string name="widget_assistants_title">Asistanlar</string>
+    <string name="widget_default_assistant">Varsayılan asistan</string>
+    <string name="widget_all_assistants">Tüm asistanlar</string>
+    <string name="widget_open_assistant">%1$s uygulamasını aç</string>
+    <string name="widget_add_assistants">Ekle</string>
+    <string name="widget_instinct_subtitle">WhatsApp sohbeti</string>
+    <string name="pref_widget_assistants">Widget asistanları</string>
+    <string name="pref_widget_assistants_none">Henüz yok. Seçmek için dokunun.</string>
+    <string name="pref_widget_assistants_hint">İşaretli asistanlar widget\'ta ve seçicinin en üstünde görünür. Sırayı değiştirmek için sürükleyin.</string>
+    <string name="pref_widget_assistants_save">Kaydet</string>
+    <string name="pref_widget_assistants_drag">%1$s öğesini sürükleyerek taşı</string>
 </resources>

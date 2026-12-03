@@ -15,19 +15,16 @@
 
     <!--app widget-->
 
-    <color name="widget_primary">#435E91</color>
-    <color name="widget_secondary">#565E71</color>
-    <color name="widget_tertiary">#715574</color>
+    <color name="widget_primary">#2A6A47</color>
 
-    <color name="widget_primary_container">#D8E2FF</color>
-    <color name="widget_secondary_container">#DBE2F9</color>
-    <color name="widget_tertiary_container">#FBD7FC</color>
+    <color name="widget_secondary_container">#D0E8D6</color>
 
-    <color name="widget_on_primary_container">#2A4678</color>
-    <color name="widget_on_secondary_container">#3F4759</color>
-    <color name="widget_on_tertiary_container">#583E5B</color>
+    <color name="widget_on_secondary_container">#364B3D</color>
 
-    <color name="widget_surface">#F9F9FF</color>
+    <color name="widget_surface">#F6FBF4</color>
+    <color name="widget_on_primary">#FFFFFF</color>
+    <color name="widget_on_surface">#171D19</color>
+    <color name="widget_on_surface_variant">#404943</color>
 
     <!--material colors-->
 

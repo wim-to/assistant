@@ -15,10 +15,12 @@ import com.wstxda.switchai.fragment.BasePreferenceFragment
 import com.wstxda.switchai.preference.DigitalAssistantPreference
 import com.wstxda.switchai.ui.component.AssistantTutorialBottomSheet
 import com.wstxda.switchai.ui.component.DigitalAssistantSetupDialog
+import com.wstxda.switchai.ui.component.WidgetAssistantsDialog
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.viewmodel.SettingsViewModel
 import com.wstxda.switchai.widget.utils.AssistantWidgetUpdater
+import com.wstxda.switchai.widget.utils.WidgetAssistants
 import kotlinx.coroutines.launch
 
 class MainPreferencesFragment : BasePreferenceFragment() {
@@ -70,6 +72,7 @@ class MainPreferencesFragment : BasePreferenceFragment() {
         setupDigitalAssistantClickListener()
         setupDigitalAssistantIconPreferenceListener()
         setupNavigationPreferences()
+        setupWidgetAssistantsPreference()
     }
 
     override fun setupObservers() {
@@ -115,6 +118,28 @@ class MainPreferencesFragment : BasePreferenceFragment() {
                 }
                 true
             }
+        }
+    }
+
+    private fun setupWidgetAssistantsPreference() {
+        val preference = findPreference<Preference>(Constants.WIDGET_ASSISTANTS_PREF_KEY) ?: return
+        updateWidgetAssistantsSummary(preference)
+        preference.setOnPreferenceClickListener {
+            WidgetAssistantsDialog.show(childFragmentManager)
+            true
+        }
+        childFragmentManager.setFragmentResultListener(
+            WidgetAssistantsDialog.RESULT_KEY, this
+        ) { _, _ -> updateWidgetAssistantsSummary(preference) }
+    }
+
+    private fun updateWidgetAssistantsSummary(preference: Preference) {
+        val names = WidgetAssistants.pinned(requireContext())
+            .map { assistantResourcesManager.getAssistantName(it) }
+        preference.summary = if (names.isEmpty()) {
+            getString(R.string.pref_widget_assistants_none)
+        } else {
+            names.joinToString(", ")
         }
     }
 

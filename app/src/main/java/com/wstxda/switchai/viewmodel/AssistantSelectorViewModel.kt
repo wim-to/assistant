@@ -21,6 +21,8 @@ import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
+import com.wstxda.switchai.widget.utils.AssistantWidgetUpdater
+import com.wstxda.switchai.widget.utils.WidgetAssistants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -187,6 +189,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
         assistantStatePreferences.edit {
             putString(Constants.CAT_PINNED_ASSISTANTS_KEY, pinnedAssistantKeys.joinToString(","))
         }
+        AssistantWidgetUpdater.updateAllWidgets(getApplication())
     }
 
     private fun loadStateFromPreferences() {
@@ -208,6 +211,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
 
             else -> {
                 pinnedAssistantKeys.clear()
+                pinnedAssistantKeys.addAll(WidgetAssistants.pinned(getApplication()))
             }
         }
 
