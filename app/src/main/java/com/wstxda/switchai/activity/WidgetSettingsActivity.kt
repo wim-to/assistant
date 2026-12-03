@@ -22,7 +22,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * The widget's own settings: which assistants it shows and in which order. Changes save at once.
+ * The pinned assistants, as the widget shows them: the same ordered list as the picker's Pinned
+ * section, with the default assistant first as the main button. Changes save at once.
  * It uses the picker's rows, with add and remove in place of pin. It also opens from the widget
  * itself (long-press, then Settings), as its configure activity.
  */
@@ -70,7 +71,7 @@ class WidgetSettingsActivity : BaseActivity() {
         val context = applicationContext
         lifecycleScope.launch {
             val (stored, apps) = withContext(Dispatchers.IO) {
-                WidgetAssistants.widgetList(context) to PackageChecker(context).installedAssistants()
+                WidgetAssistants.pinned(context) to PackageChecker(context).installedAssistants()
             }
             defaultKey = WidgetAssistants.defaultAssistant(context)
             chosen = (if (defaultKey in stored) stored else listOf(defaultKey) + stored).distinct()
@@ -86,7 +87,7 @@ class WidgetSettingsActivity : BaseActivity() {
     }
 
     private fun save() {
-        WidgetAssistants.setWidgetList(this, chosen)
+        WidgetAssistants.setPinned(this, chosen)
         publish()
     }
 
@@ -113,14 +114,14 @@ class WidgetSettingsActivity : BaseActivity() {
         adapter.submitList(buildList {
             add(
                 AssistantSelectorRecyclerView.CategoryHeader(
-                    getString(R.string.widget_settings_category_on), chosen.size
+                    getString(R.string.selector_category_pin), chosen.size
                 )
             )
             chosen.forEach { add(AssistantSelectorRecyclerView.AssistantSelector(item(it, true))) }
             if (others.isNotEmpty()) {
                 add(
                     AssistantSelectorRecyclerView.CategoryHeader(
-                        getString(R.string.widget_settings_category_off), others.size
+                        getString(R.string.selector_category_all), others.size
                     )
                 )
                 others.forEach { add(AssistantSelectorRecyclerView.AssistantSelector(item(it, false))) }

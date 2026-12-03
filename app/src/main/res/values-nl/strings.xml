@@ -130,8 +130,6 @@
     <string name="widget_settings_title">Widget</string>
     <string name="widget_settings_main_button">Hoofdknop</string>
     <string name="widget_settings_on_main_button">Ronde knop op de hoofdknop</string>
-    <string name="widget_settings_category_on">Op de widget</string>
-    <string name="widget_settings_category_off">Andere assistenten</string>
     <string name="widget_settings_add">%1$s aan de widget toevoegen</string>
     <string name="widget_settings_remove">%1$s van de widget verwijderen</string>
     <string name="clauder_new_note">Clauder · Nieuwe notitie</string>

@@ -190,8 +190,6 @@
     <string name="widget_settings_title">Widget</string>
     <string name="widget_settings_main_button">Ana düğme</string>
     <string name="widget_settings_on_main_button">Ana düğmedeki yuvarlak düğme</string>
-    <string name="widget_settings_category_on">Widget\'ta</string>
-    <string name="widget_settings_category_off">Diğer asistanlar</string>
     <string name="widget_settings_add">%1$s öğesini widget\'a ekle</string>
     <string name="widget_settings_remove">%1$s öğesini widget\'tan kaldır</string>
     <string name="clauder_new_note">Clauder · Yeni not</string>

@@ -190,6 +190,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     }
 
     private fun readPinnedKeys(): List<String> {
+        WidgetAssistants.migrateWidgetList(getApplication())
         // Recently used was removed; forget what older versions stored.
         assistantStatePreferences.edit { remove(Constants.CAT_RECENTLY_USED_ASSISTANTS_KEY) }
 

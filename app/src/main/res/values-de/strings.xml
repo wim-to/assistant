@@ -130,8 +130,6 @@
     <string name="widget_settings_title">Widget</string>
     <string name="widget_settings_main_button">Hauptschaltfläche</string>
     <string name="widget_settings_on_main_button">Runde Schaltfläche auf der Hauptschaltfläche</string>
-    <string name="widget_settings_category_on">Im Widget</string>
-    <string name="widget_settings_category_off">Weitere Assistenten</string>
     <string name="widget_settings_add">%1$s zum Widget hinzufügen</string>
     <string name="widget_settings_remove">%1$s aus dem Widget entfernen</string>
     <string name="clauder_new_note">Clauder · Neue Notiz</string>
