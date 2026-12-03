@@ -281,4 +281,6 @@
     <string name="widget_open_assistant">فتح %1$s</string>
     <string name="widget_add_assistants">إضافة</string>
     <string name="widget_instinct_subtitle">محادثة واتساب</string>
+    <string name="widget_claude_waiting">%1$s. جلسات بانتظارك: %2$d</string>
+    <string name="widget_claude_working">%1$s. جلسة قيد العمل</string>
 </resources>

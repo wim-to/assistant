@@ -280,4 +280,6 @@
     <string name="widget_open_assistant">Відкрити %1$s</string>
     <string name="widget_add_assistants">Додати</string>
     <string name="widget_instinct_subtitle">Чат у WhatsApp</string>
+    <string name="widget_claude_waiting">%1$s. Сеанси чекають на вас: %2$d</string>
+    <string name="widget_claude_working">%1$s. Сеанс виконується</string>
 </resources>

@@ -178,4 +178,6 @@
     <string name="widget_open_assistant">%1$s openen</string>
     <string name="widget_add_assistants">Toevoegen</string>
     <string name="widget_instinct_subtitle">WhatsApp-chat</string>
+    <string name="widget_claude_waiting">%1$s. Sessies die op je wachten: %2$d</string>
+    <string name="widget_claude_working">%1$s. Er loopt een sessie</string>
 </resources>
