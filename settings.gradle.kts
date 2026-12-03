@@ -26,5 +26,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SwitchAI"
+rootProject.name = "Assistant"
 include(":app")

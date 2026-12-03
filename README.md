@@ -1,3 +1,12 @@
+# Assistant
+
+> **Assistant is a modified version of [SwitchAI](https://github.com/WSTxda/SwitchAI) by WSTxda**, forked on 3 December 2026.
+> Changes so far: the app is named "Assistant" and installs as `to.wim.assistant`, so it can sit next to SwitchAI on the same phone;
+> the in-app update check and About links point to this repository. Like the original, it is licensed under the
+> [GNU GPL v3](LICENSE). The original README follows below.
+
+---
+
 # SwitchAI – Switch AI Digital Assistant
 
 Easily select, start, and manage your preferred AI digital assistants on Android. A fresh streamlined way to choose and control AI assistants on your device.

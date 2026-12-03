@@ -2,7 +2,7 @@
 
     <!--app names-->
 
-    <string name="app_name" translatable="false">SwitchAI</string>
+    <string name="app_name" translatable="false">Assistant</string>
     <string name="app_settings">Assistant settings</string>
 
     <!--assistant names-->
@@ -78,7 +78,7 @@
     <string name="pref_digital_assistant">Digital assistant</string>
     <!--setup-->
     <string name="pref_setup_digital_assistant">Set up digital assistant</string>
-    <string name="pref_setup_digital_assistant_summary">Set SwitchAI as default digital assistant app</string>
+    <string name="pref_setup_digital_assistant_summary">Set Assistant as default digital assistant app</string>
 
     <!--appearance-->
 
@@ -159,7 +159,7 @@
     <string name="shizuku_permission_title">Grant access</string>
     <!--messages-->
     <string name="shizuku_start_message">Install and start the service on your device</string>
-    <string name="shizuku_permission_message">Allow SwitchAI to use Shizuku</string>
+    <string name="shizuku_permission_message">Allow Assistant to use Shizuku</string>
     <string name="shizuku_unsupported_message">Update Shizuku to continue</string>
     <string name="browser_not_found_message">No browser found, Please install or enable your browser</string>
     <string name="shizuku_info_message">Shizuku allows some assistants to open voice input activities that are normally unavailable to other apps.</string>
@@ -175,7 +175,7 @@
 
     <string name="digital_assistant_setup_title">Default digital assistant app</string>
     <!--messages-->
-    <string name="digital_assistant_setup_message">In the settings, select <b>SwitchAI</b> as your default digital assistant app to quickly access the selected assistant using gestures, buttons, and more…</string>
+    <string name="digital_assistant_setup_message">In the settings, select <b>Assistant</b> as your default digital assistant app to quickly access the selected assistant using gestures, buttons, and more…</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">Set as default</string>
 
