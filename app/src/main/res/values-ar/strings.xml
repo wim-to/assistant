@@ -68,7 +68,6 @@
     <string name="pref_screen_appearance">المظهر</string>
     <string name="pref_screen_selector">المُحدِّد</string>
     <string name="pref_screen_shortcuts">الاختصارات</string>
-    <string name="pref_screen_about">حول</string>
     <string name="pref_footer_credit">مبني على SwitchAI من WSTxda · ترخيص GPL-3.0</string>
 
     <!--categories-->
@@ -77,7 +76,7 @@
 
     <!--digital assistant header-->
 
-    <string name="pref_digital_assistant">المساعد الرقمي</string>
+    <string name="pref_digital_assistant">المساعد الافتراضي</string>
     <!--setup-->
     <string name="pref_setup_digital_assistant">إعداد المساعد الرقمي</string>
     <string name="pref_setup_digital_assistant_summary">ضبط Assistant كتطبيق المساعد الرقمي الافتراضي</string>
@@ -91,7 +90,7 @@
     <!--selector-->
 
     <string name="pref_selector">استخدام مُحدِّد المساعد</string>
-    <string name="pref_selector_summary">عند تفعيله، اختر مساعدًا في كل مرة تبدأ فيها تشغيل المساعد الرقمي للجهاز. وإلا، سيتم استخدام خيار <b>المساعد الرقمي</b> مع المساعد المعين حاليًا.</string>
+    <string name="pref_selector_summary">اختر مساعدًا في كل مرة تفتح فيها Assistant. عند إيقافه، يُفتح <b>المساعد الافتراضي</b> مباشرةً.</string>
     <!--manager-->
     <string name="pref_selector_manager_components">إدارة المكونات</string>
     <string name="pref_selector_manager_components_summary">اختر المكوّنات التي تظهر في المحدِّد</string>
@@ -137,6 +136,9 @@
     <!--search-->
     <string name="selector_search_hint">البحث في المساعدين</string>
     <string name="selector_search_empty">لم يتم العثور على مساعدين</string>
+    <string name="selector_empty">لا يوجد مساعدون للعرض</string>
+    <string name="selector_pin">تثبيت %1$s</string>
+    <string name="selector_unpin">إلغاء تثبيت %1$s</string>
     <!--categories-->
     <string name="selector_category_pin">مثبت</string>
     <string name="selector_category_all">المساعدين</string>
@@ -178,10 +180,8 @@
 
     <!--open assistant messages-->
 
-    <string name="assistant_open">افتح المساعد</string>
     <string name="assistant_open_error">تعذّر فتح المساعد</string>
     <string name="assistant_application_not_found">لم يتم العثور على التطبيق. برجاء تثبيته أولا.</string>
-    <string name="assistant_not_implemented">لم يتم تنفيذ المساعد بعد…</string>
     <string name="widget_assistants_title">المساعدون</string>
     <string name="widget_default_assistant">المساعد الافتراضي</string>
     <string name="widget_all_assistants">كل المساعدين</string>

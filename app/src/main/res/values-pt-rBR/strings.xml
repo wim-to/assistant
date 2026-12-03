@@ -68,7 +68,6 @@
     <string name="pref_screen_appearance">Aparência</string>
     <string name="pref_screen_selector">Seletor</string>
     <string name="pref_screen_shortcuts">Atalhos</string>
-    <string name="pref_screen_about">Sobre</string>
     <string name="pref_footer_credit">Baseado no SwitchAI de WSTxda · Licença GPL-3.0</string>
 
     <!--categories-->
@@ -77,7 +76,7 @@
 
     <!--digital assistant header-->
 
-    <string name="pref_digital_assistant">Assistente digital</string>
+    <string name="pref_digital_assistant">Assistente padrão</string>
     <!--setup-->
     <string name="pref_setup_digital_assistant">Configurar assistente digital</string>
     <string name="pref_setup_digital_assistant_summary">Definir o Assistant como o aplicativo de assistente digital padrão</string>
@@ -91,7 +90,7 @@
     <!--selector-->
 
     <string name="pref_selector">Usar seletor de assistente</string>
-    <string name="pref_selector_summary">Quando ativado, selecione um assistente cada vez que iniciar o assistente digital do dispositivo. Caso contrário, a opção <b>Assistente Digital</b> será usada com o assistente definido atualmente.</string>
+    <string name="pref_selector_summary">Escolha um assistente sempre que abrir o Assistant. Quando desativado, seu <b>assistente padrão</b> abre direto.</string>
     <!--manager-->
     <string name="pref_selector_manager_components">Gerenciar componentes</string>
     <string name="pref_selector_manager_components_summary">Escolha quais componentes são exibidos no seletor</string>
@@ -137,6 +136,9 @@
     <!--search-->
     <string name="selector_search_hint">Pesquisar assistentes</string>
     <string name="selector_search_empty">Nenhum assistente encontrado</string>
+    <string name="selector_empty">Nenhum assistente para mostrar</string>
+    <string name="selector_pin">Fixar %1$s</string>
+    <string name="selector_unpin">Desafixar %1$s</string>
     <!--categories-->
     <string name="selector_category_pin">Fixados</string>
     <string name="selector_category_all">Assistentes</string>
@@ -178,10 +180,8 @@
 
     <!--open assistant messages-->
 
-    <string name="assistant_open">Abrir assistente</string>
     <string name="assistant_open_error">Não foi possível abrir o assistente</string>
     <string name="assistant_application_not_found">Aplicativo não encontrado. Instale-o primeiro.</string>
-    <string name="assistant_not_implemented">Assistente ainda não implementado…</string>
     <string name="widget_assistants_title">Assistentes</string>
     <string name="widget_default_assistant">Assistente padrão</string>
     <string name="widget_all_assistants">Todos os assistentes</string>

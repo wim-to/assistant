@@ -68,7 +68,6 @@
     <string name="pref_screen_appearance">Görünüm</string>
     <string name="pref_screen_selector">Seçici</string>
     <string name="pref_screen_shortcuts">Kısayollar</string>
-    <string name="pref_screen_about">Hakkında</string>
     <string name="pref_footer_credit">WSTxda’nın SwitchAI uygulamasına dayanır · GPL-3.0 lisansı</string>
 
     <!--categories-->
@@ -77,7 +76,7 @@
 
     <!--digital assistant header-->
 
-    <string name="pref_digital_assistant">Dijital asistan</string>
+    <string name="pref_digital_assistant">Varsayılan asistan</string>
     <!--setup-->
     <string name="pref_setup_digital_assistant">Dijital asistanı ayarla</string>
     <string name="pref_setup_digital_assistant_summary">Assistant\'yi varsayılan dijital asistan uygulaması olarak ayarla</string>
@@ -91,7 +90,7 @@
     <!--selector-->
 
     <string name="pref_selector">Asistan seçiciyi kullan</string>
-    <string name="pref_selector_summary">Etkinleştirildiğinde, cihazın dijital asistanını her başlattığınızda bir asistan seçin. Aksi takdirde, <b>Dijital Asistan</b> seçeneği, şu anda ayarlı olan asistanla birlikte kullanılacaktır.</string>
+    <string name="pref_selector_summary">Assistant’ı her açtığınızda bir asistan seçin. Kapalıyken <b>varsayılan asistanınız</b> doğrudan açılır.</string>
     <!--manager-->
     <string name="pref_selector_manager_components">Bileşenleri yönet</string>
     <string name="pref_selector_manager_components_summary">Seçicide hangi bileşenlerin görüntüleneceğini seçin</string>
@@ -137,6 +136,9 @@
     <!--search-->
     <string name="selector_search_hint">Asistanları ara</string>
     <string name="selector_search_empty">Asistan bulunamadı</string>
+    <string name="selector_empty">Gösterilecek asistan yok</string>
+    <string name="selector_pin">%1$s sabitle</string>
+    <string name="selector_unpin">%1$s sabitlemesini kaldır</string>
     <!--categories-->
     <string name="selector_category_pin">Sabitlenenler</string>
     <string name="selector_category_all">Asistanlar</string>
@@ -178,10 +180,8 @@
 
     <!--open assistant messages-->
 
-    <string name="assistant_open">Asistanı aç</string>
     <string name="assistant_open_error">Asistan açılamadı</string>
     <string name="assistant_application_not_found">Uygulama bulunamadı. Lütfen önce yükleyin.</string>
-    <string name="assistant_not_implemented">Asistan henüz uygulanmadı…</string>
     <string name="widget_assistants_title">Asistanlar</string>
     <string name="widget_default_assistant">Varsayılan asistan</string>
     <string name="widget_all_assistants">Tüm asistanlar</string>

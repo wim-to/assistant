@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="4dp"
     android:clickable="true"
-    android:focusable="false"
+    android:focusable="true"
     app:cardBackgroundColor="?attr/colorSecondaryContainer"
     app:cardCornerRadius="20dp">
 
@@ -42,7 +42,8 @@
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="10dp"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="@id/assistant_icon"
             app:layout_constraintEnd_toStartOf="@id/pin_button"
@@ -75,12 +76,13 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/pin_button"
             style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:insetLeft="0dp"
-            android:insetTop="0dp"
-            android:insetRight="0dp"
-            android:insetBottom="0dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="-6dp"
+            android:insetLeft="6dp"
+            android:insetTop="6dp"
+            android:insetRight="6dp"
+            android:insetBottom="6dp"
             app:backgroundTint="?attr/colorPrimaryInverse"
             app:iconSize="20dp"
             app:iconTint="?attr/colorOnPrimaryContainer"

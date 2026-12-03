@@ -15,6 +15,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.preference.PreferenceManager
 import com.wstxda.switchai.R
 import com.wstxda.switchai.data.AssistantItem
+import com.wstxda.switchai.logic.AssistantSearch
 import com.wstxda.switchai.logic.PackageChecker
 import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
@@ -33,18 +34,21 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     private val _assistantItems = MutableLiveData<List<AssistantSelectorRecyclerView>>()
     val assistantItems: LiveData<List<AssistantSelectorRecyclerView>> = _assistantItems
 
-    private var allAssistantItems: List<AssistantSelectorRecyclerView> = emptyList()
+    enum class EmptyState { NONE, NO_ASSISTANTS, NO_SEARCH_RESULTS }
 
-    private val _searchResultEmpty = MutableLiveData<Boolean>()
-    val searchResultEmpty: LiveData<Boolean> = _searchResultEmpty
+    private val _emptyState = MutableLiveData(EmptyState.NONE)
+    val emptyState: LiveData<EmptyState> = _emptyState
+
+    // Only touched on the main thread.
+    private var visibleAssistants: List<AssistantItem> = emptyList()
+    private var pinnedAssistantKeys: List<String> = emptyList()
+    private var searchQuery: String = ""
 
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
     private val _isDynamicModeEnabled = MutableLiveData<Boolean>()
     val isDynamicModeEnabled: LiveData<Boolean> = _isDynamicModeEnabled
-
-    private val pinnedAssistantKeys = mutableListOf<String>()
 
     private val assistantStatePreferences by lazy {
         getApplication<Application>().getSharedPreferences(
@@ -99,106 +103,84 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     private fun loadAssistants() {
         viewModelScope.launch {
             _isLoading.value = true
-            val installedKeys = withContext(Dispatchers.IO) {
-                loadStateFromPreferences()
-                packageChecker.installedAssistants()
+            val (storedPins, installedKeys) = withContext(Dispatchers.IO) {
+                readPinnedKeys() to packageChecker.installedAssistants()
             }
-            val allVisibleAssistantDetails = getVisibleAssistantDetails(installedKeys)
-            val categorizedItems = buildCategorizedList(allVisibleAssistantDetails)
-            allAssistantItems = categorizedItems
-            _assistantItems.value = categorizedItems
+            pinnedAssistantKeys = storedPins
+            visibleAssistants = getVisibleAssistantDetails(installedKeys)
+            publish()
             _isLoading.value = false
         }
     }
 
+    /** True while a search narrows the list; pinned assistants can't be reordered then. */
+    val isSearching: Boolean get() = searchQuery.isNotBlank()
+
     fun searchAssistants(query: String?) {
-        if (query.isNullOrBlank()) {
-            _assistantItems.value = allAssistantItems
-            _searchResultEmpty.value = false
-            return
+        searchQuery = query.orEmpty().trim()
+        publish()
+    }
+
+    /** Shows the current assistants: every category, or only the matches while searching. */
+    private fun publish() {
+        val items = if (isSearching) {
+            AssistantSearch.filter(visibleAssistants, searchQuery)
+                .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
+        } else {
+            buildCategorizedList(visibleAssistants)
         }
-
-        val filteredList =
-            allAssistantItems.filterIsInstance<AssistantSelectorRecyclerView.AssistantSelector>()
-                .filter { assistant ->
-                    assistant.assistantItem.name.contains(query, ignoreCase = true) ||
-                        assistant.assistantItem.mode?.contains(query, ignoreCase = true) == true
-                }
-
-        _assistantItems.value = filteredList
-        _searchResultEmpty.value = filteredList.isEmpty()
+        _assistantItems.value = items
+        _emptyState.value = when {
+            items.isNotEmpty() -> EmptyState.NONE
+            isSearching -> EmptyState.NO_SEARCH_RESULTS
+            else -> EmptyState.NO_ASSISTANTS
+        }
     }
 
     fun togglePinAssistant(assistantKey: String) {
-        viewModelScope.launch {
-            val currentAssistantItems =
-                _assistantItems.value?.filterIsInstance<AssistantSelectorRecyclerView.AssistantSelector>()
-                    ?.map { it.assistantItem } ?: return@launch
-
-            val isCurrentlyPinned = pinnedAssistantKeys.contains(assistantKey)
-
-            val updatedAssistantItems = currentAssistantItems.map { item ->
-                if (item.key == assistantKey) {
-                    item.copy(isPinned = !isCurrentlyPinned)
-                } else {
-                    item
-                }
-            }
-
-            withContext(Dispatchers.IO) {
-                if (isCurrentlyPinned) {
-                    pinnedAssistantKeys.remove(assistantKey)
-                } else {
-                    pinnedAssistantKeys.add(assistantKey)
-                }
-                savePinnedAssistantsOrder()
-            }
-
-            val newCategorizedList = buildCategorizedList(updatedAssistantItems)
-            allAssistantItems = newCategorizedList
-            _assistantItems.value = newCategorizedList
+        val isCurrentlyPinned = assistantKey in pinnedAssistantKeys
+        pinnedAssistantKeys = if (isCurrentlyPinned) {
+            pinnedAssistantKeys - assistantKey
+        } else {
+            pinnedAssistantKeys + assistantKey
         }
+        visibleAssistants = visibleAssistants.map { item ->
+            if (item.key == assistantKey) item.copy(isPinned = !isCurrentlyPinned) else item
+        }
+        publish()
+        savePinnedAssistantsOrder()
     }
 
     fun updatePinnedAssistantsOrder(newOrder: List<AssistantItem>) {
-        viewModelScope.launch(Dispatchers.IO) {
-            pinnedAssistantKeys.clear()
-            pinnedAssistantKeys.addAll(newOrder.map { it.key })
-            savePinnedAssistantsOrder()
-        }
+        val reordered = AssistantSearch.mergeOrder(pinnedAssistantKeys, newOrder.map { it.key })
+        if (reordered == pinnedAssistantKeys) return
+        pinnedAssistantKeys = reordered
+        publish()
+        savePinnedAssistantsOrder()
     }
 
     private fun savePinnedAssistantsOrder() {
+        val keys = pinnedAssistantKeys
+        viewModelScope.launch(Dispatchers.IO) { writePinnedKeys(keys) }
+    }
+
+    private fun writePinnedKeys(keys: List<String>) {
         assistantStatePreferences.edit {
-            putString(Constants.CAT_PINNED_ASSISTANTS_KEY, pinnedAssistantKeys.joinToString(","))
+            putString(Constants.CAT_PINNED_ASSISTANTS_KEY, keys.joinToString(","))
         }
         AssistantWidgetUpdater.updateAllWidgets(getApplication())
     }
 
-    private fun loadStateFromPreferences() {
-        val pinnedAssistantsValue =
-            assistantStatePreferences.all[Constants.CAT_PINNED_ASSISTANTS_KEY]
-
-        when (pinnedAssistantsValue) {
-            is Set<*> -> {
-                pinnedAssistantKeys.clear()
-                pinnedAssistantKeys.addAll(pinnedAssistantsValue.filterIsInstance<String>())
-                savePinnedAssistantsOrder()
-            }
-
-            is String -> {
-                pinnedAssistantKeys.clear()
-                pinnedAssistantKeys.addAll(
-                    pinnedAssistantsValue.split(',').filter { it.isNotEmpty() })
-            }
-
-            else -> {
-                pinnedAssistantKeys.clear()
-                pinnedAssistantKeys.addAll(WidgetAssistants.pinned(getApplication()))
-            }
-        }
+    private fun readPinnedKeys(): List<String> {
         // Recently used was removed; forget what older versions stored.
         assistantStatePreferences.edit { remove(Constants.CAT_RECENTLY_USED_ASSISTANTS_KEY) }
+
+        return when (val stored = assistantStatePreferences.all[Constants.CAT_PINNED_ASSISTANTS_KEY]) {
+            // Older versions stored an unordered set.
+            is Set<*> -> stored.filterIsInstance<String>().also { writePinnedKeys(it) }
+            is String -> stored.split(',').filter { it.isNotEmpty() }
+            else -> WidgetAssistants.pinned(getApplication())
+        }.distinct()
     }
 
     private fun getVisibleAssistantDetails(installedKeys: Set<String>): List<AssistantItem> {
@@ -300,17 +282,9 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     }
 
     fun dismissReorderTip() {
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                assistantStatePreferences.edit {
-                    putBoolean(Constants.REORDER_TIP_DISMISSED_KEY, true)
-                }
-            }
-            val currentItems = _assistantItems.value ?: return@launch
-            val updatedItems =
-                currentItems.filterNot { it is AssistantSelectorRecyclerView.ReorderTip }
-            allAssistantItems = updatedItems
-            _assistantItems.value = updatedItems
+        assistantStatePreferences.edit {
+            putBoolean(Constants.REORDER_TIP_DISMISSED_KEY, true)
         }
+        publish()
     }
 }

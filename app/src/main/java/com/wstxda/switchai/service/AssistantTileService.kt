@@ -4,10 +4,10 @@ import android.content.SharedPreferences
 import android.service.quicksettings.Tile
 import androidx.core.graphics.drawable.IconCompat
 import com.wstxda.switchai.R
-import com.wstxda.switchai.logic.DigitalAssistantChecker
 import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.Constants
+import com.wstxda.switchai.widget.utils.WidgetAssistants
 
 class AssistantTileService : BaseTileService(), SharedPreferences.OnSharedPreferenceChangeListener {
 
@@ -41,23 +41,11 @@ class AssistantTileService : BaseTileService(), SharedPreferences.OnSharedPrefer
     }
 
     override fun updateTile() {
-        if (!DigitalAssistantChecker.isSetupDone(this)) {
-            setTileState(
-                state = Tile.STATE_UNAVAILABLE,
-                label = getString(R.string.assistant_label),
-                icon = IconCompat.createWithResource(this, R.drawable.ic_assistant).toIcon(this)
-            )
-            return
-        }
-
         val isSelectorEnabled = preferenceHelper.getBoolean(Constants.SELECTOR_PREF_KEY, true)
-        val assistantValue = preferenceHelper.getString(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, null)
-
-        val tileState = if (isSelectorEnabled || assistantValue != null) {
-            Tile.STATE_ACTIVE
-        } else {
-            Tile.STATE_INACTIVE
-        }
+        // The tile opens the selector or the default assistant directly, so it works whether or
+        // not this app is the device's digital assistant.
+        val assistantValue = WidgetAssistants.defaultAssistant(this)
+        val tileState = Tile.STATE_ACTIVE
 
         if (isSelectorEnabled) {
             setTileState(

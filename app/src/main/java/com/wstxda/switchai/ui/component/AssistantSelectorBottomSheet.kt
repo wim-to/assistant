@@ -109,7 +109,7 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
 
     private fun setupObservers() {
         viewModel.assistantItems.observe(viewLifecycleOwner) { items ->
-            assistantSelectorAdapter.submitList(items)
+            assistantSelectorAdapter.submitList(items) { refreshDividers() }
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
@@ -117,33 +117,40 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             binding.dialogRecyclerView.isInvisible = isLoading
         }
 
-        viewModel.searchResultEmpty.observe(viewLifecycleOwner) { isEmpty ->
-            binding.dialogSearchInput.error =
-                if (isEmpty) getString(R.string.selector_search_empty) else null
+        viewModel.emptyState.observe(viewLifecycleOwner) { state ->
+            binding.dialogEmpty.isVisible = state != AssistantSelectorViewModel.EmptyState.NONE
+            binding.dialogEmpty.setText(
+                if (state == AssistantSelectorViewModel.EmptyState.NO_ASSISTANTS) R.string.selector_empty
+                else R.string.selector_search_empty
+            )
         }
     }
 
     override fun setupScrollListener() {
         binding.dialogRecyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                val lm = recyclerView.layoutManager as? LinearLayoutManager ?: return
-                val canScrollUp = lm.findFirstCompletelyVisibleItemPosition() > 0
-                val canScrollDown =
-                    lm.findLastCompletelyVisibleItemPosition() < assistantSelectorAdapter.itemCount - 1
-                updateDividerVisibility(canScrollUp, canScrollDown)
-            }
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) = refreshDividers()
         })
+        binding.dialogRecyclerView.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> refreshDividers() }
+    }
+
+    /** A divider only where the list continues past the edge. */
+    private fun refreshDividers() {
+        val list = (view ?: return).findViewById<RecyclerView>(R.id.dialog_recycler_view)
+        updateDividerVisibility(list.canScrollVertically(-1), list.canScrollVertically(1))
     }
 
     private fun setupReorder() {
         ItemTouchHelper(
-            PinnedItemReorderCallback(assistantSelectorAdapter) { updatedList ->
+            PinnedItemReorderCallback(
+                assistantSelectorAdapter, canReorder = { !viewModel.isSearching }
+            ) { updatedList ->
                 viewModel.updatePinnedAssistantsOrder(updatedList)
             }).attachToRecyclerView(binding.dialogRecyclerView)
     }
 
     private class PinnedItemReorderCallback(
         private val adapter: AssistantSelectorAdapter,
+        private val canReorder: () -> Boolean,
         private val onReorderFinished: (List<AssistantItem>) -> Unit,
     ) : ItemTouchHelper.SimpleCallback(
         ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT,
@@ -155,7 +162,7 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             viewHolder: RecyclerView.ViewHolder,
         ): Int {
             val item = adapter.currentList.getOrNull(viewHolder.bindingAdapterPosition)
-            return if (item is AssistantSelectorRecyclerView.AssistantSelector && item.assistantItem.isPinned) super.getDragDirs(
+            return if (canReorder() && item is AssistantSelectorRecyclerView.AssistantSelector && item.assistantItem.isPinned && item.assistantItem.isInstalled) super.getDragDirs(
                 recyclerView, viewHolder
             ) else 0
         }
@@ -170,7 +177,7 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             val targetItem = adapter.currentList.getOrNull(to)
             return when {
                 from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION -> false
-                targetItem is AssistantSelectorRecyclerView.AssistantSelector && targetItem.assistantItem.isPinned -> adapter.moveItem(
+                targetItem is AssistantSelectorRecyclerView.AssistantSelector && targetItem.assistantItem.isPinned && targetItem.assistantItem.isInstalled -> adapter.moveItem(
                     from, to
                 ).let { true }
 
@@ -184,7 +191,8 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             super.clearView(recyclerView, viewHolder)
             val newOrder =
                 adapter.currentList.filterIsInstance<AssistantSelectorRecyclerView.AssistantSelector>()
-                    .filter { it.assistantItem.isPinned }.map { it.assistantItem }
+                    .filter { it.assistantItem.isPinned && it.assistantItem.isInstalled }
+                    .map { it.assistantItem }
             onReorderFinished(newOrder)
         }
     }

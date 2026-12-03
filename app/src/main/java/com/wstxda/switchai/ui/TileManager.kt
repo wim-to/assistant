@@ -10,7 +10,6 @@ import android.view.View
 import com.google.android.material.snackbar.Snackbar
 import com.wstxda.switchai.R
 import com.wstxda.switchai.service.AssistantTileService
-import java.util.concurrent.Executors
 import java.util.function.Consumer
 
 class TileManager(private val context: Context) {
@@ -18,39 +17,26 @@ class TileManager(private val context: Context) {
     fun requestAddTile() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val tileServiceComponent = ComponentName(context, AssistantTileService::class.java)
-            val executor = Executors.newSingleThreadExecutor()
+            // Runs on the main thread: the callback shows a Snackbar.
             val resultCallback = Consumer<Int> { result ->
-                try {
-                    (context as? Activity)?.findViewById<View>(android.R.id.content)
-                        ?.let { rootView ->
-                            val message = when (result) {
-                                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> context.getString(
-                                    R.string.tile_added_success
-                                )
-
-                                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> context.getString(
-                                    R.string.tile_already_added
-                                )
-
-                                else -> ""
-                            }
-                            if (message.isNotEmpty()) showSnackBar(rootView, message)
-                        }
-                } finally {
-                    executor.shutdown()
+                val messageRes = when (result) {
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> R.string.tile_added_success
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> R.string.tile_already_added
+                    else -> null
+                }
+                val rootView = (context as? Activity)?.takeUnless { it.isFinishing || it.isDestroyed }
+                    ?.findViewById<View>(android.R.id.content)
+                if (messageRes != null && rootView != null) {
+                    Snackbar.make(rootView, messageRes, Snackbar.LENGTH_SHORT).show()
                 }
             }
             context.getSystemService(StatusBarManager::class.java)?.requestAddTileService(
                 tileServiceComponent,
                 context.getString(R.string.assistant_label),
                 Icon.createWithResource(context, R.drawable.ic_assistant),
-                executor,
+                context.mainExecutor,
                 resultCallback
             )
         }
-    }
-
-    private fun showSnackBar(view: View, message: String) {
-        Snackbar.make(view, message, Snackbar.LENGTH_SHORT).show()
     }
 }

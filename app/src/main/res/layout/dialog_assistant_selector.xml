@@ -70,6 +70,20 @@
         android:scrollbars="none"
         tools:listitem="@layout/list_item_assistant_list_view" />
 
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/dialog_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="32dp"
+        android:textAlignment="center"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:visibility="gone"
+        tools:text="@string/selector_search_empty" />
+
     <com.google.android.material.loadingindicator.LoadingIndicator
         android:id="@+id/dialog_loading"
         style="@style/Widget.Material3.LoadingIndicator.Contained"

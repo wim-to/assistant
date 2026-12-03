@@ -3,6 +3,7 @@ package com.wstxda.switchai.fragment.preferences
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.activityViewModels
@@ -44,6 +45,13 @@ class MainPreferencesFragment : BasePreferenceFragment() {
         super.onCreate(savedInstanceState)
         enterTransition = null
         returnTransition = null
+        childFragmentManager.setFragmentResultListener(
+            DigitalAssistantSetupDialog.REQUEST_OPEN_SETTINGS, this
+        ) { _, _ ->
+            runCatching {
+                digitalAssistantLauncher.launch(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS))
+            }
+        }
         exitTransition = MaterialSharedAxis(MaterialSharedAxis.X, true)
         reenterTransition = MaterialSharedAxis(MaterialSharedAxis.X, false)
     }
@@ -118,7 +126,7 @@ class MainPreferencesFragment : BasePreferenceFragment() {
 
     private fun setupDigitalAssistantClickListener() {
         findPreference<Preference>(Constants.DIGITAL_ASSISTANT_SETUP_PREF_KEY)?.setOnPreferenceClickListener {
-            DigitalAssistantSetupDialog.show(childFragmentManager, digitalAssistantLauncher)
+            DigitalAssistantSetupDialog.show(childFragmentManager)
             true
         }
     }
