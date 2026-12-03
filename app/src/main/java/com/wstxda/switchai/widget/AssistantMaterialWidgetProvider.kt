@@ -59,7 +59,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
 
     private fun buildViews(
         context: Context,
-        appWidgetManager: AppWidgetManager,
         appWidgetId: Int,
         layout: Layout,
         resources: AssistantResourcesManager,
