@@ -104,7 +104,6 @@
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Вибрация при открытии</string>
-    <string name="pref_accessibility_vibration_summary">Тактильная обратная связь при открытии ассистента. На неё могут влиять системные настройки</string>
 
     <!--shortcuts-->
 
@@ -189,8 +188,6 @@
     <string name="widget_add_assistants">Добавить</string>
     <string name="widget_instinct_subtitle">Чат в WhatsApp</string>
     <string name="widget_settings_title">Виджет</string>
-    <string name="widget_settings_summary">Выберите ассистентов виджета и их порядок</string>
-    <string name="widget_settings_hint">Ассистенты на виджете показываются в этом порядке. Ассистент по умолчанию — большая кнопка. Поставьте его режимы сразу после него, например Claude Новый чат после Claude, чтобы они стали круглыми кнопками на ней. Нажмите и удерживайте ассистента, чтобы переместить его.</string>
     <string name="widget_settings_main_button">Главная кнопка</string>
     <string name="widget_settings_on_main_button">Круглая кнопка на главной кнопке</string>
     <string name="widget_settings_category_on">На виджете</string>

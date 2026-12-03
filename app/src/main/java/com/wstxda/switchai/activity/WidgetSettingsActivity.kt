@@ -111,7 +111,6 @@ class WidgetSettingsActivity : BaseActivity() {
         val others = installed.filterNot { it in chosen }
             .sortedBy { resources.getAssistantFullName(it).lowercase() }
         adapter.submitList(buildList {
-            add(AssistantSelectorRecyclerView.ReorderTip(R.string.widget_settings_hint, false))
             add(
                 AssistantSelectorRecyclerView.CategoryHeader(
                     getString(R.string.widget_settings_category_on), chosen.size

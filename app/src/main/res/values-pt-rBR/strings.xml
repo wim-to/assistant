@@ -104,7 +104,6 @@
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Vibrar ao abrir</string>
-    <string name="pref_accessibility_vibration_summary">Fornece feedback tátil ao abrir o assistente. Isso pode ser afetado pelas configurações do sistema</string>
 
     <!--shortcuts-->
 
@@ -189,8 +188,6 @@
     <string name="widget_add_assistants">Adicionar</string>
     <string name="widget_instinct_subtitle">Conversa no WhatsApp</string>
     <string name="widget_settings_title">Widget</string>
-    <string name="widget_settings_summary">Escolha os assistentes do widget e a ordem deles</string>
-    <string name="widget_settings_hint">Os assistentes do widget aparecem nesta ordem. Seu assistente padrão é o botão grande. Coloque os modos dele logo depois, como Claude Nova conversa após Claude, para mostrá-los como botões redondos nele. Toque e segure um assistente para movê-lo.</string>
     <string name="widget_settings_main_button">Botão principal</string>
     <string name="widget_settings_on_main_button">Botão redondo no botão principal</string>
     <string name="widget_settings_category_on">No widget</string>

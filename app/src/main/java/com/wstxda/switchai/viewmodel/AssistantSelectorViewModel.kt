@@ -254,7 +254,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                     Constants.REORDER_TIP_DISMISSED_KEY, false
                 )
                 if (pinnedItems.size >= 2 && !tipDismissed) {
-                    add(AssistantSelectorRecyclerView.ReorderTip())
+                    add(AssistantSelectorRecyclerView.ReorderTip)
                 }
                 addAll(pinnedItems)
             }
