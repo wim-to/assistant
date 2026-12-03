@@ -21,6 +21,7 @@
         <item>@string/grok</item>
         <item>@string/home</item>
         <item>@string/ima</item>
+        <item>@string/instinct</item>
         <item>@string/kimi</item>
         <item>@string/kruti</item>
         <item>@string/liner</item>
@@ -72,6 +73,7 @@
         <item>grok_assistant</item>
         <item>home_assistant</item>
         <item>ima_assistant</item>
+        <item>instinct_assistant</item>
         <item>kimi_assistant</item>
         <item>kruti_assistant</item>
         <item>liner_assistant</item>
