@@ -20,7 +20,6 @@ class DicioAssistant : AssistantActivity() {
 
     private fun createDicioIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "org.stypox.dicio.MainActivity",
-        voiceInputActivity = "org.stypox.dicio.io.input.stt_popup.SttPopupActivity"
+        defaultActivity = "org.stypox.dicio.MainActivity"
     )
 }

@@ -20,7 +20,6 @@ class DolaAssistant : AssistantActivity() {
 
     private fun createDolaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.larus.home.impl.MainActivity",
-        voiceInputActivity = "com.larus.home.impl.MainActivity"
+        defaultActivity = "com.larus.home.impl.MainActivity"
     )
 }

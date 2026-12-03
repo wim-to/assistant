@@ -20,7 +20,6 @@ class ImaAssistant : AssistantActivity() {
 
     private fun createImaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.tencent.ima.AskImaActivity",
-        voiceInputActivity = "com.tencent.ima.AskImaActivity"
+        defaultActivity = "com.tencent.ima.AskImaActivity"
     )
 }

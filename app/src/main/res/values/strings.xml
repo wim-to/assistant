@@ -28,19 +28,15 @@
     <string name="instinct">Instinct</string>
     <string name="google" translatable="false">Google</string>
     <string name="chatgpt_new_chat" translatable="false">ChatGPT · New chat</string>
-    <string name="chatgpt_voice" translatable="false">ChatGPT · Voice</string>
     <string name="chatgpt_images" translatable="false">ChatGPT · Images</string>
     <string name="claude_new_chat" translatable="false">Claude · New chat</string>
     <string name="claude_code" translatable="false">Claude · Code</string>
     <string name="google_ai_mode" translatable="false">Google · AI Mode</string>
-    <string name="google_search_live" translatable="false">Google · Search Live</string>
     <string name="notion_ai" translatable="false">Notion · AI</string>
-    <string name="mode_voice" translatable="false">Voice</string>
     <string name="mode_images" translatable="false">Images</string>
     <string name="mode_new_chat" translatable="false">New chat</string>
     <string name="mode_code" translatable="false">Code</string>
     <string name="mode_ai_mode" translatable="false">AI Mode</string>
-    <string name="mode_search_live" translatable="false">Search Live</string>
     <string name="mode_ai" translatable="false">AI</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
@@ -79,7 +75,6 @@
 
     <string name="pref_screen_appearance">Appearance</string>
     <string name="pref_screen_selector">Selector</string>
-    <string name="pref_screen_voice_input">Voice input</string>
     <string name="pref_screen_accessibility">Accessibility</string>
     <string name="pref_screen_shortcuts">Shortcuts</string>
     <string name="pref_screen_about">About</string>
@@ -88,7 +83,6 @@
 
     <string name="pref_category_manager">Manager</string>
     <string name="pref_category_appearance">Appearance</string>
-    <string name="pref_category_advanced">Advanced</string>
 
     <!--digital assistant header-->
 
@@ -120,16 +114,6 @@
     <!--appearance-->
     <string name="pref_selector_grid">Assistant grid</string>
     <string name="pref_selector_grid_summary">Customize the number of columns in the assistant grid</string>
-
-    <!--voice input-->
-
-    <string name="pref_voice_input">Use voice input</string>
-    <string name="pref_voice_input_summary">When enabled, the voice input activity will be used instead of the main activity in supported assistants.</string>
-
-    <string name="pref_voice_input_support">Supported assistants:</string>
-    <!--shizuku-->
-    <string name="pref_voice_input_shizuku">Use Shizuku</string>
-    <string name="pref_voice_input_shizuku_summary">Use Shizuku to enable voice input for specific assistants and improve usability</string>
 
     <!--accessibility-->
 
@@ -170,25 +154,6 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
-
-    <!--shizuku setup-->
-
-    <string name="app_shizuku_setup">Set up Shizuku</string>
-    <string name="shizuku_start_title">Start Shizuku</string>
-    <string name="shizuku_permission_title">Grant access</string>
-    <!--messages-->
-    <string name="shizuku_start_message">Install and start the service on your device</string>
-    <string name="shizuku_permission_message">Allow Assistant to use Shizuku</string>
-    <string name="shizuku_unsupported_message">Update Shizuku to continue</string>
-    <string name="browser_not_found_message">No browser found, Please install or enable your browser</string>
-    <string name="shizuku_info_message">Shizuku allows some assistants to open voice input activities that are normally unavailable to other apps.</string>
-    <!--buttons-->
-    <string name="shizuku_install_button">Install</string>
-    <string name="shizuku_open_button">Open</string>
-    <string name="shizuku_ready_button">Ready</string>
-    <string name="shizuku_grant_access_button">Grant access</string>
-    <string name="shizuku_granted_button">Granted</string>
-    <string name="shizuku_continue_button">Continue</string>
 
     <!--setup digital assistant dialog-->
 

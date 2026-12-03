@@ -20,7 +20,6 @@ class SparkAssistant : AssistantActivity() {
 
     private fun createSparkIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.iflytek.spark.MainActivity",
-        voiceInputActivity = "com.iflytek.spark.MainActivity"
+        defaultActivity = "com.iflytek.spark.MainActivity"
     )
 }

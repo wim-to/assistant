@@ -62,7 +62,6 @@
 
     <string name="pref_screen_appearance">Aparência</string>
     <string name="pref_screen_selector">Seletor</string>
-    <string name="pref_screen_voice_input">Entrada de voz</string>
     <string name="pref_screen_accessibility">Acessibilidade</string>
     <string name="pref_screen_shortcuts">Atalhos</string>
     <string name="pref_screen_about">Sobre</string>
@@ -71,7 +70,6 @@
 
     <string name="pref_category_manager">Gerenciador</string>
     <string name="pref_category_appearance">Aparência</string>
-    <string name="pref_category_advanced">Avançado</string>
 
     <!--digital assistant header-->
 
@@ -103,16 +101,6 @@
     <!--appearance-->
     <string name="pref_selector_grid">Grade de assistentes</string>
     <string name="pref_selector_grid_summary">Personalize o número de colunas na grade de assistentes</string>
-
-    <!--voice input-->
-
-    <string name="pref_voice_input">Usar entrada de voz</string>
-    <string name="pref_voice_input_summary">Quando ativada, a atividade de entrada de voz será usada em vez da atividade principal nos assistentes compatíveis.</string>
-
-    <string name="pref_voice_input_support">Assistentes suportados:</string>
-    <!--shizuku-->
-    <string name="pref_voice_input_shizuku">Usar Shizuku</string>
-    <string name="pref_voice_input_shizuku_summary">Use o Shizuku para ativar a entrada de voz em assistentes específicos e melhorar a usabilidade</string>
 
     <!--accessibility-->
 
@@ -151,25 +139,6 @@
     <string name="theme_system">Padrão do sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
-
-    <!--shizuku setup-->
-
-    <string name="app_shizuku_setup">Configurar Shizuku</string>
-    <string name="shizuku_start_title">Inicie o Shizuku</string>
-    <string name="shizuku_permission_title">Conceda acesso</string>
-    <!--messages-->
-    <string name="shizuku_start_message">Instale e inicie o serviço no dispositivo</string>
-    <string name="shizuku_permission_message">Permita que Assistant use o Shizuku</string>
-    <string name="shizuku_unsupported_message">Atualize o Shizuku para continuar</string>
-    <string name="browser_not_found_message">Nenhum navegador encontrado. Instale ou ative o seu navegador</string>
-    <string name="shizuku_info_message">O Shizuku permite que alguns assistentes abram atividades de entrada de voz que normalmente não estão disponíveis para outros aplicativos.</string>
-    <!--buttons-->
-    <string name="shizuku_install_button">Instalar</string>
-    <string name="shizuku_open_button">Abrir</string>
-    <string name="shizuku_ready_button">Pronto</string>
-    <string name="shizuku_grant_access_button">Conceder acesso</string>
-    <string name="shizuku_granted_button">Concedido</string>
-    <string name="shizuku_continue_button">Continuar</string>
 
     <!--setup digital assistant dialog-->
 

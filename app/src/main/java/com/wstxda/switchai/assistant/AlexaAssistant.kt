@@ -20,7 +20,6 @@ class AlexaAssistant : AssistantActivity() {
 
     private fun createAlexaIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.amazon.dee.app.Launcher",
-        voiceInputActivity = "com.amazon.alexa.voice.ui.VoiceActivity"
+        defaultActivity = "com.amazon.dee.app.Launcher"
     )
 }

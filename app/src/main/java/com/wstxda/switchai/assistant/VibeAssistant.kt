@@ -20,7 +20,6 @@ class VibeAssistant : AssistantActivity() {
 
     private fun createVibeIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "ai.mistral.chat.MainActivity",
-        voiceInputActivity = "ai.mistral.chat.MainActivity"
+        defaultActivity = "ai.mistral.chat.MainActivity"
     )
 }

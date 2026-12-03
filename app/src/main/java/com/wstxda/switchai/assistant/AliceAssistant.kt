@@ -20,7 +20,6 @@ class AliceAssistant : AssistantActivity() {
 
     private fun createAliceIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.yandex.aliceapp.ui.MainActivity",
-        voiceInputActivity = "com.yandex.aliceapp.ui.MainActivity"
+        defaultActivity = "com.yandex.aliceapp.ui.MainActivity"
     )
 }

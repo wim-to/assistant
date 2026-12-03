@@ -47,10 +47,8 @@ class AssistantResourcesManager(private val context: Context) {
     fun getModeBadge(assistantValue: String?): Int? =
         when (AssistantsMap.assistantMode[assistantValue]?.second) {
             R.string.mode_new_chat -> R.drawable.ic_mode_new_chat
-            R.string.mode_voice -> R.drawable.ic_mode_voice
             R.string.mode_images -> R.drawable.ic_mode_images
             R.string.mode_code -> R.drawable.ic_mode_code
-            R.string.mode_search_live -> R.drawable.ic_mode_live
             R.string.mode_ai_mode, R.string.mode_ai -> R.drawable.ic_mode_ai
             else -> null
         }

@@ -7,9 +7,9 @@ import com.wstxda.switchai.activity.AssistantActivity
 import com.wstxda.switchai.logic.openAssistant
 import com.wstxda.switchai.utils.AssistantProperties
 
-// Entries that open one specific mode of an assistant app (voice, new chat, camera...).
+// Entries that open one specific mode of an assistant app (new chat, images, code...).
 // Each one uses a public deep link or an exported activity of that app, checked on a
-// Pixel 9a (December 2026), so it works without Shizuku.
+// Pixel 9a (December 2026), without special permissions.
 abstract class ModeAssistant : AssistantActivity() {
 
     abstract fun createIntents(): List<Intent>
@@ -28,17 +28,6 @@ private const val CHATGPT = "com.openai.chatgpt"
 private const val CLAUDE = "com.anthropic.claude"
 private const val GOOGLE = "com.google.android.googlequicksearchbox"
 private const val NOTION = "notion.id"
-
-class ChatGPTVoiceAssistant : ModeAssistant() {
-    companion object : AssistantProperties {
-        override val packageName = CHATGPT
-    }
-
-    override fun createIntents() = listOf(
-        viewIntent("https://chatgpt.com/?mode=voice", CHATGPT),
-        viewIntent("https://chatgpt.com/voice", CHATGPT),
-    )
-}
 
 class ChatGPTNewChatAssistant : ModeAssistant() {
     companion object : AssistantProperties {
@@ -91,13 +80,4 @@ class GoogleAIModeAssistant : ModeAssistant() {
         viewIntent("https://www.google.com/gasearch?udm=50", GOOGLE),
         Intent(Intent.ACTION_VIEW, "https://www.google.com/search?udm=50".toUri()),
     )
-}
-
-class GoogleSearchLiveAssistant : ModeAssistant() {
-    companion object : AssistantProperties {
-        override val packageName = GOOGLE
-    }
-
-    override fun createIntents() =
-        listOf(viewIntent("https://www.google.com/searchliveapp", GOOGLE))
 }

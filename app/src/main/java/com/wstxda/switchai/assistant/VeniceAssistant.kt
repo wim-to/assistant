@@ -20,7 +20,6 @@ class VeniceAssistant : AssistantActivity() {
 
     private fun createVeniceIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.ai.venice.MainActivity",
-        voiceInputActivity = "com.ai.venice.MainActivity"
+        defaultActivity = "com.ai.venice.MainActivity"
     )
 }

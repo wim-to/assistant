@@ -20,7 +20,6 @@ class MotoAssistant : AssistantActivity() {
 
     private fun createMotoIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.motorola.eldin.launcher.MotoAIDashboardActivity",
-        voiceInputActivity = "com.motorola.eldin.overlay.PromptOverlayActivity"
+        defaultActivity = "com.motorola.eldin.launcher.MotoAIDashboardActivity"
     )
 }

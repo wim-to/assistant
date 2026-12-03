@@ -20,7 +20,6 @@ class AccioAssistant : AssistantActivity() {
 
     private fun createAccioIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "com.accio.android.app.activity.MainActivity",
-        voiceInputActivity = "com.accio.android.app.activity.MainActivity"
+        defaultActivity = "com.accio.android.app.activity.MainActivity"
     )
 }

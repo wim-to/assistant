@@ -20,7 +20,6 @@ class ManusAssistant : AssistantActivity() {
 
     private fun createManusIntent() = createAssistantIntent(
         packageName = Companion.packageName,
-        defaultActivity = "tech.butterfly.app.MainActivity",
-        voiceInputActivity = "tech.butterfly.app.MainActivity"
+        defaultActivity = "tech.butterfly.app.MainActivity"
     )
 }
