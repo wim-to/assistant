@@ -9,9 +9,13 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Clauder's status counts for the widget (wimvdon/clauder). A signature permission:
-         granted only because Clauder is signed with the same key. -->
+    <!-- Clauder's session counts for the mark on Claude's widget button (wimvdon/clauder).
+         A signature permission: granted only because Clauder is signed with the same key. -->
     <uses-permission android:name="to.wim.clauder.permission.READ_STATUS" />
+
+    <queries>
+        <package android:name="to.wim.clauder" />
+    </queries>
 
     <application
         android:name=".SwitchAI"

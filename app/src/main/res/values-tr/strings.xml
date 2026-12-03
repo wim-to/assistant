@@ -182,8 +182,6 @@
     <string name="widget_open_assistant">%1$s uygulamasını aç</string>
     <string name="widget_add_assistants">Ekle</string>
     <string name="widget_instinct_subtitle">WhatsApp sohbeti</string>
-    <string name="clauder_status_waiting">Sizi bekliyor</string>
-    <string name="clauder_status_working">Çalışıyor</string>
-    <string name="clauder_status_review">İncelemeye hazır</string>
-    <string name="clauder_status_open">Clauder oturumlarını aç</string>
+    <string name="widget_claude_waiting">%1$s. Seni bekleyen oturumlar: %2$d</string>
+    <string name="widget_claude_working">%1$s. Bir oturum çalışıyor</string>
 </resources>

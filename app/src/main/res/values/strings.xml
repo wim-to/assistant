@@ -195,8 +195,6 @@
     <string name="assistant_open_error">Failed to open assistant</string>
     <string name="assistant_application_not_found">Application not found. Please install it first.</string>
     <string name="assistant_not_implemented">Assistant not implemented yet…</string>
-    <string name="clauder_status_waiting">Needs you</string>
-    <string name="clauder_status_working">Working</string>
-    <string name="clauder_status_review">Ready for review</string>
-    <string name="clauder_status_open">Open Clauder sessions</string>
+    <string name="widget_claude_waiting">%1$s. Sessions waiting on you: %2$d</string>
+    <string name="widget_claude_working">%1$s. A session is working</string>
 </resources>

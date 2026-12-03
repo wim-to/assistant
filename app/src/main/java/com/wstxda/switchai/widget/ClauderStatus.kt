@@ -10,27 +10,35 @@ import androidx.core.net.toUri
 /**
  * Clauder's counts (github.com/wimvdon/clauder): how many Claude sessions wait on you, are working
  * and are ready for review. Clauder reads claude.ai and shares only these numbers, through a
- * provider that apps signed with the same key may read; the widget shows them as a status row.
+ * provider that apps signed with the same key may read. The widget turns them into one mark on
+ * the Claude button: see [mark].
  */
 data class ClauderStatus(val waiting: Int, val working: Int, val review: Int) {
 
-    val isEmpty: Boolean get() = waiting == 0 && working == 0 && review == 0
+    sealed interface Mark {
+        /** Sessions wait on you: a count badge. */
+        data class Waiting(val count: Int) : Mark
 
-    enum class Kind { WAITING, WORKING, REVIEW }
+        /** A session is running: a small spinner. */
+        data object Working : Mark
+    }
 
-    /** The one count the 1-row widget has room for: what needs you first. */
-    fun mostUrgent(): Pair<Kind, Int>? = when {
-        waiting > 0 -> Kind.WAITING to waiting
-        review > 0 -> Kind.REVIEW to review
-        working > 0 -> Kind.WORKING to working
+    /** At most one mark, as claude.ai shows it: a waiting count beats the spinner. */
+    fun mark(): Mark? = when {
+        waiting > 0 -> Mark.Waiting(waiting)
+        working > 0 -> Mark.Working
         else -> null
     }
 
     companion object {
         const val PACKAGE = "to.wim.clauder"
+
+        /** The assistant whose button carries the mark: plain Claude, not its mode entries. */
+        const val CLAUDE_KEY = "claude_assistant"
+
         private val URI = "content://$PACKAGE.status/status".toUri()
 
-        /** Clauder's counts, or null when Clauder is missing, too old, or doesn't let us read. */
+        /** Clauder's counts, or null when Clauder is missing, signed out or doesn't let us read. */
         fun read(context: Context): ClauderStatus? = try {
             context.contentResolver.query(URI, null, null, null, null)?.use { c ->
                 if (!c.moveToFirst()) return null
@@ -45,11 +53,6 @@ data class ClauderStatus(val waiting: Int, val working: Int, val review: Int) {
         } catch (e: IllegalArgumentException) {
             null
         }
-
-        /** Opens Clauder's Sessions tab, the same jump as Clauder's own shortcut. */
-        fun sessionsIntent(): Intent = Intent("$PACKAGE.action.SESSIONS")
-            .setComponent(ComponentName(PACKAGE, "$PACKAGE.MainActivity"))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     }
 }
 

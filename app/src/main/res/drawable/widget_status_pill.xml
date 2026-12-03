@@ -1,5 +1,0 @@
-<!-- Clauder status pill, for your information (Working, Ready for review). -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/widget_secondary_container" />
-    <corners android:radius="100dp" />
-</shape>

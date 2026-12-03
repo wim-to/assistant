@@ -122,8 +122,6 @@
     <string name="widget_open_assistant">Apri %1$s</string>
     <string name="widget_add_assistants">Aggiungi</string>
     <string name="widget_instinct_subtitle">Chat WhatsApp</string>
-    <string name="clauder_status_waiting">Ha bisogno di te</string>
-    <string name="clauder_status_working">In corso</string>
-    <string name="clauder_status_review">Pronto per la revisione</string>
-    <string name="clauder_status_open">Apri le sessioni di Clauder</string>
+    <string name="widget_claude_waiting">%1$s. Sessioni in attesa di te: %2$d</string>
+    <string name="widget_claude_working">%1$s. Una sessione è in corso</string>
 </resources>
