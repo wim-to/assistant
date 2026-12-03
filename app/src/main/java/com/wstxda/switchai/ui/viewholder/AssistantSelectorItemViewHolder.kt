@@ -9,6 +9,7 @@ import com.google.android.material.button.MaterialButton
 import com.wstxda.switchai.R
 import com.wstxda.switchai.data.AssistantItem
 import com.wstxda.switchai.databinding.ListItemAssistantListViewBinding
+import com.wstxda.switchai.ui.adapter.AssistantSelectorAdapter
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
 import com.wstxda.switchai.ui.utils.VibrationService.buttonVibration
 import com.wstxda.switchai.ui.utils.showModeBadge
@@ -21,27 +22,41 @@ class AssistantSelectorItemViewHolder(
         wrapper: AssistantSelectorRecyclerView.AssistantSelector,
         onAssistantClicked: (String) -> Unit,
         onPinClicked: (String) -> Unit,
+        pinStyle: AssistantSelectorAdapter.PinStyle = AssistantSelectorAdapter.PinStyle.PIN,
     ) {
         val item = wrapper.assistantItem
         binding.assistantName.text = item.name
-        binding.assistantMode.text = item.mode
-        binding.assistantMode.isVisible = item.mode != null
+        val subtitle = listOfNotNull(item.mode, item.note).joinToString(" · ")
+        binding.assistantMode.text = subtitle
+        binding.assistantMode.isVisible = subtitle.isNotEmpty()
 
-        val isItemEnabled = item.isInstalled
-        binding.pinButton.visibility = if (isItemEnabled) View.VISIBLE else View.GONE
+        val showPin = item.isInstalled && item.canPin
+        binding.pinButton.visibility = if (showPin) View.VISIBLE else View.GONE
 
         binding.assistantIcon.setImageResource(
             if (item.iconRes != 0) item.iconRes else R.drawable.ic_assistant
         )
         binding.assistantBadge.showModeBadge(item.badgeRes)
 
+        val isWidget = pinStyle == AssistantSelectorAdapter.PinStyle.WIDGET
         binding.pinButton.setIconResource(
-            if (item.isPinned) R.drawable.ic_pin_filled else R.drawable.ic_pin_outline
+            when {
+                isWidget && item.isPinned -> R.drawable.ic_remove
+                isWidget -> R.drawable.ic_add
+                item.isPinned -> R.drawable.ic_pin_filled
+                else -> R.drawable.ic_pin_outline
+            }
         )
 
         val fullName = listOfNotNull(item.name, item.mode).joinToString(" · ")
         val pinLabel = itemView.context.getString(
-            if (item.isPinned) R.string.selector_unpin else R.string.selector_pin, fullName
+            when {
+                isWidget && item.isPinned -> R.string.widget_settings_remove
+                isWidget -> R.string.widget_settings_add
+                item.isPinned -> R.string.selector_unpin
+                else -> R.string.selector_pin
+            },
+            fullName,
         )
         binding.pinButton.contentDescription = pinLabel
         TooltipCompat.setTooltipText(binding.pinButton, pinLabel)

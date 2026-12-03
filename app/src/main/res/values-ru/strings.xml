@@ -190,8 +190,11 @@
     <string name="widget_instinct_subtitle">Чат в WhatsApp</string>
     <string name="widget_settings_title">Виджет</string>
     <string name="widget_settings_summary">Выберите ассистентов виджета и их порядок</string>
-    <string name="widget_settings_hint">Отмеченные ассистенты показываются в виджете в этом порядке. Ассистент по умолчанию — большая кнопка. Поставьте его режимы сразу после него, например Claude Новый чат после Claude, и они появятся на ней круглыми кнопками.</string>
+    <string name="widget_settings_hint">Ассистенты на виджете показываются в этом порядке. Ассистент по умолчанию — большая кнопка. Поставьте его режимы сразу после него, например Claude Новый чат после Claude, чтобы они стали круглыми кнопками на ней. Нажмите и удерживайте ассистента, чтобы переместить его.</string>
     <string name="widget_settings_main_button">Главная кнопка</string>
     <string name="widget_settings_on_main_button">Круглая кнопка на главной кнопке</string>
-    <string name="widget_settings_drag">Перетащите, чтобы переместить %1$s</string>
+    <string name="widget_settings_category_on">На виджете</string>
+    <string name="widget_settings_category_off">Другие ассистенты</string>
+    <string name="widget_settings_add">Добавить %1$s на виджет</string>
+    <string name="widget_settings_remove">Убрать %1$s с виджета</string>
 </resources>

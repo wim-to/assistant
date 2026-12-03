@@ -19,6 +19,8 @@ class AssistantSelectorAdapter(
     private val onPinClicked: (String) -> Unit,
     private val onDismissTipClicked: () -> Unit,
     val showCounter: Boolean = true,
+    /** Icons and labels of the pin button; the widget settings use it to add and remove. */
+    private val pinStyle: PinStyle = PinStyle.PIN,
 ) : ListAdapter<AssistantSelectorRecyclerView, RecyclerView.ViewHolder>(
     AssistantSelectorDiffCallback()
 ) {
@@ -58,11 +60,11 @@ class AssistantSelectorAdapter(
             )
 
             is AssistantSelectorRecyclerView.AssistantSelector -> (holder as AssistantSelectorItemViewHolder).bind(
-                item, onAssistantClicked, onPinClicked
+                item, onAssistantClicked, onPinClicked, pinStyle
             )
 
             is AssistantSelectorRecyclerView.ReorderTip -> (holder as ReorderTipViewHolder).bind(
-                onDismissTipClicked
+                item, onDismissTipClicked
             )
         }
     }
@@ -72,4 +74,6 @@ class AssistantSelectorAdapter(
             Collections.swap(this, fromPosition, toPosition)
         })
     }
+
+    enum class PinStyle { PIN, WIDGET }
 }
