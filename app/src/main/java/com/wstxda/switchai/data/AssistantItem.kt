@@ -8,5 +8,4 @@ data class AssistantItem(
     val badgeRes: Int? = null,
     val isPinned: Boolean,
     val isInstalled: Boolean,
-    val lastUsedTime: Long
 )

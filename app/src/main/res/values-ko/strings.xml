@@ -132,7 +132,6 @@
     <string name="selector_search_empty">어시스턴트를 찾을 수 없습니다</string>
     <!--categories-->
     <string name="selector_category_pin">고정됨</string>
-    <string name="selector_category_recent">최근 사용됨</string>
     <string name="selector_category_all">어시스턴트</string>
     <string name="selector_category_not_installed">설치되지 않음</string>
     <!--tips-->

@@ -90,7 +90,6 @@
     <string name="selector_search_hint">Assistenten zoeken</string>
     <string name="selector_search_empty">Geen assistenten gevonden</string>
     <string name="selector_category_pin">Vastgezet</string>
-    <string name="selector_category_recent">Recent gebruikt</string>
     <string name="selector_category_all">Assistenten</string>
     <string name="selector_category_not_installed">Niet geïnstalleerd</string>
     <string name="selector_tip_reorder">Houd een vastgezette assistent ingedrukt en sleep hem naar de plek die je wilt.</string>

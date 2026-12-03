@@ -80,9 +80,6 @@ object Constants {
     const val VIEW_TYPE_REORDER_TIP = 2
     const val VIEW_TYPE_ASSISTANT_GRID_ITEM = 3
 
-    /** Maximum number of recently used assistants shown in the selector. */
-    const val CAT_MAX_RECENTLY_USED = 3
-
     /** Category keys for AssistantSelectorBottomSheet. */
     const val CAT_PINNED_ASSISTANTS_KEY = "pinned_assistants"
     const val CAT_RECENTLY_USED_ASSISTANTS_KEY = "recently_used_assistants"

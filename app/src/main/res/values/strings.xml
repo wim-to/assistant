@@ -145,7 +145,6 @@
     <string name="selector_search_empty">No assistants found</string>
     <!--categories-->
     <string name="selector_category_pin">Pinned</string>
-    <string name="selector_category_recent">Recently used</string>
     <string name="selector_category_all">Assistants</string>
     <string name="selector_category_not_installed">Not installed</string>
     <!--tips-->

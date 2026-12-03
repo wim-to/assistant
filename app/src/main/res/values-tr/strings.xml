@@ -132,7 +132,6 @@
     <string name="selector_search_empty">Asistan bulunamadı</string>
     <!--categories-->
     <string name="selector_category_pin">Sabitlenenler</string>
-    <string name="selector_category_recent">Son kullanılanlar</string>
     <string name="selector_category_all">Asistanlar</string>
     <string name="selector_category_not_installed">Yüklü değil</string>
     <!--tips-->

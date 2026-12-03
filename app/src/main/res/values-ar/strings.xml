@@ -132,7 +132,6 @@
     <string name="selector_search_empty">لم يتم العثور على مساعدين</string>
     <!--categories-->
     <string name="selector_category_pin">مثبت</string>
-    <string name="selector_category_recent">المستخدمة مؤخرًا</string>
     <string name="selector_category_all">المساعدين</string>
     <string name="selector_category_not_installed">غير مثبت</string>
     <!--tips-->

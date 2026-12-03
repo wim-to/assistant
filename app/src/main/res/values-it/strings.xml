@@ -90,7 +90,6 @@
     <string name="selector_search_hint">Cerca assistenti</string>
     <string name="selector_search_empty">Nessun assistente trovato</string>
     <string name="selector_category_pin">Fissati</string>
-    <string name="selector_category_recent">Usati di recente</string>
     <string name="selector_category_all">Assistenti</string>
     <string name="selector_category_not_installed">Non installati</string>
     <string name="selector_tip_reorder">Tieni premuto un assistente fissato e trascinalo nella posizione che preferisci.</string>

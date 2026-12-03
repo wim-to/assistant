@@ -90,7 +90,6 @@
     <string name="selector_search_hint">Assistenten suchen</string>
     <string name="selector_search_empty">Keine Assistenten gefunden</string>
     <string name="selector_category_pin">Angeheftet</string>
-    <string name="selector_category_recent">Zuletzt verwendet</string>
     <string name="selector_category_all">Assistenten</string>
     <string name="selector_category_not_installed">Nicht installiert</string>
     <string name="selector_tip_reorder">Halte einen angehefteten Assistenten gedrückt und zieh ihn an die gewünschte Stelle.</string>

@@ -90,7 +90,6 @@
     <string name="selector_search_hint">Buscar asistentes</string>
     <string name="selector_search_empty">No se han encontrado asistentes</string>
     <string name="selector_category_pin">Fijados</string>
-    <string name="selector_category_recent">Usados recientemente</string>
     <string name="selector_category_all">Asistentes</string>
     <string name="selector_category_not_installed">No instalados</string>
     <string name="selector_tip_reorder">Mantén pulsado un asistente fijado y arrástralo a la posición que quieras.</string>

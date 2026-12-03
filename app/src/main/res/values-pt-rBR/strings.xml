@@ -132,7 +132,6 @@
     <string name="selector_search_empty">Nenhum assistente encontrado</string>
     <!--categories-->
     <string name="selector_category_pin">Fixados</string>
-    <string name="selector_category_recent">Usados recentemente</string>
     <string name="selector_category_all">Assistentes</string>
     <string name="selector_category_not_installed">Não instalados</string>
     <!--tips-->

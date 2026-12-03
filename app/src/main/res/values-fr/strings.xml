@@ -90,7 +90,6 @@
     <string name="selector_search_hint">Rechercher des assistants</string>
     <string name="selector_search_empty">Aucun assistant trouvé</string>
     <string name="selector_category_pin">Épinglés</string>
-    <string name="selector_category_recent">Utilisés récemment</string>
     <string name="selector_category_all">Assistants</string>
     <string name="selector_category_not_installed">Non installés</string>
     <string name="selector_tip_reorder">Pour réorganiser vos assistants épinglés, appuyez de manière prolongée sur l’un d’eux, puis faites-le glisser.</string>

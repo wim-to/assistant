@@ -132,7 +132,6 @@
     <string name="selector_search_empty">Асистентів не знайдено</string>
     <!--categories-->
     <string name="selector_category_pin">Закреплені</string>
-    <string name="selector_category_recent">Нещодавно використані</string>
     <string name="selector_category_all">Асистенти</string>
     <string name="selector_category_not_installed">Не встановлені</string>
     <!--tips-->
