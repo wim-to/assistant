@@ -83,6 +83,8 @@
     <!--appearance-->
 
     <string name="pref_theme">Tema</string>
+    <string name="pref_dynamic_color">Cor dinâmica</string>
+    <string name="pref_dynamic_color_summary">Usar as cores do plano de fundo</string>
 
     <!--selector-->
 

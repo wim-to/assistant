@@ -83,6 +83,8 @@
     <!--appearance-->
 
     <string name="pref_theme">테마</string>
+    <string name="pref_dynamic_color">동적 색상</string>
+    <string name="pref_dynamic_color_summary">배경화면 색상 사용</string>
 
     <!--selector-->
 

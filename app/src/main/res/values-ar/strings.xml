@@ -83,6 +83,8 @@
     <!--appearance-->
 
     <string name="pref_theme">الثيم</string>
+    <string name="pref_dynamic_color">ألوان ديناميكية</string>
+    <string name="pref_dynamic_color_summary">استخدام ألوان الخلفية</string>
 
     <!--selector-->
 
