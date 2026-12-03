@@ -56,20 +56,17 @@
     <string name="yuanbao">Yuanbao</string>
     <string name="zapia">Zapia</string>
 
-    <!--preferences-->
-
     <!--screens-->
 
     <string name="pref_screen_appearance">Görünüm</string>
     <string name="pref_screen_selector">Seçici</string>
-    <string name="pref_screen_accessibility">Erişilebilirlik</string>
     <string name="pref_screen_shortcuts">Kısayollar</string>
     <string name="pref_screen_about">Hakkında</string>
+    <string name="pref_footer_credit">WSTxda’nın SwitchAI uygulamasına dayanır · GPL-3.0 lisansı</string>
 
     <!--categories-->
 
     <string name="pref_category_manager">Yönetim</string>
-    <string name="pref_category_appearance">Görünüm</string>
 
     <!--digital assistant header-->
 
@@ -98,17 +95,10 @@
 
     <string name="pref_selector_manager_manual">Asistanları yönet</string>
     <string name="pref_selector_manager_manual_summary">Seçicide hangi asistanların görüntüleneceğini seçin</string>
-    <!--appearance-->
-    <string name="pref_selector_grid">Asistan ızgarası</string>
-    <string name="pref_selector_grid_summary">Asistan ızgarasındaki sütun sayısını özelleştirin</string>
-
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Açılırken titreşim</string>
     <string name="pref_accessibility_vibration_summary">Asistan açıldığında dokunsal geri bildirim sağlar. Bu, sistem ayarlarından etkilenebilir</string>
-
-    <string name="pref_accessibility_sound">Açılırken ses çal</string>
-    <string name="pref_accessibility_sound_summary">Asistan açıldığında sesli geri bildirim sağlar. Cihazın ses modu veya etkin medya oynatma nedeniyle sessize alınabilir</string>
 
     <!--shortcuts-->
 
@@ -117,20 +107,6 @@
 
     <string name="pref_shortcut_widget">Asistan widget\'ı ekle</string>
     <string name="pref_shortcut_widget_summary">Asistanlarınıza hızlı erişim için ana ekranınıza bir widget ekleyin</string>
-
-    <!--about-->
-
-    <string name="pref_version_number">Sürüm %s</string>
-    <!--links-->
-    <string name="pref_developer">Geliştirici</string>
-
-    <string name="pref_source_code">Kaynak kodu deposu</string>
-
-    <string name="pref_license">Lisans</string>
-    <string name="pref_license_version">GNU General Public License v3.0</string>
-    <!--aboutLibraries-->
-    <string name="pref_used_library">Kütüphaneler</string>
-    <string name="pref_used_library_summary">Açık kaynak lisansları</string>
 
     <!--themes-->
 
@@ -147,22 +123,6 @@
     <string name="digital_assistant_setup_message">Seçili asistana hareketler, düğmeler ve daha fazlasını kullanarak hızla erişmek için ayarlardan <b>Assistant</b> uygulamasını varsayılan dijital asistanınız olarak seçin…</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">Varsayılan olarak ayarla</string>
-
-    <!--tutorial digital assistant dialog-->
-
-    <string name="digital_assistant_tutorial_title">Dijital asistan nasıl kullanılır</string>
-    <!--tutorials-->
-    <string name="assistant_tutorial_edge_gestures">Ekran kenarı hareketlerini kullanma</string>
-    <string name="assistant_tutorial_edge_gestures_summary">Hareketle gezinmeyi kullanan cihazlarda (Android 10+), ekranın alt köşelerinden birinden yukarı ve içeri doğru kaydırın. Dijital asistanın açıldığını doğrulamak için köşeden parlayan bir yay belirecektir. Bunun çalışması için cihazınızın ayarlarında sistem gezinme modu olarak <b>Hareketle gezinme</b> seçili olmalıdır.</string>
-
-    <string name="assistant_tutorial_home_button">Ana sayfa gezinme düğmesini kullanma</string>
-    <string name="assistant_tutorial_home_button_summary">Cihazınız 3 düğmeli gezinmeyi kullanıyorsa, orta ana ekran düğmesine kısa bir süre basılı tutun. Bu eylem genellikle dijital asistanı açmak için ayrılmıştır. Bu eylem farklı bir işlev gerçekleştiriyorsa, cihazınızın üreticisi tarafından özelleştirilmiş olabilir.</string>
-
-    <string name="assistant_tutorial_power_button">Güç düğmesini kullanma</string>
-    <string name="assistant_tutorial_power_button_summary">Birçok cihaz, güç düğmesine uzun basarak dijital asistanı açmanıza olanak tanır. Bunu yaptığınızda güç menüsü belirirse, özellik muhtemelen devre dışıdır. Genellikle <b>Ayarlar &gt; Sistem &gt; Hareketler &gt; Güç düğmesini basılı tut</b> gibi bir yolu izleyerek sistem ayarlarınızdan etkinleştirebilirsiniz.</string>
-
-    <string name="assistant_tutorial_headset_button">Kablolu ve Bluetooth kulaklıkları kullanma</string>
-    <string name="assistant_tutorial_headset_button_summary">Birçok kablolu ve Bluetooth kulaklık, çok işlevli düğmeye uzun basarak dijital asistanı açmanıza olanak tanır. Bu düğme genellikle medya oynatmayı kontrol etmek veya aramaları yanıtlamak için kullanılır, ancak kulaklık modelinize bağlı olarak asistanı da açabilir. Bazı kablosuz kulaklıklardaki <b>çift dokunma</b> gibi dokunma hareketleri, destekleniyorsa ve uygulama içinde yapılandırılmışsa dijital asistanı da açabilir.</string>
 
     <!--assistant selector dialog-->
 
@@ -182,33 +142,6 @@
     <string name="selector_component_title">Başlık</string>
     <string name="selector_component_search_bar">Arama çubuğu</string>
     <string name="selector_component_counter">Sayaç</string>
-    <!--grid-->
-    <string name="selector_grid_title">Izgarayı özelleştir</string>
-
-    <string name="selector_grid_portrait">Dikey</string>
-    <string name="selector_grid_landscape">Yatay</string>
-
-    <!--update checker dialog-->
-
-    <string name="updater_title">Yeni güncelleme mevcut!</string>
-    <string name="updater_version">Sürüm %s</string>
-    <!--messages-->
-    <string name="updater_no_update_message">Güncelleme bulunamadı</string>
-    <string name="updater_no_internet_message">İnternet bağlantısı yok</string>
-    <string name="updater_generic_error_message">Bir sorun oluştu. Lütfen daha sonra tekrar deneyin.</string>
-    <!--buttons-->
-    <string name="updater_download_button">İndir</string>
-    <string name="updater_github_button">GitHub\'da aç</string>
-
-    <!--free android warn dialog-->
-
-    <string name="free_android_warn_title">Önemli bilgiler</string>
-    <!--messages-->
-    <string name="free_android_warn_message">Google, 2026/2027 döneminden itibaren sertifikalı Android cihazlardaki tüm uygulamalar için geliştiricilerin kişisel kimlik bilgilerini doğrudan Google\'a göndermesini zorunlu kılacağını duyurdu. Bu uygulamanın geliştiricileri bu gerekliliği kabul etmediğinden, uygulama bu tarihten sonra sertifikalı Android cihazlarda çalışmayacaktır.</string>
-    <!--buttons-->
-    <string name="free_android_warn_link_button"><u>Daha fazla bilgi</u></string>
-    <string name="free_android_warn_solution_button">Çözüm</string>
-
     <!--multi select list preference selection-->
 
     <string name="error_min_selection">En az %1$d seçenek belirleyin</string>

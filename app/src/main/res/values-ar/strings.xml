@@ -56,20 +56,17 @@
     <string name="yuanbao">Yuanbao</string>
     <string name="zapia">Zapia</string>
 
-    <!--preferences-->
-
     <!--screens-->
 
     <string name="pref_screen_appearance">المظهر</string>
     <string name="pref_screen_selector">المُحدِّد</string>
-    <string name="pref_screen_accessibility">إمكانية الوصول</string>
     <string name="pref_screen_shortcuts">الاختصارات</string>
     <string name="pref_screen_about">حول</string>
+    <string name="pref_footer_credit">مبني على SwitchAI من WSTxda · ترخيص GPL-3.0</string>
 
     <!--categories-->
 
     <string name="pref_category_manager">الإدارة</string>
-    <string name="pref_category_appearance">المظهر</string>
 
     <!--digital assistant header-->
 
@@ -98,17 +95,10 @@
 
     <string name="pref_selector_manager_manual">إدارة المساعدين</string>
     <string name="pref_selector_manager_manual_summary">اختر المساعدين الذين يظهرون في المحدِّد</string>
-    <!--appearance-->
-    <string name="pref_selector_grid">شبكة المساعدين</string>
-    <string name="pref_selector_grid_summary">تخصيص عدد الأعمدة في شبكة المساعدين</string>
-
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">اهتزاز عند الفتح</string>
     <string name="pref_accessibility_vibration_summary">يوفر ردود فعل لمسية عند فتح المساعد. قد يتأثر هذا بإعدادات النظام</string>
-
-    <string name="pref_accessibility_sound">صوت عند الفتح</string>
-    <string name="pref_accessibility_sound_summary">يوفر ملاحظات صوتية عند فتح المساعد. قد يتم كتمه بواسطة وضع الصوت في الجهاز أو تشغيل الوسائط النشط</string>
 
     <!--shortcuts-->
 
@@ -117,21 +107,6 @@
 
     <string name="pref_shortcut_widget">إضافة ويدجيت المساعد</string>
     <string name="pref_shortcut_widget_summary">أضف ويدجيت إلى شاشتك الرئيسة للوصول السريع إلى مساعديك</string>
-
-    <!--about-->
-
-    <string name="pref_version_number">الإصدار %s</string>
-    <!--links-->
-
-    <string name="pref_developer">المطور</string>
-
-    <string name="pref_source_code">مستودع كود المصدر</string>
-
-    <string name="pref_license">الترخيص</string>
-    <string name="pref_license_version">GNU General Public License v3.0</string>
-    <!--aboutLibraries-->
-    <string name="pref_used_library">المكتبات</string>
-    <string name="pref_used_library_summary">تراخيص مفتوحة المصدر</string>
 
     <!--themes-->
 
@@ -148,22 +123,6 @@
     <string name="digital_assistant_setup_message">في الإعدادات قم باختيار <b>Assistant</b> للوصول سريعًا إلي المساعد المحدد باستخدام الإيماءات و الأزرار و المزيد.</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">تعيين كافتراضي</string>
-
-    <!--tutorial digital assistant dialog-->
-
-    <string name="digital_assistant_tutorial_title">كيفية استخدام المساعد الرقمي</string>
-    <!--tutorials-->
-    <string name="assistant_tutorial_edge_gestures">استخدام إيماءات حافة الشاشة</string>
-    <string name="assistant_tutorial_edge_gestures_summary">على الأجهزة التي تستخدم التنقل بالإيماءات (أندرويد 10 والإصدارات الأحدث)، اسحب لأعلى وللداخل من أي من الزاويتين السفليتين للشاشة. سيظهر قوس متوهج من الزاوية لتأكيد فتح المساعد الرقمي. لكي يعمل هذا، يجب تحديد <b>التنقل بالإيماءات</b> كوضع تنقل النظام في إعدادات جهازك.</string>
-
-    <string name="assistant_tutorial_home_button">استخدام زر التنقل الرئيسي</string>
-    <string name="assistant_tutorial_home_button_summary">إذا كان جهازك يستخدم التنقل بثلاثة أزرار، فاضغط مع الاستمرار على زر الصفحة الرئيسة المركزي للحظة. هذا الإجراء مخصص عادةً لفتح المساعد الرقمي. إذا كان هذا الإجراء يؤدي وظيفة مختلفة، فربما يكون قد تم تخصيصه بواسطة الشركة المصنعة لجهازك.</string>
-
-    <string name="assistant_tutorial_power_button">استخدام زر الطاقة</string>
-    <string name="assistant_tutorial_power_button_summary">تسمح العديد من الأجهزة بفتح المساعد الرقمي عن طريق الضغط مدة على زر الطاقة. إذا ظهرت قائمة الطاقة عند الفعل من (ذلك)، فمن المحتمل أن تكون المِيزة معطلة. يمكنك غالبًا تمكينها في إعدادات نظامك، عادةً ضمن مسار مثل <b>الإعدادات &gt; النظام &gt; الإيماءات &gt; الضغط مع الاستمرار على زر الطاقة</b>.</string>
-
-    <string name="assistant_tutorial_headset_button">استخدام سماعات الرأس السلكية والبلوتوث</string>
-    <string name="assistant_tutorial_headset_button_summary">تسمح العديد من سماعات الرأس السلكية واللاسلكية بفتح المساعد الرقمي عن طريق الضغط مدة على الزر متعدد الوظائف. يُستخدم هذا الزر عادةً للتحكم في تشغيل الوسائط أو الرد على المكالمات، ولكن يمكنه أيضًا فتح المساعد حسب طراز سماعة الرأس. قد تفتح إيماءات النقر على بعض سماعات الأذن اللاسلكية مثل <b>النقر المزدوج</b> أيضًا المساعد الرقمي إذا كان مدعومًا ومُكوَّنًا في التطبيق.</string>
 
     <!--assistant selector dialog-->
 
@@ -183,33 +142,6 @@
     <string name="selector_component_title">العنوان</string>
     <string name="selector_component_search_bar">شريط البحث</string>
     <string name="selector_component_counter">العداد</string>
-    <!--grid-->
-    <string name="selector_grid_title">تخصيص الشبكة</string>
-
-    <string name="selector_grid_portrait">رأسي</string>
-    <string name="selector_grid_landscape">أفقي</string>
-
-    <!--update checker dialog-->
-
-    <string name="updater_title">تحديث جديد متاح!</string>
-    <string name="updater_version">الإصدار %s</string>
-    <!--messages-->
-    <string name="updater_no_update_message">لا يوجد تحديث متاح</string>
-    <string name="updater_no_internet_message">لا يوجد اتصال بالإنترنت</string>
-    <string name="updater_generic_error_message">حدث خطأ ما. الرجاء المحاولة لاحقًا.</string>
-    <!--buttons-->
-    <string name="updater_download_button">تحميل</string>
-    <string name="updater_github_button">فتح في GitHub</string>
-
-    <!--free android warn dialog-->
-
-    <string name="free_android_warn_title">معلومات مهمة</string>
-    <!--messages-->
-    <string name="free_android_warn_message">أعلنت Google أنه اعتبارًا من 2026/2027، ستلزم جميع التطبيقات على أجهزة Android المعتمدة المطورَ بتقديم بيانات هويته الشخصية مباشرةً إلى Google. نظرًا لأن مطوري هذا التطبيق لا يوافقون على هذا الشرط، فلن يعمل هذا التطبيق على أجهزة Android المعتمدة بعد ذلك الوقت.</string>
-    <!--buttons-->
-    <string name="free_android_warn_link_button"><u>مزيد من المعلومات</u></string>
-    <string name="free_android_warn_solution_button">الحل</string>
-
     <!--multi select list preference selection-->
 
     <string name="error_min_selection">اختر %1$d على الأقل</string>

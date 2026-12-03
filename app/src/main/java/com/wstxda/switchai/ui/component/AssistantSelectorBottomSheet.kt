@@ -75,15 +75,9 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
         val isLandscape =
             resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
 
-        val columnPrefKey = if (isLandscape) Constants.GRID_COLUMNS_LAND
-        else Constants.GRID_COLUMNS_PORT
-
-        val defaultColumns = if (isLandscape) Constants.DEFAULT_GRID_COLUMNS_LAND
+        // A list in portrait, a grid in landscape where a list would be too long.
+        val columnCount = if (isLandscape) Constants.DEFAULT_GRID_COLUMNS_LAND
         else Constants.DEFAULT_GRID_COLUMNS_PORT
-
-        val columnCount =
-            preferenceHelper.getString(columnPrefKey, defaultColumns.toString())?.toIntOrNull()
-                ?: defaultColumns
 
         val isGridMode = columnCount > 1
 

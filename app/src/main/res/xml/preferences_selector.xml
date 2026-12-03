@@ -57,19 +57,6 @@
         app:layout="@layout/preference_material_bottom"
         tools:widgetLayout="@layout/preference_material_switch" />
 
-    <PreferenceCategory
-        android:layout="@layout/preference_material_category"
-        android:title="@string/pref_category_appearance"
-        app:allowDividerAbove="false" />
-
-    <Preference
-        android:dependency="assistant_selector"
-        android:key="selector_grid"
-        android:summary="@string/pref_selector_grid_summary"
-        android:title="@string/pref_selector_grid"
-        app:iconSpaceReserved="false"
-        app:layout="@layout/preference_material_single" />
-
     <Preference
         android:icon="@drawable/ic_info"
         android:layout="@layout/preference_material_info_top"

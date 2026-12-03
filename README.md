@@ -2,7 +2,8 @@
 
 > **Assistant is a modified version of [SwitchAI](https://github.com/WSTxda/SwitchAI) by WSTxda**, forked on 3 December 2026.
 > Changes so far: the app is named "Assistant" and installs as `to.wim.assistant`, so it can sit next to SwitchAI on the same phone;
-> the in-app update check and About links point to this repository. Like the original, it is licensed under the
+> voice input (and the Shizuku setup behind it), the in-app updater, the warning dialog and the tutorial are gone,
+> and the settings footer links to this repository. Like the original, it is licensed under the
 > [GNU GPL v3](LICENSE). The original README follows below.
 
 ## Building and releasing this fork

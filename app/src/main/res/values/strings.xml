@@ -69,20 +69,17 @@
     <string name="yuanbao">Yuanbao</string>
     <string name="zapia">Zapia</string>
 
-    <!--preferences-->
-
     <!--screens-->
 
     <string name="pref_screen_appearance">Appearance</string>
     <string name="pref_screen_selector">Selector</string>
-    <string name="pref_screen_accessibility">Accessibility</string>
     <string name="pref_screen_shortcuts">Shortcuts</string>
     <string name="pref_screen_about">About</string>
+    <string name="pref_footer_credit">Based on SwitchAI by WSTxda · GPL-3.0 license</string>
 
     <!--categories-->
 
     <string name="pref_category_manager">Manager</string>
-    <string name="pref_category_appearance">Appearance</string>
 
     <!--digital assistant header-->
 
@@ -111,17 +108,10 @@
 
     <string name="pref_selector_manager_manual">Manage assistants</string>
     <string name="pref_selector_manager_manual_summary">Choose which assistants are displayed in the selector</string>
-    <!--appearance-->
-    <string name="pref_selector_grid">Assistant grid</string>
-    <string name="pref_selector_grid_summary">Customize the number of columns in the assistant grid</string>
-
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Vibrate when opening</string>
     <string name="pref_accessibility_vibration_summary">Provides haptic feedback when opening the assistant. This may be affected by system settings</string>
-
-    <string name="pref_accessibility_sound">Sound when opening</string>
-    <string name="pref_accessibility_sound_summary">Provides sound feedback when opening the assistant. May be muted by the device’s sound mode or active media playback</string>
 
     <!--shortcuts-->
 
@@ -130,22 +120,6 @@
 
     <string name="pref_shortcut_widget">Add assistant widget</string>
     <string name="pref_shortcut_widget_summary">Add a widget to your home screen for quick access to your assistants</string>
-
-    <!--about-->
-
-    <string name="pref_version_number">Version %s</string>
-    <!--links-->
-    <string name="pref_wstxda" translatable="false">WSTxda</string>
-    <string name="pref_developer">Developer</string>
-
-    <string name="pref_github" translatable="false">GitHub</string>
-    <string name="pref_source_code">Source code repository</string>
-
-    <string name="pref_license">License</string>
-    <string name="pref_license_version">GNU General Public License v3.0</string>
-    <!--aboutLibraries-->
-    <string name="pref_used_library">Libraries</string>
-    <string name="pref_used_library_summary">Open source licenses</string>
 
     <!--themes-->
 
@@ -162,22 +136,6 @@
     <string name="digital_assistant_setup_message">In the settings, select <b>Assistant</b> as your default digital assistant app to quickly access the selected assistant using gestures, buttons, and more…</string>
     <!--buttons-->
     <string name="digital_assistant_setup_button">Set as default</string>
-
-    <!--tutorial digital assistant dialog-->
-
-    <string name="digital_assistant_tutorial_title">How to use the digital assistant</string>
-    <!--tutorials-->
-    <string name="assistant_tutorial_edge_gestures">Using screen edge gestures</string>
-    <string name="assistant_tutorial_edge_gestures_summary">On devices using gesture navigation (Android 10+), swipe up and in from either of the bottom corners of the screen. A glowing arc will appear from the corner to confirm that the digital assistant is opening. For this to work, <b>Gesture navigation</b> must be selected as the system navigation mode in your device\’s settings.</string>
-
-    <string name="assistant_tutorial_home_button">Using the home navigation button</string>
-    <string name="assistant_tutorial_home_button_summary">If your device uses the 3-button navigation, press and hold the center home button for a moment. This action is typically reserved to open the digital assistant. If this action performs a different function, it may have been customized by your device\’s manufacturer.</string>
-
-    <string name="assistant_tutorial_power_button">Using the power button</string>
-    <string name="assistant_tutorial_power_button_summary">Many devices allow you to open the digital assistant by long-pressing the power button. If the power menu appears when you do this, the feature is likely disabled. You can often enable it in your system settings, typically under a path like <b>Settings &gt; System &gt; Gestures &gt; Press and hold power button</b>.</string>
-
-    <string name="assistant_tutorial_headset_button">Using wired and Bluetooth headsets</string>
-    <string name="assistant_tutorial_headset_button_summary">Many wired and Bluetooth headsets allow you to open the digital assistant by long-pressing the multifunction button. This button is usually used to control media playback or answer calls, but can also open the assistant depending on your headset model. Tap gestures on some wireless earbuds like <b>double-tap</b> may also open the digital assistant if supported and configured in the app.</string>
 
     <!--assistant selector dialog-->
 
@@ -197,33 +155,6 @@
     <string name="selector_component_title">Title</string>
     <string name="selector_component_search_bar">Search bar</string>
     <string name="selector_component_counter">Counter</string>
-    <!--grid-->
-    <string name="selector_grid_title">Customize grid</string>
-
-    <string name="selector_grid_portrait">Portrait</string>
-    <string name="selector_grid_landscape">Landscape</string>
-
-    <!--update checker dialog-->
-
-    <string name="updater_title">New update available!</string>
-    <string name="updater_version">Version %s</string>
-    <!--messages-->
-    <string name="updater_no_update_message">No update available</string>
-    <string name="updater_no_internet_message">No internet connection</string>
-    <string name="updater_generic_error_message">Something went wrong. Please try again later.</string>
-    <!--buttons-->
-    <string name="updater_download_button">Download</string>
-    <string name="updater_github_button">Open in GitHub</string>
-
-    <!--free android warn dialog-->
-
-    <string name="free_android_warn_title">Important information</string>
-    <!--messages-->
-    <string name="free_android_warn_message">Google has announced that, starting in 2026/2027, all apps on certified Android devices will require the developer to submit personal identity details directly to Google. Since the developers of this app do not agree to this requirement, this app will no longer work on certified Android devices after that time.</string>
-    <!--buttons-->
-    <string name="free_android_warn_link_button"><u>More info</u></string>
-    <string name="free_android_warn_solution_button">Solution</string>
-
     <!--multi select list preference selection-->
 
     <string name="error_min_selection">Select at least %1$d options</string>

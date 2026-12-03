@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.aboutLibraries)
 }
 
 // ---------------------------------------------------------------------------
@@ -129,9 +128,6 @@ dependencies {
     implementation(libs.androidx.transition)
     implementation(libs.androidx.splashscreen)
     implementation(libs.google.material)
-    implementation(libs.aboutlibraries.view)
-    implementation(libs.markdown.core)
-    implementation(libs.markdown.linkify)
 }
 
 // Used by the workflows to name the APK <app>-<version>.apk: ./gradlew -q :app:printApkBaseName
