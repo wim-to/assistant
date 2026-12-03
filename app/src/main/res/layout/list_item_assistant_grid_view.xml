@@ -36,6 +36,19 @@
             android:textColor="?attr/colorOnSecondaryContainer"
             tools:text="@string/assistant_label" />
 
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/assistant_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAlignment="center"
+            android:textAppearance="?attr/textAppearanceLabelSmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone"
+            tools:text="@string/mode_new_chat"
+            tools:visibility="visible" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/pin_button"
             style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"

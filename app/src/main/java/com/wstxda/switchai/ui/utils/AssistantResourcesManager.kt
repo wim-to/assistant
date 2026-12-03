@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.core.content.ContextCompat
 import androidx.preference.ListPreference
 import com.wstxda.switchai.R
+import com.wstxda.switchai.utils.AssistantsMap
 import java.util.Locale
 
 class AssistantResourcesManager(private val context: Context) {
@@ -12,6 +13,7 @@ class AssistantResourcesManager(private val context: Context) {
     @SuppressLint("DiscouragedApi")
     fun getAssistantIcon(assistantValue: String?): Int {
         if (assistantValue.isNullOrEmpty()) return R.drawable.ic_assistant_default
+        AssistantsMap.assistantMode[assistantValue]?.let { (base, _) -> return getAssistantIcon(base) }
 
         val resourceName = "ic_assistant_" + assistantValue.replace("_assistant", "")
         val resId = context.resources.getIdentifier(resourceName, "drawable", context.packageName)
@@ -24,6 +26,7 @@ class AssistantResourcesManager(private val context: Context) {
         if (assistantValue.isNullOrEmpty()) {
             return context.getString(R.string.app_name)
         }
+        AssistantsMap.assistantMode[assistantValue]?.let { (base, _) -> return getAssistantName(base) }
 
         val resourceName = assistantValue.replace("_assistant", "")
         val stringResId =
@@ -34,6 +37,16 @@ class AssistantResourcesManager(private val context: Context) {
         } else {
             resourceName.replace("_", " ").capitalizeWords()
         }
+    }
+
+    // The mode an entry opens, such as "Voice" for ChatGPT voice; null for a plain assistant.
+    fun getAssistantMode(assistantValue: String?): String? =
+        AssistantsMap.assistantMode[assistantValue]?.let { (_, modeRes) -> context.getString(modeRes) }
+
+    // Name plus mode on one line, for places with room for a single label.
+    fun getAssistantFullName(assistantValue: String?): String {
+        val name = getAssistantName(assistantValue)
+        return getAssistantMode(assistantValue)?.let { "$name · $it" } ?: name
     }
 
     fun updatePreferenceIcon(

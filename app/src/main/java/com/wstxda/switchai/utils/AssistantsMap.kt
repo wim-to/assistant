@@ -1,5 +1,6 @@
 package com.wstxda.switchai.utils
 
+import com.wstxda.switchai.R
 import com.wstxda.switchai.assistant.*
 
 object AssistantsMap {
@@ -54,6 +55,14 @@ object AssistantsMap {
         "xiaoai_assistant" to XiaoAiAssistant::class.java,
         "yuanbao_assistant" to YuanbaoAssistant::class.java,
         "zapia_assistant" to ZapiaAssistant::class.java,
+        "chatgpt_new_chat_assistant" to ChatGPTNewChatAssistant::class.java,
+        "chatgpt_voice_assistant" to ChatGPTVoiceAssistant::class.java,
+        "chatgpt_images_assistant" to ChatGPTImagesAssistant::class.java,
+        "claude_new_chat_assistant" to ClaudeNewChatAssistant::class.java,
+        "claude_code_assistant" to ClaudeCodeAssistant::class.java,
+        "google_ai_mode_assistant" to GoogleAIModeAssistant::class.java,
+        "google_search_live_assistant" to GoogleSearchLiveAssistant::class.java,
+        "notion_ai_assistant" to NotionAIAssistant::class.java,
     )
 
     internal val assistantPackage = mapOf(
@@ -105,7 +114,15 @@ object AssistantsMap {
         "wenxiaoyan_assistant" to "com.baidu.newapp",
         "xiaoai_assistant" to "com.miui.voiceassist",
         "yuanbao_assistant" to "com.tencent.hunyuan.app.chat",
-        "zapia_assistant" to "com.brainlogic.zapia"
+        "zapia_assistant" to "com.brainlogic.zapia",
+        "chatgpt_new_chat_assistant" to "com.openai.chatgpt",
+        "chatgpt_voice_assistant" to "com.openai.chatgpt",
+        "chatgpt_images_assistant" to "com.openai.chatgpt",
+        "claude_new_chat_assistant" to "com.anthropic.claude",
+        "claude_code_assistant" to "com.anthropic.claude",
+        "google_ai_mode_assistant" to "com.google.android.googlequicksearchbox",
+        "google_search_live_assistant" to "com.google.android.googlequicksearchbox",
+        "notion_ai_assistant" to "notion.id",
     )
 
     internal val assistantsVoiceInput = listOf(
@@ -126,5 +143,17 @@ object AssistantsMap {
         "ultimate_alexa_assistant",
         "xiaoai_assistant",
         "yuanbao_assistant"
+    )
+
+    // Entries that open one mode of another assistant: key to (base assistant, mode label).
+    internal val assistantMode = mapOf(
+        "chatgpt_new_chat_assistant" to ("chatgpt_assistant" to R.string.mode_new_chat),
+        "chatgpt_voice_assistant" to ("chatgpt_assistant" to R.string.mode_voice),
+        "chatgpt_images_assistant" to ("chatgpt_assistant" to R.string.mode_images),
+        "claude_new_chat_assistant" to ("claude_assistant" to R.string.mode_new_chat),
+        "claude_code_assistant" to ("claude_assistant" to R.string.mode_code),
+        "google_ai_mode_assistant" to ("google_assistant" to R.string.mode_ai_mode),
+        "google_search_live_assistant" to ("google_assistant" to R.string.mode_search_live),
+        "notion_ai_assistant" to ("notion_assistant" to R.string.mode_ai),
     )
 }

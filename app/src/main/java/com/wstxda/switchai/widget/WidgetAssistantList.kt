@@ -47,7 +47,7 @@ class WidgetAssistantList(private val context: Context) : RemoteViewsService.Rem
 
     override fun getViewAt(position: Int): RemoteViews {
         val assistant = assistants[position]
-        val assistantName = assistantResourcesManager.getAssistantName(assistant)
+        val assistantName = assistantResourcesManager.getAssistantFullName(assistant)
         val assistantIcon = assistantResourcesManager.getAssistantIcon(assistant)
 
         val fillInIntent = Intent().apply {

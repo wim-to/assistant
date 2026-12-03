@@ -25,20 +25,38 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/ic_assistant" />
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/assistant_name"
+        <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorOnSecondaryContainer"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="@id/assistant_icon"
             app:layout_constraintEnd_toStartOf="@id/pin_button"
             app:layout_constraintStart_toEndOf="@id/assistant_icon"
-            app:layout_constraintTop_toTopOf="@id/assistant_icon"
-            tools:text="@string/assistant_label" />
+            app:layout_constraintTop_toTopOf="@id/assistant_icon">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/assistant_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSecondaryContainer"
+                tools:text="@string/assistant_label" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/assistant_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone"
+                tools:text="@string/mode_new_chat"
+                tools:visibility="visible" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/pin_button"
