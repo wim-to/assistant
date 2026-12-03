@@ -64,7 +64,7 @@ class AssistantSelectorAdapter(
             )
 
             is AssistantSelectorRecyclerView.ReorderTip -> (holder as ReorderTipViewHolder).bind(
-                item, onDismissTipClicked
+                onDismissTipClicked
             )
         }
     }

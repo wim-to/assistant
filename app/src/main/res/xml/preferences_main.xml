@@ -31,7 +31,6 @@
     <Preference
         android:icon="@drawable/ic_widget"
         android:key="nav_widget"
-        android:summary="@string/widget_settings_summary"
         android:title="@string/widget_settings_title"
         app:layout="@layout/preference_material_middle" />
 
@@ -39,7 +38,6 @@
         android:defaultValue="true"
         android:icon="@drawable/ic_vibration"
         android:key="accessibility_vibration"
-        android:summary="@string/pref_accessibility_vibration_summary"
         android:title="@string/pref_accessibility_vibration"
         app:layout="@layout/preference_material_middle"
         tools:widgetLayout="@layout/preference_material_switch" />

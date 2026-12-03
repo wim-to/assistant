@@ -89,7 +89,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             // A main button with a mode on it takes the room of one more pin per mode.
             val slotCount = (layout.slots - modes.size).coerceAtLeast(0)
             setupSlots(
-                context, appWidgetId, views, layout, slotCount, resources, shortcuts - modes.toSet()
+                context, appWidgetId, views, layout, slotCount, resources, shortcuts
             )
         }
         return views
@@ -152,7 +152,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
     /** Modes of the main assistant placed right next to it in the widget's settings. */
     private fun foldedModes(
         context: Context, default: String, resources: AssistantResourcesManager,
-    ): List<String> = WidgetAssistants.foldedModes(default, WidgetAssistants.widgetList(context))
+    ): List<String> = WidgetAssistants.foldedModes(default, WidgetAssistants.pinned(context))
         .filter { resources.getModeBadge(it) != null }
 
     private fun setupModeButtons(

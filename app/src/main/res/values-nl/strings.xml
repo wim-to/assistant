@@ -80,7 +80,6 @@
     <string name="pref_selector_manager_manual">Assistenten beheren</string>
     <string name="pref_selector_manager_manual_summary">Kies welke assistenten de kiezer toont</string>
     <string name="pref_accessibility_vibration">Trillen bij openen</string>
-    <string name="pref_accessibility_vibration_summary">Het toestel trilt kort wanneer de assistent opent. Je systeeminstellingen kunnen dit beïnvloeden</string>
     <string name="pref_shortcut_tile">Tegel toevoegen</string>
     <string name="pref_shortcut_tile_summary">Een tegel in Snelle instellingen om snel je assistenten te openen</string>
     <string name="pref_shortcut_widget">Widget toevoegen</string>
@@ -129,12 +128,8 @@
     <string name="widget_add_assistants">Toevoegen</string>
     <string name="widget_instinct_subtitle">WhatsApp-chat</string>
     <string name="widget_settings_title">Widget</string>
-    <string name="widget_settings_summary">Kies de assistenten van de widget en hun volgorde</string>
-    <string name="widget_settings_hint">Assistenten op de widget staan in deze volgorde. Je standaardassistent is de grote knop. Zet de modi ervan er direct na, zoals Claude Nieuwe chat na Claude, om ze als ronde knoppen erop te tonen. Houd een assistent ingedrukt om hem te verplaatsen.</string>
     <string name="widget_settings_main_button">Hoofdknop</string>
     <string name="widget_settings_on_main_button">Ronde knop op de hoofdknop</string>
-    <string name="widget_settings_category_on">Op de widget</string>
-    <string name="widget_settings_category_off">Andere assistenten</string>
     <string name="widget_settings_add">%1$s aan de widget toevoegen</string>
     <string name="widget_settings_remove">%1$s van de widget verwijderen</string>
     <string name="clauder_new_note">Clauder · Nieuwe notitie</string>

@@ -104,7 +104,6 @@
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Вібрація при відкритті</string>
-    <string name="pref_accessibility_vibration_summary">Тактильний зворотний зв\'язок при відкритті асистента. На нього можуть впливати системні налаштування</string>
 
     <!--shortcuts-->
 
@@ -189,12 +188,8 @@
     <string name="widget_add_assistants">Додати</string>
     <string name="widget_instinct_subtitle">Чат у WhatsApp</string>
     <string name="widget_settings_title">Віджет</string>
-    <string name="widget_settings_summary">Виберіть асистентів віджета та їхній порядок</string>
-    <string name="widget_settings_hint">Асистенти на віджеті показуються в цьому порядку. Асистент за замовчуванням — велика кнопка. Поставте його режими одразу після нього, як-от Claude Новий чат після Claude, щоб вони стали круглими кнопками на ній. Натисніть і утримуйте асистента, щоб перемістити його.</string>
     <string name="widget_settings_main_button">Головна кнопка</string>
     <string name="widget_settings_on_main_button">Кругла кнопка на головній кнопці</string>
-    <string name="widget_settings_category_on">На віджеті</string>
-    <string name="widget_settings_category_off">Інші асистенти</string>
     <string name="widget_settings_add">Додати %1$s на віджет</string>
     <string name="widget_settings_remove">Прибрати %1$s з віджета</string>
     <string name="clauder_new_note">Clauder · Нова нотатка</string>

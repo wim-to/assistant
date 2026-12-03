@@ -80,7 +80,6 @@
     <string name="pref_selector_manager_manual">Gérer les assistants</string>
     <string name="pref_selector_manager_manual_summary">Choisir les assistants affichés dans le sélecteur</string>
     <string name="pref_accessibility_vibration">Vibrer à l’ouverture</string>
-    <string name="pref_accessibility_vibration_summary">L’appareil vibre brièvement à l’ouverture de l’assistant. Les paramètres système peuvent l’influencer</string>
     <string name="pref_shortcut_tile">Ajouter une vignette</string>
     <string name="pref_shortcut_tile_summary">Une vignette dans les Réglages rapides pour ouvrir vos assistants</string>
     <string name="pref_shortcut_widget">Ajouter un widget</string>
@@ -129,12 +128,8 @@
     <string name="widget_add_assistants">Ajouter</string>
     <string name="widget_instinct_subtitle">Discussion WhatsApp</string>
     <string name="widget_settings_title">Widget</string>
-    <string name="widget_settings_summary">Choisissez les assistants du widget et leur ordre</string>
-    <string name="widget_settings_hint">Les assistants du widget s’affichent dans cet ordre. Votre assistant par défaut est le grand bouton. Placez ses modes juste après, comme Claude Nouveau chat après Claude, pour les afficher en boutons ronds dessus. Appuyez longuement sur un assistant pour le déplacer.</string>
     <string name="widget_settings_main_button">Bouton principal</string>
     <string name="widget_settings_on_main_button">Bouton rond sur le bouton principal</string>
-    <string name="widget_settings_category_on">Sur le widget</string>
-    <string name="widget_settings_category_off">Autres assistants</string>
     <string name="widget_settings_add">Ajouter %1$s au widget</string>
     <string name="widget_settings_remove">Retirer %1$s du widget</string>
     <string name="clauder_new_note">Clauder · Nouvelle note</string>

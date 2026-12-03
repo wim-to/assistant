@@ -168,6 +168,36 @@ start_app
 check_text opens "Default assistant" 20
 adb shell settings put system font_scale 1.0
 
+# ------------------------------------------------------------------ tour
+# A screenshot of every screen, light and dark, for a visual review.
+FLOW=tour
+adb root > /dev/null 2>&1; sleep 3
+tour_screens() {
+  local mode=$1
+  start_app
+  shot "tour-$mode-main"
+  adb shell input swipe 540 1800 540 600 300; sleep 1
+  shot "tour-$mode-main-scrolled"
+  start_app
+  tap "Default assistant" && shot "tour-$mode-default-dialog" && back
+  tap "Selector" && shot "tour-$mode-selector" && back
+  tap "Shortcuts" && shot "tour-$mode-shortcuts" && back
+  tap "Appearance" && shot "tour-$mode-appearance" && back
+  adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.WidgetSettingsActivity" > /dev/null; sleep 3
+  shot "tour-$mode-widget-settings"
+  adb shell input swipe 540 1800 540 600 300; sleep 1
+  shot "tour-$mode-widget-settings-scrolled"
+  back
+  adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.AssistantSelectorActivity" > /dev/null; sleep 3
+  shot "tour-$mode-picker"
+  back
+  result OK "$mode" "screenshots taken" "tour-$mode-main.png"
+}
+tour_screens light
+adb shell cmd uimode night yes; sleep 3
+tour_screens dark
+adb shell cmd uimode night no; sleep 2
+
 # ================================================================== End of the app flows
 
 # ------------------------------------------------------------------ crashes

@@ -7,8 +7,9 @@ import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
 
 /**
- * The assistants the widget shows. The widget has its own ordered list, set in the widget's
- * settings, apart from the picker's pinned assistants. Until it is set, it starts from the pins.
+ * The pinned assistants: one ordered list shared by the picker's Pinned section and the widget.
+ * The widget's main button is the default assistant; pinned modes of it sit on that button as
+ * round buttons, and the rest of the list fills the widget's other buttons.
  */
 object WidgetAssistants {
 
@@ -27,6 +28,7 @@ object WidgetAssistants {
 
     fun pinned(context: Context): List<String> {
         val prefs = context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
+        migrateWidgetList(context)
         val keys = when (val value = prefs.all[Constants.CAT_PINNED_ASSISTANTS_KEY]) {
             is String -> value.split(',').filter { it.isNotEmpty() }
             is Set<*> -> value.filterIsInstance<String>()
@@ -35,37 +37,35 @@ object WidgetAssistants {
         return keys.filter { it in AssistantsMap.assistantActivity }.distinct()
     }
 
-    /** The widget's assistants in order, the default assistant included where the user put it. */
-    fun widgetList(context: Context): List<String> {
+    /**
+     * Versions 0.8 to 0.10 kept a separate list for the widget. It was the more recently
+     * arranged one, so it becomes the pinned list.
+     */
+    fun migrateWidgetList(context: Context) {
         val prefs = context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
-        val stored = prefs.getString(Constants.WIDGET_ASSISTANTS_KEY, null)
-            ?: return (listOf(defaultAssistant(context)) + pinned(context)).distinct()
-        return stored.split(',').filter { it in AssistantsMap.assistantActivity }.distinct()
+        val stored = prefs.getString(Constants.WIDGET_ASSISTANTS_KEY, null) ?: return
+        prefs.edit {
+            putString(Constants.CAT_PINNED_ASSISTANTS_KEY, stored)
+            remove(Constants.WIDGET_ASSISTANTS_KEY)
+        }
     }
 
-    fun setWidgetList(context: Context, keys: List<String>) {
+    fun setPinned(context: Context, keys: List<String>) {
         context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit {
-            putString(Constants.WIDGET_ASSISTANTS_KEY, keys.distinct().joinToString(","))
+            putString(Constants.CAT_PINNED_ASSISTANTS_KEY, keys.distinct().joinToString(","))
         }
         AssistantWidgetUpdater.updateAllWidgets(context)
     }
 
-    /** The widget's assistants without the default one, which already has the big button. */
+    /** The widget's pins: the pinned list without the default assistant and its folded modes. */
     fun shortcuts(context: Context): List<String> {
         val default = defaultAssistant(context)
-        return widgetList(context).filterNot { it == default }
+        val pinned = pinned(context)
+        val folded = foldedModes(default, pinned).toSet()
+        return pinned.filterNot { it == default || it in folded }
     }
 
-    /**
-     * Modes of [default] placed right next to it in [list], such as Claude New chat just after
-     * Claude. They show as round buttons on the main button instead of as pins of their own.
-     */
-    fun foldedModes(default: String, list: List<String>): List<String> {
-        val index = list.indexOf(default)
-        if (index < 0) return emptyList()
-        fun isMode(key: String) = AssistantsMap.assistantMode[key]?.first == default
-        val after = list.drop(index + 1).takeWhile(::isMode)
-        val before = list.take(index).takeLastWhile(::isMode)
-        return (after + before).take(MAX_FOLDED_MODES)
-    }
+    /** Pinned modes of [default], such as Claude New chat, shown on the main button. */
+    fun foldedModes(default: String, pinned: List<String>): List<String> =
+        pinned.filter { AssistantsMap.assistantMode[it]?.first == default }.take(MAX_FOLDED_MODES)
 }

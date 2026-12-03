@@ -80,7 +80,6 @@
     <string name="pref_selector_manager_manual">Gestionar asistentes</string>
     <string name="pref_selector_manager_manual_summary">Elige qué asistentes muestra el selector</string>
     <string name="pref_accessibility_vibration">Vibrar al abrir</string>
-    <string name="pref_accessibility_vibration_summary">El dispositivo vibra brevemente al abrir el asistente. Los ajustes del sistema pueden influir</string>
     <string name="pref_shortcut_tile">Añadir icono</string>
     <string name="pref_shortcut_tile_summary">Un icono en Ajustes rápidos para abrir tus asistentes</string>
     <string name="pref_shortcut_widget">Añadir widget</string>
@@ -129,12 +128,8 @@
     <string name="widget_add_assistants">Añadir</string>
     <string name="widget_instinct_subtitle">Chat de WhatsApp</string>
     <string name="widget_settings_title">Widget</string>
-    <string name="widget_settings_summary">Elige los asistentes del widget y su orden</string>
-    <string name="widget_settings_hint">Los asistentes del widget aparecen en este orden. Tu asistente predeterminado es el botón grande. Coloca sus modos justo después, como Claude Nuevo chat tras Claude, para mostrarlos como botones redondos sobre él. Mantén pulsado un asistente para moverlo.</string>
     <string name="widget_settings_main_button">Botón principal</string>
     <string name="widget_settings_on_main_button">Botón redondo en el botón principal</string>
-    <string name="widget_settings_category_on">En el widget</string>
-    <string name="widget_settings_category_off">Otros asistentes</string>
     <string name="widget_settings_add">Añadir %1$s al widget</string>
     <string name="widget_settings_remove">Quitar %1$s del widget</string>
     <string name="clauder_new_note">Clauder · Nueva nota</string>

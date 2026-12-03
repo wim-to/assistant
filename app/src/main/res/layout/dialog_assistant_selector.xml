@@ -36,6 +36,7 @@
         app:boxStrokeColor="?attr/colorSurfaceContainerHighest"
         app:boxStrokeWidth="0dp"
         app:endIconMode="clear_text"
+        app:expandedHintEnabled="false"
         app:placeholderText="@string/selector_search_hint"
         app:placeholderTextColor="?attr/colorOnSurfaceVariant"
         app:shapeAppearance="?attr/shapeAppearanceCornerExtraExtraLarge"
