@@ -13,6 +13,7 @@ object AssistantsMap {
         "breeno_assistant" to BreenoAssistant::class.java,
         "chatgpt_assistant" to ChatGPTAssistant::class.java,
         "claude_assistant" to ClaudeAssistant::class.java,
+        "clauder_assistant" to ClauderAssistant::class.java,
         "conduit_assistant" to ConduitAssistant::class.java,
         "copilot_assistant" to CopilotAssistant::class.java,
         "deepseek_assistant" to DeepSeekAssistant::class.java,
@@ -61,6 +62,8 @@ object AssistantsMap {
         "claude_code_assistant" to ClaudeCodeAssistant::class.java,
         "google_ai_mode_assistant" to GoogleAIModeAssistant::class.java,
         "notion_ai_assistant" to NotionAIAssistant::class.java,
+        "clauder_new_note_assistant" to ClauderNewNoteAssistant::class.java,
+        "clauder_sessions_assistant" to ClauderSessionsAssistant::class.java,
     )
 
     internal val assistantPackage = mapOf(
@@ -71,6 +74,7 @@ object AssistantsMap {
         "breeno_assistant" to "com.heytap.speechassist",
         "chatgpt_assistant" to "com.openai.chatgpt",
         "claude_assistant" to "com.anthropic.claude",
+        "clauder_assistant" to "to.wim.clauder",
         "conduit_assistant" to "app.cogwheel.conduit",
         "copilot_assistant" to "com.microsoft.copilot",
         "deepseek_assistant" to "com.deepseek.chat",
@@ -119,6 +123,8 @@ object AssistantsMap {
         "claude_code_assistant" to "com.anthropic.claude",
         "google_ai_mode_assistant" to "com.google.android.googlequicksearchbox",
         "notion_ai_assistant" to "notion.id",
+        "clauder_new_note_assistant" to "to.wim.clauder",
+        "clauder_sessions_assistant" to "to.wim.clauder",
     )
 
     // Entries that open one mode of another assistant: key to (base assistant, mode label).
@@ -129,5 +135,7 @@ object AssistantsMap {
         "claude_code_assistant" to ("claude_assistant" to R.string.mode_code),
         "google_ai_mode_assistant" to ("google_assistant" to R.string.mode_ai_mode),
         "notion_ai_assistant" to ("notion_assistant" to R.string.mode_ai),
+        "clauder_new_note_assistant" to ("clauder_assistant" to R.string.mode_new_note),
+        "clauder_sessions_assistant" to ("clauder_assistant" to R.string.mode_sessions),
     )
 }
