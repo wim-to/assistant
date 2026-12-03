@@ -285,4 +285,8 @@
     <string name="pref_widget_assistants_hint">Позначені асистенти показуються у віджеті та вгорі списку вибору. Перетягніть, щоб змінити порядок.</string>
     <string name="pref_widget_assistants_save">Зберегти</string>
     <string name="pref_widget_assistants_drag">Перетягніть, щоб перемістити %1$s</string>
+    <string name="clauder_new_note">Clauder · Нова нотатка</string>
+    <string name="clauder_sessions">Clauder · Сесії</string>
+    <string name="mode_new_note">Нова нотатка</string>
+    <string name="mode_sessions">Сесії</string>
 </resources>

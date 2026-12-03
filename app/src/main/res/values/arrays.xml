@@ -10,6 +10,7 @@
         <item>@string/breeno</item>
         <item>@string/chatgpt</item>
         <item>@string/claude</item>
+        <item>@string/clauder</item>
         <item>@string/conduit</item>
         <item>@string/copilot</item>
         <item>@string/deepseek</item>
@@ -60,6 +61,8 @@
         <item>@string/google_ai_mode</item>
         <item>@string/google_search_live</item>
         <item>@string/notion_ai</item>
+        <item>@string/clauder_new_note</item>
+        <item>@string/clauder_sessions</item>
     </string-array>
 
     <string-array name="assistant_values">
@@ -70,6 +73,7 @@
         <item>breeno_assistant</item>
         <item>chatgpt_assistant</item>
         <item>claude_assistant</item>
+        <item>clauder_assistant</item>
         <item>conduit_assistant</item>
         <item>copilot_assistant</item>
         <item>deepseek_assistant</item>
@@ -120,6 +124,8 @@
         <item>google_ai_mode_assistant</item>
         <item>google_search_live_assistant</item>
         <item>notion_ai_assistant</item>
+        <item>clauder_new_note_assistant</item>
+        <item>clauder_sessions_assistant</item>
     </string-array>
 
     <!--theme selector-->

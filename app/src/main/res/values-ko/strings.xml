@@ -285,4 +285,8 @@
     <string name="pref_widget_assistants_hint">선택한 어시스턴트가 위젯과 선택기 상단에 표시됩니다. 끌어서 순서를 바꾸세요.</string>
     <string name="pref_widget_assistants_save">저장</string>
     <string name="pref_widget_assistants_drag">%1$s 순서 변경하려면 끌기</string>
+    <string name="clauder_new_note">Clauder · 새 메모</string>
+    <string name="clauder_sessions">Clauder · 세션</string>
+    <string name="mode_new_note">새 메모</string>
+    <string name="mode_sessions">세션</string>
 </resources>

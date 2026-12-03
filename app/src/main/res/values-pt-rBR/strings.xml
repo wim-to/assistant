@@ -285,4 +285,8 @@
     <string name="pref_widget_assistants_hint">Os assistentes marcados aparecem no widget e no topo do seletor. Arraste para mudar a ordem.</string>
     <string name="pref_widget_assistants_save">Salvar</string>
     <string name="pref_widget_assistants_drag">Arraste para reordenar %1$s</string>
+    <string name="clauder_new_note">Clauder · Nova nota</string>
+    <string name="clauder_sessions">Clauder · Sessões</string>
+    <string name="mode_new_note">Nova nota</string>
+    <string name="mode_sessions">Sessões</string>
 </resources>

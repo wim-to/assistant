@@ -286,4 +286,8 @@
     <string name="pref_widget_assistants_hint">تظهر المساعدات المحددة في الأداة وفي أعلى المحدد. اسحب لتغيير الترتيب.</string>
     <string name="pref_widget_assistants_save">حفظ</string>
     <string name="pref_widget_assistants_drag">اسحب لإعادة ترتيب %1$s</string>
+    <string name="clauder_new_note">Clauder · ملاحظة جديدة</string>
+    <string name="clauder_sessions">Clauder · الجلسات</string>
+    <string name="mode_new_note">ملاحظة جديدة</string>
+    <string name="mode_sessions">الجلسات</string>
 </resources>

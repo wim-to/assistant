@@ -183,4 +183,8 @@
     <string name="pref_widget_assistants_hint">Les assistants cochés apparaissent dans le widget et en haut du sélecteur. Faites-les glisser pour changer l’ordre.</string>
     <string name="pref_widget_assistants_save">Enregistrer</string>
     <string name="pref_widget_assistants_drag">Réorganiser %1$s</string>
+    <string name="clauder_new_note">Clauder · Nouvelle note</string>
+    <string name="clauder_sessions">Clauder · Sessions</string>
+    <string name="mode_new_note">Nouvelle note</string>
+    <string name="mode_sessions">Sessions</string>
 </resources>

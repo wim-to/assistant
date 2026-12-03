@@ -285,4 +285,8 @@
     <string name="pref_widget_assistants_hint">İşaretli asistanlar widget\'ta ve seçicinin en üstünde görünür. Sırayı değiştirmek için sürükleyin.</string>
     <string name="pref_widget_assistants_save">Kaydet</string>
     <string name="pref_widget_assistants_drag">%1$s öğesini sürükleyerek taşı</string>
+    <string name="clauder_new_note">Clauder · Yeni not</string>
+    <string name="clauder_sessions">Clauder · Oturumlar</string>
+    <string name="mode_new_note">Yeni not</string>
+    <string name="mode_sessions">Oturumlar</string>
 </resources>
