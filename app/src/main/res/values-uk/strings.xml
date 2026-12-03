@@ -285,4 +285,8 @@
     <string name="pref_widget_assistants_hint">Позначені асистенти показуються у віджеті та вгорі списку вибору. Перетягніть, щоб змінити порядок.</string>
     <string name="pref_widget_assistants_save">Зберегти</string>
     <string name="pref_widget_assistants_drag">Перетягніть, щоб перемістити %1$s</string>
+    <string name="clauder_status_waiting">Чекає на вас</string>
+    <string name="clauder_status_working">Працює</string>
+    <string name="clauder_status_review">Готово до перевірки</string>
+    <string name="clauder_status_open">Відкрити сесії Clauder</string>
 </resources>

@@ -18,6 +18,10 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Clauder's status counts for the widget (wimvdon/clauder). A signature permission:
+         granted only because Clauder is signed with the same key. -->
+    <uses-permission android:name="to.wim.clauder.permission.READ_STATUS" />
+
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
     </queries>
@@ -696,6 +700,15 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_assistant_material" />
+        </receiver>
+
+        <!-- Clauder tells the widget its counts changed (no data in the broadcast). -->
+        <receiver
+            android:name=".widget.ClauderStatusReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="to.wim.clauder.action.STATUS_CHANGED" />
+            </intent-filter>
         </receiver>
 
         <!--assistant invisible widget-->
