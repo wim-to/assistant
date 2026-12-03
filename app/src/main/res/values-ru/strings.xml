@@ -197,4 +197,8 @@
     <string name="widget_settings_category_off">Другие ассистенты</string>
     <string name="widget_settings_add">Добавить %1$s на виджет</string>
     <string name="widget_settings_remove">Убрать %1$s с виджета</string>
+    <string name="clauder_new_note">Clauder · Новая заметка</string>
+    <string name="clauder_sessions">Clauder · Сессии</string>
+    <string name="mode_new_note">Новая заметка</string>
+    <string name="mode_sessions">Сессии</string>
 </resources>

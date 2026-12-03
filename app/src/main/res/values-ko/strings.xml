@@ -197,4 +197,8 @@
     <string name="widget_settings_category_off">다른 어시스턴트</string>
     <string name="widget_settings_add">위젯에 %1$s 추가</string>
     <string name="widget_settings_remove">위젯에서 %1$s 삭제</string>
+    <string name="clauder_new_note">Clauder · 새 메모</string>
+    <string name="clauder_sessions">Clauder · 세션</string>
+    <string name="mode_new_note">새 메모</string>
+    <string name="mode_sessions">세션</string>
 </resources>

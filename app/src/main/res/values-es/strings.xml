@@ -137,4 +137,8 @@
     <string name="widget_settings_category_off">Otros asistentes</string>
     <string name="widget_settings_add">Añadir %1$s al widget</string>
     <string name="widget_settings_remove">Quitar %1$s del widget</string>
+    <string name="clauder_new_note">Clauder · Nueva nota</string>
+    <string name="clauder_sessions">Clauder · Sesiones</string>
+    <string name="mode_new_note">Nueva nota</string>
+    <string name="mode_sessions">Sesiones</string>
 </resources>
