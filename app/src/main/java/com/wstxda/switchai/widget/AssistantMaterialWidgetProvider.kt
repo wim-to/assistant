@@ -5,7 +5,9 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.net.toUri
@@ -40,9 +42,29 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
     private fun updateWidget(
         context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int,
     ) {
-        val layout = Layout.forOptions(appWidgetManager.getAppWidgetOptions(appWidgetId))
-        val views = RemoteViews(context.packageName, layout.resId)
         val resources = AssistantResourcesManager(context)
+        val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // Let the launcher pick the layout for the size the widget really has, in either
+            // orientation. Each size is the smallest the layout still fits in.
+            RemoteViews(Layout.entries.associate { layout ->
+                SizeF(layout.minWidth, layout.minHeight) to
+                    buildViews(context, appWidgetManager, appWidgetId, layout, resources)
+            })
+        } else {
+            val layout = Layout.forOptions(appWidgetManager.getAppWidgetOptions(appWidgetId))
+            buildViews(context, appWidgetManager, appWidgetId, layout, resources)
+        }
+        appWidgetManager.updateAppWidget(appWidgetId, views)
+    }
+
+    private fun buildViews(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        layout: Layout,
+        resources: AssistantResourcesManager,
+    ): RemoteViews {
+        val views = RemoteViews(context.packageName, layout.resId)
 
         val default = WidgetAssistants.defaultAssistant(context)
         val defaultName = resources.getAssistantName(default)
@@ -61,8 +83,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         } else {
             setupSlots(context, appWidgetId, views, layout, resources)
         }
-
-        appWidgetManager.updateAppWidget(appWidgetId, views)
+        return views
     }
 
     private fun setupSlots(
@@ -168,27 +189,27 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
 
     private fun requestCode(appWidgetId: Int, slot: Int) = appWidgetId * 100 + slot
 
-    private enum class Layout(val resId: Int, val slots: Int, val showSlots: Boolean = true) {
-        GRID(R.layout.widget_assistants_grid, 5),
-        ROW(R.layout.widget_assistants_row, 3),
-        SQUARE(R.layout.widget_assistants_square, 2),
-        SINGLE(R.layout.widget_assistants_square, 0, showSlots = false),
-        LIST(R.layout.widget_assistants_list, 0);
+    /** [minWidth] and [minHeight] (dp) are the smallest size each layout fits in. */
+    private enum class Layout(
+        val resId: Int,
+        val slots: Int,
+        val minWidth: Float,
+        val minHeight: Float,
+        val showSlots: Boolean = true,
+    ) {
+        SINGLE(R.layout.widget_assistants_square, 0, 0f, 0f, showSlots = false),
+        SQUARE(R.layout.widget_assistants_square, 2, 100f, 100f),
+        ROW(R.layout.widget_assistants_row, 3, 180f, 40f),
+        GRID(R.layout.widget_assistants_grid, 5, 180f, 100f),
+        LIST(R.layout.widget_assistants_list, 0, 180f, 280f);
 
         companion object {
+            /** Before Android 12 the provider has to choose; use the portrait size. */
             fun forOptions(options: Bundle): Layout {
-                // Portrait size: the narrowest width and the tallest height.
                 val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
                 val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
                 if (width == 0 || height == 0) return GRID
-                val wide = width >= 200
-                return when {
-                    height >= 190 && wide -> LIST
-                    height < 100 && wide -> ROW
-                    height < 100 -> SINGLE
-                    wide -> GRID
-                    else -> SQUARE
-                }
+                return entries.last { width >= it.minWidth && height >= it.minHeight }
             }
         }
     }

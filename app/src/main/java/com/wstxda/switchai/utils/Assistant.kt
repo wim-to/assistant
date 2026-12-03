@@ -11,12 +11,13 @@ object Assistant {
      * this app is the device's digital assistant: the default falls back to ChatGPT when none
      * was ever chosen.
      */
-    fun open(context: Context, assistantKey: String? = null) {
+    fun open(context: Context, assistantKey: String? = null, openMainScreen: Boolean = false) {
         val key = assistantKey?.takeIf { it in AssistantsMap.assistantActivity }
             ?: WidgetAssistants.defaultAssistant(context)
         val activityClass = AssistantsMap.assistantActivity[key] ?: return
         val intent = Intent(context, activityClass).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            putExtra(Constants.EXTRA_OPEN_MAIN_SCREEN, openMainScreen)
         }
         context.startActivity(intent)
     }
