@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import com.wstxda.switchai.R
 import com.wstxda.switchai.activity.AssistantSelectorActivity
@@ -43,16 +44,18 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int,
     ) {
         val resources = AssistantResourcesManager(context)
+        // Read once per update; every layout size shows the same counts.
+        val clauder = ClauderStatus.read(context)?.takeUnless { it.isEmpty }
         val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // Let the launcher pick the layout for the size the widget really has, in either
             // orientation. Each size is the smallest the layout still fits in.
             RemoteViews(Layout.entries.associate { layout ->
                 SizeF(layout.minWidth, layout.minHeight) to
-                    buildViews(context, appWidgetManager, appWidgetId, layout, resources)
+                    buildViews(context, appWidgetManager, appWidgetId, layout, resources, clauder)
             })
         } else {
             val layout = Layout.forOptions(appWidgetManager.getAppWidgetOptions(appWidgetId))
-            buildViews(context, appWidgetManager, appWidgetId, layout, resources)
+            buildViews(context, appWidgetManager, appWidgetId, layout, resources, clauder)
         }
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
@@ -63,6 +66,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         appWidgetId: Int,
         layout: Layout,
         resources: AssistantResourcesManager,
+        clauder: ClauderStatus?,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, layout.resId)
 
@@ -83,7 +87,73 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         } else {
             setupSlots(context, appWidgetId, views, layout, resources)
         }
+        setupClauder(context, appWidgetId, views, layout, clauder)
         return views
+    }
+
+    /**
+     * Clauder's status: a row of pills in the larger sizes; in the 1-row sizes, which have no room
+     * for a row, the most urgent count takes the last pin's place. Hidden when nothing is going on.
+     */
+    private fun setupClauder(
+        context: Context, appWidgetId: Int, views: RemoteViews, layout: Layout, clauder: ClauderStatus?,
+    ) {
+        val open = PendingIntent.getActivity(
+            context,
+            requestCode(appWidgetId, SLOT_CLAUDER),
+            ClauderStatus.sessionsIntent(),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        if (layout.compactStatus) {
+            val urgent = clauder?.mostUrgent()
+            if (urgent == null) {
+                views.setViewVisibility(R.id.clauder_compact, View.GONE)
+                return
+            }
+            val (kind, count) = urgent
+            val label = context.getString(labelOf(kind))
+            val needsYou = kind == ClauderStatus.Kind.WAITING
+            views.setViewVisibility(R.id.slot_4, View.GONE)
+            views.setViewVisibility(R.id.clauder_compact, View.VISIBLE)
+            views.setTextViewText(R.id.clauder_compact_count, count.toString())
+            views.setTextViewText(R.id.clauder_compact_label, label)
+            views.setInt(
+                R.id.clauder_compact_count, "setBackgroundResource",
+                if (needsYou) R.drawable.widget_status_circle_urgent else R.drawable.widget_status_circle,
+            )
+            views.setTextColor(
+                R.id.clauder_compact_count,
+                ContextCompat.getColor(
+                    context, if (needsYou) R.color.widget_on_primary else R.color.widget_on_secondary_container
+                ),
+            )
+            views.setContentDescription(
+                R.id.clauder_compact, "$count $label · ${context.getString(R.string.clauder_status_open)}"
+            )
+            views.setOnClickPendingIntent(R.id.clauder_compact, open)
+            return
+        }
+        if (clauder == null || !layout.showSlots) {
+            views.setViewVisibility(R.id.clauder_status, View.GONE)
+            return
+        }
+        views.setViewVisibility(R.id.clauder_status, View.VISIBLE)
+        views.setContentDescription(R.id.clauder_status, context.getString(R.string.clauder_status_open))
+        views.setOnClickPendingIntent(R.id.clauder_status, open)
+        listOf(
+            Triple(R.id.status_waiting, R.id.status_waiting_count, clauder.waiting),
+            Triple(R.id.status_working, R.id.status_working_count, clauder.working),
+            Triple(R.id.status_review, R.id.status_review_count, clauder.review),
+        ).forEach { (pill, countView, count) ->
+            views.setViewVisibility(pill, if (count > 0) View.VISIBLE else View.GONE)
+            views.setTextViewText(countView, count.toString())
+        }
+    }
+
+    private fun labelOf(kind: ClauderStatus.Kind) = when (kind) {
+        ClauderStatus.Kind.WAITING -> R.string.clauder_status_waiting
+        ClauderStatus.Kind.WORKING -> R.string.clauder_status_working
+        ClauderStatus.Kind.REVIEW -> R.string.clauder_status_review
     }
 
     private fun setupSlots(
@@ -216,11 +286,13 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val minWidth: Float,
         val minHeight: Float,
         val showSlots: Boolean = true,
+        /** 1-row sizes: Clauder's most urgent count replaces the last pin instead of a row. */
+        val compactStatus: Boolean = false,
     ) {
         SINGLE(R.layout.widget_assistants_square, 0, 0f, 0f, showSlots = false),
         SQUARE(R.layout.widget_assistants_square, 3, 110f, 110f),
-        ROW_COMPACT(R.layout.widget_assistants_row_compact, 4, 180f, 50f),
-        ROW(R.layout.widget_assistants_row, 4, 290f, 50f),
+        ROW_COMPACT(R.layout.widget_assistants_row_compact, 4, 180f, 50f, compactStatus = true),
+        ROW(R.layout.widget_assistants_row, 4, 290f, 50f, compactStatus = true),
         GRID(R.layout.widget_assistants_grid, 5, 250f, 110f),
         LIST(R.layout.widget_assistants_list, 0, 250f, 280f);
 
@@ -242,6 +314,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         const val SLOT_PICKER = 91
         const val SLOT_SETTINGS = 92
         const val SLOT_LIST = 93
+        const val SLOT_CLAUDER = 94
 
         val SLOT_IDS = listOf(
             Slot(R.id.slot_1, R.id.slot_1_icon, R.id.slot_1_label, R.id.slot_1_badge),

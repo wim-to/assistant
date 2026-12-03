@@ -232,6 +232,41 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/clauder_compact"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/widget_assistants_plain"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/clauder_compact_count"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/widget_status_circle"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:textColor="@color/widget_on_secondary_container"
+                android:textSize="18sp"
+                tools:text="2" />
+
+            <TextView
+                android:id="@+id/clauder_compact_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/widget_on_surface_variant"
+                android:textSize="11sp"
+                tools:text="@string/clauder_status_waiting" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/button_more"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
