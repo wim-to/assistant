@@ -5,6 +5,116 @@
 > the in-app update check and About links point to this repository. Like the original, it is licensed under the
 > [GNU GPL v3](LICENSE). The original README follows below.
 
+## Building and releasing this fork
+
+The workflows come from Wim's Android app template:
+
+- **CI** (every pull request and push to `main`): runs the unit tests, lint and both builds, and attaches a debug APK.
+- **Release** (started by hand): builds a signed APK and publishes it as a GitHub release.
+- **Emulator tests** (started by hand): walks through the app on an Android emulator and keeps screenshots (`scripts/emulator-flows.sh`).
+
+### Installing the app on your phone
+
+#### From a GitHub Release (the normal way)
+1. On your phone, open the repository on GitHub and tap **Releases** (or go to `…/releases/latest`).
+2. Under **Assets**, tap `<app>-<version>.apk` to download it.
+3. Open the downloaded file. The first time, Android asks you to allow installing apps from your
+   browser ("Install unknown apps"). Allow it, go back, and tap **Install**.
+4. Updates: install the newer APK the same way. Your data is kept.
+
+#### Testing a pull request
+Every pull request builds a **debug APK**:
+1. Open the pull request → **Checks** → **CI** → scroll to **Artifacts**.
+2. Download `<app>-<version>-debug.apk` and install it like above.
+
+For a change that is hard to judge from unit tests (a gesture, a screen that must survive
+turning the phone), the **Emulator tests** run the app on an Android emulator and keep a
+screenshot of every step. They only run when started: **Actions → Emulator tests → Run
+workflow**, pick the pull request's branch (or ask Claude to start them). The screenshots are on
+the branch `emulator-results/<branch>`, linked as "Results" in the run's summary.
+
+The debug app installs **next to** the released app (it has its own ID ending in `.debug` and
+its own data), so you will see two icons with the same name. Uninstall the debug one when you're
+done testing.
+
+---
+
+#### Signing key
+
+Releases are signed with your own key, stored as four **repository secrets**. You need a
+computer with Java once (any JDK, or Android Studio, which includes one).
+
+**Create the keystore.** Pick a strong password and use it for both prompts (with a PKCS12
+keystore, the key password *is* the keystore password).
+
+macOS / Linux (Terminal):
+```sh
+keytool -genkeypair -v -keystore upload.jks -storetype PKCS12 \
+  -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+Windows (PowerShell). If `keytool` is not found, use Android Studio's copy:
+`& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe"` instead of `keytool`.
+```powershell
+keytool -genkeypair -v -keystore upload.jks -storetype PKCS12 `
+  -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+It asks for your name etc. Any values are fine; they are visible in the APK's certificate.
+
+**Encode it as base64** (this copies it to the clipboard):
+
+| System | Command |
+|---|---|
+| Windows (PowerShell) | `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\upload.jks")) \| Set-Clipboard` |
+| macOS | `base64 -i upload.jks \| pbcopy` |
+| Linux | `base64 -w 0 upload.jks \| xclip -selection clipboard` (or `base64 -w 0 upload.jks > upload.b64` and copy the file's content) |
+
+**Add the secrets.** In the repository: **Settings → Secrets and variables → Actions →
+New repository secret**, four times:
+
+| Secret | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | the base64 text from the clipboard |
+| `ANDROID_KEYSTORE_PASSWORD` | the keystore password |
+| `ANDROID_KEY_ALIAS` | `upload` (the `-alias` you used) |
+| `ANDROID_KEY_PASSWORD` | the key password (same as the keystore password for PKCS12) |
+
+Or with the GitHub CLI: `gh secret set ANDROID_KEYSTORE_BASE64 < upload.b64`, and
+`gh secret set ANDROID_KEYSTORE_PASSWORD` (it prompts for the value), and so on.
+
+The release workflow is forgiving about copy/paste mistakes in the base64 secret (line breaks,
+quotes, missing `=` and so on). If something is still wrong, the run explains what without showing
+the secret. It also checks the passwords and alias before building.
+
+#### Backing up the key
+
+Store **`upload.jks` and both passwords** in at least two safe places, e.g. a password manager
+(as an attachment) and an encrypted USB stick. Do **not** put them in the repository, email or
+chat. GitHub secrets cannot be read back, so they are not a backup. Then delete `upload.b64` and
+any other copies on your computer that aren't backups.
+
+#### Making a release
+
+1. Make sure `main` contains what you want to release and CI is green.
+2. **Actions → Release → Run workflow**, branch `main`, choose:
+   - `patch` (1.2.**3**): fixes, small changes
+   - `minor` (1.**3**.0): new features
+   - `major` (**2**.0.0): big changes
+   - `none`: only build a downloadable APK (no version, no release)
+3. When it finishes, the new release (with the APK) is on the **Releases** page.
+
+The first `patch`/`minor`/`major` release becomes `0.0.1` / `0.1.0` / `1.0.0`.
+Pushing a tag (`git tag v1.2.3 && git push origin v1.2.3`) also releases.
+
+The workflow **refuses** to publish when you're not on `main`, when the tag already exists, when the
+version would not be higher than the last one, or when nothing changed since the last release.
+
+Each release also includes `<app>-<version>-mapping.txt`. You need it to read crash stack traces
+from release builds .
+
+**Version numbers:** a release `X.Y.Z` gets `versionCode = X*10000 + Y*100 + Z` (so `Y` and `Z`
+must stay below 100). All other builds are named after `git describe`, e.g. `1.2.0-3-gabc1234`
+(3 commits after 1.2.0), or `0.0.0-dev` without tags, so they never look like a release.
+
 ---
 
 # SwitchAI – Switch AI Digital Assistant
