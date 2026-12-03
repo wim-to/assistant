@@ -15,6 +15,7 @@ import com.wstxda.switchai.R
 import com.wstxda.switchai.activity.AssistantSelectorActivity
 import com.wstxda.switchai.service.AssistantService
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
+import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.widget.utils.WidgetAssistantListService
 import com.wstxda.switchai.widget.utils.WidgetAssistants
@@ -81,7 +82,18 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         if (layout == Layout.LIST) {
             setupList(context, appWidgetManager, appWidgetId, views)
         } else {
-            setupSlots(context, appWidgetId, views, layout, resources)
+            val shortcuts = WidgetAssistants.shortcuts(context)
+            // Pinned modes of the main assistant, such as Claude New chat next to Claude, become
+            // round buttons inside the main button instead of repeating the logo. Up to two fit.
+            val modes = if (layout.showSlots) {
+                shortcuts.filter {
+                    AssistantsMap.assistantMode[it]?.first == default && resources.getModeBadge(it) != null
+                }.take(MODE_BUTTONS.size)
+            } else {
+                emptyList()
+            }
+            setupModeButtons(context, appWidgetId, views, layout, resources, modes)
+            setupSlots(context, appWidgetId, views, layout, resources, shortcuts - modes.toSet())
         }
         return views
     }
@@ -92,8 +104,9 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         views: RemoteViews,
         layout: Layout,
         resources: AssistantResourcesManager,
+        pinned: List<String>,
     ) {
-        val shortcuts = WidgetAssistants.shortcuts(context).take(layout.slots)
+        val shortcuts = pinned.take(layout.slots)
         views.setViewVisibility(R.id.slot_row, if (layout.showSlots) View.VISIBLE else View.GONE)
 
         SLOT_IDS.take(layout.slots).forEachIndexed { index, slot ->
@@ -133,6 +146,41 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             }
         }
     }
+
+    private fun setupModeButtons(
+        context: Context,
+        appWidgetId: Int,
+        views: RemoteViews,
+        layout: Layout,
+        resources: AssistantResourcesManager,
+        modes: List<String>,
+    ) {
+        // The row and square buttons end in text; with round buttons the end padding shrinks.
+        if (layout != Layout.GRID) {
+            val endPadding = if (modes.isEmpty()) 18 else 8
+            views.setViewPadding(R.id.button_assistant, dp(context, 14), 0, dp(context, endPadding), 0)
+        }
+        MODE_BUTTONS.forEachIndexed { index, buttonId ->
+            val mode = modes.getOrNull(index)
+            val badge = mode?.let { resources.getModeBadge(it) }
+            if (mode == null || badge == null) {
+                views.setViewVisibility(buttonId, View.GONE)
+                return@forEachIndexed
+            }
+            views.setViewVisibility(buttonId, View.VISIBLE)
+            views.setImageViewResource(buttonId, badge)
+            views.setContentDescription(
+                buttonId,
+                context.getString(R.string.widget_open_assistant, resources.getAssistantFullName(mode)),
+            )
+            views.setOnClickPendingIntent(
+                buttonId, openPendingIntent(context, appWidgetId, SLOT_MODE + index, mode)
+            )
+        }
+    }
+
+    private fun dp(context: Context, value: Int) =
+        (value * context.resources.displayMetrics.density).toInt()
 
     private fun setBadge(views: RemoteViews, badgeId: Int, badgeRes: Int?) {
         if (badgeRes == null) {
@@ -234,6 +282,9 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         const val SLOT_DEFAULT = 90
         const val SLOT_PICKER = 91
         const val SLOT_LIST = 93
+        const val SLOT_MODE = 94
+
+        val MODE_BUTTONS = listOf(R.id.button_mode, R.id.button_mode_2)
 
         val SLOT_IDS = listOf(
             Slot(R.id.slot_1, R.id.slot_1_icon, R.id.slot_1_label, R.id.slot_1_badge),
