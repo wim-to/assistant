@@ -8,4 +8,6 @@ data class AssistantItem(
     val badgeRes: Int? = null,
     val isPinned: Boolean,
     val isInstalled: Boolean,
+    /** Modes of this app listed right next to it, shown as round buttons on its row. */
+    val modes: List<AssistantItem> = emptyList(),
 )

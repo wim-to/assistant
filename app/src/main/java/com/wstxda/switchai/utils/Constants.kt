@@ -78,7 +78,6 @@ object Constants {
     const val VIEW_TYPE_CATEGORY_HEADER = 0
     const val VIEW_TYPE_ASSISTANT_ITEM = 1
     const val VIEW_TYPE_REORDER_TIP = 2
-    const val VIEW_TYPE_ASSISTANT_GRID_ITEM = 3
 
     /** Category keys for AssistantSelectorBottomSheet. */
     const val CAT_PINNED_ASSISTANTS_KEY = "pinned_assistants"
@@ -87,15 +86,6 @@ object Constants {
     /** Persistence key for the reorder tip dismissal state. */
     const val REORDER_TIP_DISMISSED_KEY = "reorder_tip_dismissed"
 
-    // -------------------------------------------------------------------------
-    // Assistant selector grid columns configurations
-    // -------------------------------------------------------------------------
-
-    const val MAX_GRID_COLUMNS_WITH_LABEL = 3
-
-    /** Default grid columns based on device orientation */
-    const val DEFAULT_GRID_COLUMNS_PORT = 1
-    const val DEFAULT_GRID_COLUMNS_LAND = 3
 
 
     // -------------------------------------------------------------------------

@@ -46,7 +46,7 @@
             android:layout_marginEnd="10dp"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="@id/assistant_icon"
-            app:layout_constraintEnd_toStartOf="@id/pin_button"
+            app:layout_constraintEnd_toStartOf="@id/mode_buttons"
             app:layout_constraintStart_toEndOf="@id/assistant_icon"
             app:layout_constraintTop_toTopOf="@id/assistant_icon">
 
@@ -72,6 +72,17 @@
                 tools:text="@string/mode_new_chat"
                 tools:visibility="visible" />
         </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <!-- Modes of this app shown next to it, such as Claude New chat on Claude's row. -->
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/mode_buttons"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="@id/assistant_icon"
+            app:layout_constraintEnd_toStartOf="@id/pin_button"
+            app:layout_constraintTop_toTopOf="@id/assistant_icon" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/pin_button"

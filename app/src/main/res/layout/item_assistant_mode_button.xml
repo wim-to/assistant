@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A mode of the app on this row, such as New chat, as a round button. -->
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:insetLeft="4dp"
+    android:insetTop="4dp"
+    android:insetRight="4dp"
+    android:insetBottom="4dp"
+    app:backgroundTint="?attr/colorPrimary"
+    app:iconSize="20dp"
+    app:iconTint="?attr/colorOnPrimary" />
