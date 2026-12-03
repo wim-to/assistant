@@ -20,6 +20,13 @@
     <string name="home">Home Assistant</string>
     <string name="ima">ima</string>
     <string name="instinct">Instinct</string>
+    <string name="mode_new_chat">Nieuwe chat</string>
+    <string name="mode_images">Afbeeldingen</string>
+    <string name="mode_ai_mode">AI-modus</string>
+    <string name="chatgpt_new_chat">ChatGPT · Nieuwe chat</string>
+    <string name="chatgpt_images">ChatGPT · Afbeeldingen</string>
+    <string name="claude_new_chat">Claude · Nieuwe chat</string>
+    <string name="google_ai_mode">Google · AI-modus</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>
     <string name="liner">Liner</string>
