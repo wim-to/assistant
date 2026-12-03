@@ -43,17 +43,16 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int,
     ) {
         val resources = AssistantResourcesManager(context)
-        val mark = ClauderStatus.read(context)?.mark()
         val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // Let the launcher pick the layout for the size the widget really has, in either
             // orientation. Each size is the smallest the layout still fits in.
             RemoteViews(Layout.entries.associate { layout ->
                 SizeF(layout.minWidth, layout.minHeight) to
-                    buildViews(context, appWidgetManager, appWidgetId, layout, resources, mark)
+                    buildViews(context, appWidgetManager, appWidgetId, layout, resources)
             })
         } else {
             val layout = Layout.forOptions(appWidgetManager.getAppWidgetOptions(appWidgetId))
-            buildViews(context, appWidgetManager, appWidgetId, layout, resources, mark)
+            buildViews(context, appWidgetManager, appWidgetId, layout, resources)
         }
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
@@ -64,7 +63,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         appWidgetId: Int,
         layout: Layout,
         resources: AssistantResourcesManager,
-        mark: ClauderStatus.Mark?,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, layout.resId)
 
@@ -72,11 +70,9 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val defaultName = resources.getAssistantName(default)
         views.setImageViewResource(R.id.button_assistant_icon, resources.getAssistantIcon(default))
         views.setTextViewText(R.id.button_assistant_title, defaultName)
-        val defaultMark = mark.takeIf { default == ClauderStatus.CLAUDE_KEY }
         views.setContentDescription(
-            R.id.button_assistant, describe(context, defaultName, defaultMark)
+            R.id.button_assistant, context.getString(R.string.widget_open_assistant, defaultName)
         )
-        setMark(views, HERO_MARK, defaultMark)
         views.setOnClickPendingIntent(
             R.id.button_assistant, openPendingIntent(context, appWidgetId, SLOT_DEFAULT, default)
         )
@@ -85,7 +81,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         if (layout == Layout.LIST) {
             setupList(context, appWidgetManager, appWidgetId, views)
         } else {
-            setupSlots(context, appWidgetId, views, layout, resources, mark)
+            setupSlots(context, appWidgetId, views, layout, resources)
         }
         return views
     }
@@ -96,7 +92,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         views: RemoteViews,
         layout: Layout,
         resources: AssistantResourcesManager,
-        mark: ClauderStatus.Mark?,
     ) {
         val shortcuts = WidgetAssistants.shortcuts(context).take(layout.slots)
         views.setViewVisibility(R.id.slot_row, if (layout.showSlots) View.VISIBLE else View.GONE)
@@ -115,9 +110,9 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                         labelId,
                         resources.getAssistantMode(key) ?: resources.getAssistantName(key),
                     )
-                    val slotMark = mark.takeIf { key == ClauderStatus.CLAUDE_KEY }
-                    setMark(views, slot.waitingId to slot.workingId, slotMark)
-                    views.setContentDescription(slotId, describe(context, name, slotMark))
+                    views.setContentDescription(
+                        slotId, context.getString(R.string.widget_open_assistant, name)
+                    )
                     views.setOnClickPendingIntent(
                         slotId, openPendingIntent(context, appWidgetId, index, key)
                     )
@@ -129,7 +124,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                     views.setViewVisibility(slotId, View.VISIBLE)
                     views.setImageViewResource(iconId, R.drawable.ic_add)
                     setBadge(views, slot.badgeId, null)
-                    setMark(views, slot.waitingId to slot.workingId, null)
                     views.setTextViewText(labelId, label)
                     views.setContentDescription(slotId, label)
                     views.setOnClickPendingIntent(slotId, pickerPendingIntent(context, appWidgetId))
@@ -146,29 +140,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         } else {
             views.setImageViewResource(badgeId, badgeRes)
             views.setViewVisibility(badgeId, View.VISIBLE)
-        }
-    }
-
-    /** Clauder's mark on Claude's button: a count when sessions wait on you, else a spinner. */
-    private fun setMark(views: RemoteViews, ids: Pair<Int, Int>, mark: ClauderStatus.Mark?) {
-        val (waitingId, workingId) = ids
-        if (mark is ClauderStatus.Mark.Waiting) {
-            views.setTextViewText(waitingId, mark.count.toString())
-            views.setViewVisibility(waitingId, View.VISIBLE)
-        } else {
-            views.setViewVisibility(waitingId, View.GONE)
-        }
-        views.setViewVisibility(
-            workingId, if (mark == ClauderStatus.Mark.Working) View.VISIBLE else View.GONE
-        )
-    }
-
-    private fun describe(context: Context, name: String, mark: ClauderStatus.Mark?): String {
-        val open = context.getString(R.string.widget_open_assistant, name)
-        return when (mark) {
-            is ClauderStatus.Mark.Waiting -> context.getString(R.string.widget_claude_waiting, open, mark.count)
-            ClauderStatus.Mark.Working -> context.getString(R.string.widget_claude_working, open)
-            null -> open
         }
     }
 
@@ -221,7 +192,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         )
     }
 
-
     private fun requestCode(appWidgetId: Int, slot: Int) = appWidgetId * 100 + slot
 
     /**
@@ -258,8 +228,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val iconId: Int,
         val labelId: Int,
         val badgeId: Int,
-        val waitingId: Int,
-        val workingId: Int,
     )
 
     private companion object {
@@ -267,29 +235,12 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         const val SLOT_PICKER = 91
         const val SLOT_LIST = 93
 
-        val HERO_MARK = R.id.button_assistant_waiting to R.id.button_assistant_working
-
         val SLOT_IDS = listOf(
-            Slot(
-                R.id.slot_1, R.id.slot_1_icon, R.id.slot_1_label, R.id.slot_1_badge,
-                R.id.slot_1_waiting, R.id.slot_1_working,
-            ),
-            Slot(
-                R.id.slot_2, R.id.slot_2_icon, R.id.slot_2_label, R.id.slot_2_badge,
-                R.id.slot_2_waiting, R.id.slot_2_working,
-            ),
-            Slot(
-                R.id.slot_3, R.id.slot_3_icon, R.id.slot_3_label, R.id.slot_3_badge,
-                R.id.slot_3_waiting, R.id.slot_3_working,
-            ),
-            Slot(
-                R.id.slot_4, R.id.slot_4_icon, R.id.slot_4_label, R.id.slot_4_badge,
-                R.id.slot_4_waiting, R.id.slot_4_working,
-            ),
-            Slot(
-                R.id.slot_5, R.id.slot_5_icon, R.id.slot_5_label, R.id.slot_5_badge,
-                R.id.slot_5_waiting, R.id.slot_5_working,
-            ),
+            Slot(R.id.slot_1, R.id.slot_1_icon, R.id.slot_1_label, R.id.slot_1_badge),
+            Slot(R.id.slot_2, R.id.slot_2_icon, R.id.slot_2_label, R.id.slot_2_badge),
+            Slot(R.id.slot_3, R.id.slot_3_icon, R.id.slot_3_label, R.id.slot_3_badge),
+            Slot(R.id.slot_4, R.id.slot_4_icon, R.id.slot_4_label, R.id.slot_4_badge),
+            Slot(R.id.slot_5, R.id.slot_5_icon, R.id.slot_5_label, R.id.slot_5_badge),
         )
     }
 }

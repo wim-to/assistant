@@ -182,6 +182,4 @@
     <string name="widget_open_assistant">Abrir %1$s</string>
     <string name="widget_add_assistants">Adicionar</string>
     <string name="widget_instinct_subtitle">Conversa no WhatsApp</string>
-    <string name="widget_claude_waiting">%1$s. Sessões esperando por você: %2$d</string>
-    <string name="widget_claude_working">%1$s. Uma sessão está em andamento</string>
 </resources>
