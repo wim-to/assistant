@@ -128,4 +128,10 @@
     <string name="widget_open_assistant">%1$s öffnen</string>
     <string name="widget_add_assistants">Hinzufügen</string>
     <string name="widget_instinct_subtitle">WhatsApp-Chat</string>
+    <string name="widget_settings_title">Widget</string>
+    <string name="widget_settings_summary">Assistenten des Widgets und ihre Reihenfolge wählen</string>
+    <string name="widget_settings_hint">Ausgewählte Assistenten erscheinen in dieser Reihenfolge im Widget. Dein Standardassistent ist die große Schaltfläche. Setze seine Modi direkt dahinter, etwa Claude Neuer Chat nach Claude, damit sie als runde Schaltflächen darauf erscheinen.</string>
+    <string name="widget_settings_main_button">Hauptschaltfläche</string>
+    <string name="widget_settings_on_main_button">Runde Schaltfläche auf der Hauptschaltfläche</string>
+    <string name="widget_settings_drag">Ziehen, um %1$s zu verschieben</string>
 </resources>

@@ -188,4 +188,10 @@
     <string name="widget_open_assistant">Abrir %1$s</string>
     <string name="widget_add_assistants">Adicionar</string>
     <string name="widget_instinct_subtitle">Conversa no WhatsApp</string>
+    <string name="widget_settings_title">Widget</string>
+    <string name="widget_settings_summary">Escolha os assistentes do widget e a ordem deles</string>
+    <string name="widget_settings_hint">Os assistentes marcados aparecem no widget, nesta ordem. Seu assistente padrão é o botão grande. Coloque os modos dele logo depois, como Claude Novo chat depois de Claude, para mostrá-los como botões redondos nele.</string>
+    <string name="widget_settings_main_button">Botão principal</string>
+    <string name="widget_settings_on_main_button">Botão redondo no botão principal</string>
+    <string name="widget_settings_drag">Arraste para mover %1$s</string>
 </resources>

@@ -128,4 +128,10 @@
     <string name="widget_open_assistant">Ouvrir %1$s</string>
     <string name="widget_add_assistants">Ajouter</string>
     <string name="widget_instinct_subtitle">Discussion WhatsApp</string>
+    <string name="widget_settings_title">Widget</string>
+    <string name="widget_settings_summary">Choisissez les assistants du widget et leur ordre</string>
+    <string name="widget_settings_hint">Les assistants cochés s’affichent dans le widget, dans cet ordre. Votre assistant par défaut est le grand bouton. Placez ses modes juste après lui, comme Claude Nouvelle discussion après Claude, pour les afficher en boutons ronds sur celui-ci.</string>
+    <string name="widget_settings_main_button">Bouton principal</string>
+    <string name="widget_settings_on_main_button">Bouton rond sur le bouton principal</string>
+    <string name="widget_settings_drag">Faire glisser pour déplacer %1$s</string>
 </resources>

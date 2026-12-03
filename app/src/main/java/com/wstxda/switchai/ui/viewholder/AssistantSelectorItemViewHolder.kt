@@ -3,8 +3,6 @@ package com.wstxda.switchai.ui.viewholder
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.widget.TooltipCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
@@ -57,13 +55,12 @@ class AssistantSelectorItemViewHolder(
             onAssistantClicked(item.key)
         }
 
-        bindModeButtons(item, onAssistantClicked, onPinClicked)
+        bindModeButtons(item, onAssistantClicked)
     }
 
     private fun bindModeButtons(
         item: AssistantItem,
         onAssistantClicked: (String) -> Unit,
-        onPinClicked: (String) -> Unit,
     ) {
         val container = binding.modeButtons
         container.removeAllViews()
@@ -78,20 +75,6 @@ class AssistantSelectorItemViewHolder(
             button.contentDescription =
                 itemView.context.getString(R.string.widget_open_assistant, fullName)
             button.setOnClickListener { onAssistantClicked(mode.key) }
-            // Long-press pins or unpins the mode on its own, like the pin button does for the app.
-            button.setOnLongClickListener {
-                onPinClicked(mode.key)
-                it.context.buttonVibration()
-                true
-            }
-            ViewCompat.replaceAccessibilityAction(
-                button,
-                AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK,
-                itemView.context.getString(
-                    if (mode.isPinned) R.string.selector_unpin else R.string.selector_pin, fullName
-                ),
-                null,
-            )
             container.addView(button)
         }
     }

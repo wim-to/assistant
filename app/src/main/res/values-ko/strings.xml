@@ -188,4 +188,10 @@
     <string name="widget_open_assistant">%1$s 열기</string>
     <string name="widget_add_assistants">추가</string>
     <string name="widget_instinct_subtitle">WhatsApp 채팅</string>
+    <string name="widget_settings_title">위젯</string>
+    <string name="widget_settings_summary">위젯에 표시할 어시스턴트와 순서 선택</string>
+    <string name="widget_settings_hint">선택한 어시스턴트가 이 순서대로 위젯에 표시됩니다. 기본 어시스턴트는 큰 버튼입니다. Claude 다음에 Claude 새 채팅을 두는 것처럼 모드를 바로 뒤에 두면 큰 버튼 위의 둥근 버튼으로 표시됩니다.</string>
+    <string name="widget_settings_main_button">기본 버튼</string>
+    <string name="widget_settings_on_main_button">기본 버튼의 둥근 버튼</string>
+    <string name="widget_settings_drag">드래그하여 %1$s 이동</string>
 </resources>

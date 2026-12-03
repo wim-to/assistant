@@ -188,4 +188,10 @@
     <string name="widget_open_assistant">%1$s uygulamasını aç</string>
     <string name="widget_add_assistants">Ekle</string>
     <string name="widget_instinct_subtitle">WhatsApp sohbeti</string>
+    <string name="widget_settings_title">Widget</string>
+    <string name="widget_settings_summary">Widget\'ın asistanlarını ve sırasını seçin</string>
+    <string name="widget_settings_hint">İşaretli asistanlar widget\'ta bu sırayla görünür. Varsayılan asistanınız büyük düğmedir. Modlarını hemen arkasına koyun, örneğin Claude\'dan sonra Claude Yeni sohbet; böylece üzerinde yuvarlak düğmeler olarak görünürler.</string>
+    <string name="widget_settings_main_button">Ana düğme</string>
+    <string name="widget_settings_on_main_button">Ana düğmedeki yuvarlak düğme</string>
+    <string name="widget_settings_drag">%1$s öğesini taşımak için sürükleyin</string>
 </resources>
