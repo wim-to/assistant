@@ -73,7 +73,8 @@ class AssistantTileService : BaseTileService(), SharedPreferences.OnSharedPrefer
             setTileState(
                 state = tileState,
                 label = name,
-                subtitle = getString(R.string.assistant_label_open),
+                subtitle = assistantResourcesManager.getAssistantMode(assistantValue)
+                    ?: getString(R.string.assistant_label_open),
                 icon = IconCompat.createWithResource(this, iconRes).toIcon(this)
             )
         }

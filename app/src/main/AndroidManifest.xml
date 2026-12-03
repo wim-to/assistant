@@ -373,6 +373,105 @@
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
+            android:name=".assistant.ChatGPTVoiceAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/chatgpt_voice"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.ChatGPTImagesAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/chatgpt_images"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.ChatGPTTemporaryAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/chatgpt_temporary"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.ClaudeNewChatAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/claude_new_chat"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.ClaudeVoiceAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/claude_voice"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.ClaudeCodeAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/claude_code"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.GeminiVoiceAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/gemini_voice"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.GoogleAIModeAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/google_ai_mode"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.GoogleSearchLiveAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/google_search_live"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.GoogleLensAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/google_lens"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
+            android:name=".assistant.NotionAIAssistant"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/notion_ai"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:theme="@style/AppTheme.Transparent" />
+
+        <activity
             android:name=".assistant.NotionAssistant"
             android:excludeFromRecents="true"
             android:exported="false"

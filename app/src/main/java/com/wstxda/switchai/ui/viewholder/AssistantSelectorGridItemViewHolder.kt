@@ -25,6 +25,8 @@ class AssistantSelectorGridItemViewHolder(
         binding.assistantName.isVisible = showName
 
         binding.assistantName.text = item.name
+        binding.assistantMode.text = item.mode
+        binding.assistantMode.isVisible = showName && item.mode != null
 
         val isItemEnabled = item.isInstalled
         binding.pinButton.visibility = if (isItemEnabled) View.VISIBLE else View.GONE

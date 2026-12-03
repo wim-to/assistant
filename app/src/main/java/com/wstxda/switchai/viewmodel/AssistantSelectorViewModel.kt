@@ -122,7 +122,8 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
         val filteredList =
             allAssistantItems.filterIsInstance<AssistantSelectorRecyclerView.AssistantSelector>()
                 .filter { assistant ->
-                    assistant.assistantItem.name.contains(query, ignoreCase = true)
+                    assistant.assistantItem.name.contains(query, ignoreCase = true) ||
+                        assistant.assistantItem.mode?.contains(query, ignoreCase = true) == true
                 }
 
         _assistantItems.value = filteredList
@@ -241,6 +242,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
             AssistantItem(
                 key = key,
                 name = assistantResourcesManager.getAssistantName(key),
+                mode = assistantResourcesManager.getAssistantMode(key),
                 iconRes = assistantResourcesManager.getAssistantIcon(key),
                 isInstalled = key in installedKeys,
                 isPinned = key in pinnedAssistantKeys,
@@ -254,6 +256,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
         val (installedAssistants, notInstalledAssistants) = assistants.partition { it.isInstalled }
         val nameComparator =
             compareBy(String.CASE_INSENSITIVE_ORDER) { it: AssistantItem -> it.name }
+                .thenBy(nullsFirst(String.CASE_INSENSITIVE_ORDER)) { it.mode }
 
         return buildList {
             val pinnedAssistants = installedAssistants.filter { it.isPinned }

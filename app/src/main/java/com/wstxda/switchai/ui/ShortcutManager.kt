@@ -30,7 +30,7 @@ class ShortcutManager(private val context: Context) {
         val assistantShortcut = createShortcut(
             id = "assistant_shortcut",
             label = prefs.getString(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, null)
-                ?.let { resources.getAssistantName(it) },
+                ?.let { resources.getAssistantFullName(it) },
             longLabel = null,
             iconRes = prefs.getString(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, null)
                 ?.let { resources.getAssistantIcon(it) },

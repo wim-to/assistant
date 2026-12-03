@@ -1,6 +1,7 @@
 package com.wstxda.switchai.ui.viewholder
 
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.ListItemAssistantListViewBinding
@@ -18,6 +19,8 @@ class AssistantSelectorItemViewHolder(
     ) {
         val item = wrapper.assistantItem
         binding.assistantName.text = item.name
+        binding.assistantMode.text = item.mode
+        binding.assistantMode.isVisible = item.mode != null
 
         val isItemEnabled = item.isInstalled
         binding.pinButton.visibility = if (isItemEnabled) View.VISIBLE else View.GONE
