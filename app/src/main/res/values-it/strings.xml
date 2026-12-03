@@ -163,13 +163,24 @@
     <string name="assistant_label_long_selector">Apri selettore</string>
     <string name="tile_added_success">Aggiunto alle Impostazioni rapide</string>
     <string name="tile_already_added">Già nelle Impostazioni rapide</string>
-    <string name="widget_label">Stile Material</string>
+    <string name="widget_label">Assistenti</string>
     <string name="widget_invisible_label">Invisibile</string>
-    <string name="widget_description">Un widget in stile Material per aprire il tuo assistente</string>
+    <string name="widget_description">Il tuo assistente predefinito e quelli fissati, a portata di tocco</string>
     <string name="widget_invisible_description">Un widget invisibile per aprire il tuo assistente</string>
     <string name="widget_launcher_not_supported">Il tuo launcher non consente di fissare widget</string>
     <string name="assistant_open">Apri assistente</string>
     <string name="assistant_open_error">Impossibile aprire l’assistente</string>
     <string name="assistant_application_not_found">App non trovata. Installala prima.</string>
     <string name="assistant_not_implemented">Questo assistente non è ancora disponibile…</string>
+    <string name="widget_assistants_title">Assistenti</string>
+    <string name="widget_default_assistant">Assistente predefinito</string>
+    <string name="widget_all_assistants">Tutti gli assistenti</string>
+    <string name="widget_open_assistant">Apri %1$s</string>
+    <string name="widget_add_assistants">Aggiungi</string>
+    <string name="widget_instinct_subtitle">Chat WhatsApp</string>
+    <string name="pref_widget_assistants">Assistenti del widget</string>
+    <string name="pref_widget_assistants_none">Ancora nessuno. Tocca per scegliere.</string>
+    <string name="pref_widget_assistants_hint">Gli assistenti selezionati compaiono nel widget e in cima al selettore. Trascinali per cambiare l’ordine.</string>
+    <string name="pref_widget_assistants_save">Salva</string>
+    <string name="pref_widget_assistants_drag">Riordina %1$s</string>
 </resources>

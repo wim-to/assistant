@@ -163,13 +163,24 @@
     <string name="assistant_label_long_selector">Abrir selector</string>
     <string name="tile_added_success">Añadido a Ajustes rápidos</string>
     <string name="tile_already_added">Ya está en Ajustes rápidos</string>
-    <string name="widget_label">Estilo Material</string>
+    <string name="widget_label">Asistentes</string>
     <string name="widget_invisible_label">Invisible</string>
-    <string name="widget_description">Un widget de estilo Material para abrir tu asistente</string>
+    <string name="widget_description">Tu asistente predeterminado y los que fijas, a un toque</string>
     <string name="widget_invisible_description">Un widget invisible para abrir tu asistente</string>
     <string name="widget_launcher_not_supported">Tu launcher no permite fijar widgets</string>
     <string name="assistant_open">Abrir asistente</string>
     <string name="assistant_open_error">No se ha podido abrir el asistente</string>
     <string name="assistant_application_not_found">App no encontrada. Instálala primero.</string>
     <string name="assistant_not_implemented">Este asistente aún no está disponible…</string>
+    <string name="widget_assistants_title">Asistentes</string>
+    <string name="widget_default_assistant">Asistente predeterminado</string>
+    <string name="widget_all_assistants">Todos los asistentes</string>
+    <string name="widget_open_assistant">Abrir %1$s</string>
+    <string name="widget_add_assistants">Añadir</string>
+    <string name="widget_instinct_subtitle">Chat de WhatsApp</string>
+    <string name="pref_widget_assistants">Asistentes del widget</string>
+    <string name="pref_widget_assistants_none">Ninguno aún. Toca para elegir.</string>
+    <string name="pref_widget_assistants_hint">Los asistentes marcados aparecen en el widget y arriba en el selector. Arrástralos para cambiar el orden.</string>
+    <string name="pref_widget_assistants_save">Guardar</string>
+    <string name="pref_widget_assistants_drag">Reordenar %1$s</string>
 </resources>
