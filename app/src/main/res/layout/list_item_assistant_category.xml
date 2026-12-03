@@ -19,7 +19,7 @@
         app:layout_constraintEnd_toStartOf="@+id/category_count_chip"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:text="@string/selector_category_recent" />
+        tools:text="@string/selector_category_all" />
 
     <com.google.android.material.chip.Chip
         android:id="@+id/category_count_chip"
