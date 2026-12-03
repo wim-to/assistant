@@ -289,4 +289,8 @@
     <string name="clauder_sessions">Clauder · Сессии</string>
     <string name="mode_new_note">Новая заметка</string>
     <string name="mode_sessions">Сессии</string>
+    <string name="clauder_status_waiting">Ждёт вас</string>
+    <string name="clauder_status_working">Работает</string>
+    <string name="clauder_status_review">Готово к проверке</string>
+    <string name="clauder_status_open">Открыть сессии Clauder</string>
 </resources>

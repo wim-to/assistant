@@ -63,19 +63,36 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:background="@drawable/widget_assistants_circle">
+                    android:layout_width="40dp"
+                    android:layout_height="40dp">
+
+                <FrameLayout
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/widget_assistants_circle">
+
+                    <ImageView
+                        android:id="@+id/slot_1_icon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:tint="@color/widget_on_secondary_container"
+                        tools:ignore="UseAppTint"
+                        tools:src="@drawable/ic_assistant" />
+                </FrameLayout>
 
                 <ImageView
-                    android:id="@+id/slot_1_icon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_gravity="center"
+                    android:id="@+id/slot_1_badge"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/widget_mode_badge"
                     android:importantForAccessibility="no"
-                    android:tint="@color/widget_on_secondary_container"
-                    tools:ignore="UseAppTint"
-                    tools:src="@drawable/ic_assistant" />
+                    android:padding="3dp"
+                    android:tint="@color/widget_on_primary"
+                    android:visibility="gone"
+                    tools:ignore="UseAppTint" />
             </FrameLayout>
         </LinearLayout>
 
@@ -91,19 +108,81 @@
             android:orientation="vertical">
 
             <FrameLayout
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:background="@drawable/widget_assistants_circle">
+                    android:layout_width="40dp"
+                    android:layout_height="40dp">
+
+                <FrameLayout
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/widget_assistants_circle">
+
+                    <ImageView
+                        android:id="@+id/slot_2_icon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:tint="@color/widget_on_secondary_container"
+                        tools:ignore="UseAppTint"
+                        tools:src="@drawable/ic_assistant" />
+                </FrameLayout>
 
                 <ImageView
-                    android:id="@+id/slot_2_icon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_gravity="center"
+                    android:id="@+id/slot_2_badge"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/widget_mode_badge"
                     android:importantForAccessibility="no"
-                    android:tint="@color/widget_on_secondary_container"
-                    tools:ignore="UseAppTint"
-                    tools:src="@drawable/ic_assistant" />
+                    android:padding="3dp"
+                    android:tint="@color/widget_on_primary"
+                    android:visibility="gone"
+                    tools:ignore="UseAppTint" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/slot_3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/widget_assistants_plain"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp">
+
+                <FrameLayout
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/widget_assistants_circle">
+
+                    <ImageView
+                        android:id="@+id/slot_3_icon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:tint="@color/widget_on_secondary_container"
+                        tools:ignore="UseAppTint"
+                        tools:src="@drawable/ic_assistant" />
+                </FrameLayout>
+
+                <ImageView
+                    android:id="@+id/slot_3_badge"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/widget_mode_badge"
+                    android:importantForAccessibility="no"
+                    android:padding="3dp"
+                    android:tint="@color/widget_on_primary"
+                    android:visibility="gone"
+                    tools:ignore="UseAppTint" />
             </FrameLayout>
         </LinearLayout>
 
@@ -120,8 +199,8 @@
             android:orientation="vertical">
 
             <ImageView
-                android:layout_width="42dp"
-                android:layout_height="42dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:importantForAccessibility="no"
                 android:scaleType="center"
                 android:src="@drawable/ic_select"
@@ -130,4 +209,5 @@
         </LinearLayout>
 
     </LinearLayout>
+    <include layout="@layout/widget_clauder_status" />
 </LinearLayout>

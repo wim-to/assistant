@@ -7,6 +7,7 @@ import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.ListItemAssistantListViewBinding
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
 import com.wstxda.switchai.ui.utils.VibrationService.buttonVibration
+import com.wstxda.switchai.ui.utils.showModeBadge
 
 class AssistantSelectorItemViewHolder(
     private val binding: ListItemAssistantListViewBinding,
@@ -28,6 +29,7 @@ class AssistantSelectorItemViewHolder(
         binding.assistantIcon.setImageResource(
             if (item.iconRes != 0) item.iconRes else R.drawable.ic_assistant
         )
+        binding.assistantBadge.showModeBadge(item.badgeRes)
 
         binding.pinButton.setIconResource(
             if (item.isPinned) R.drawable.ic_pin_filled else R.drawable.ic_pin_outline

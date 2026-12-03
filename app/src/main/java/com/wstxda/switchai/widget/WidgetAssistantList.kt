@@ -48,6 +48,13 @@ class WidgetAssistantList(private val context: Context) : RemoteViewsService.Rem
         return RemoteViews(context.packageName, layout).apply {
             setTextViewText(R.id.assistant_name, resources.getAssistantName(key))
             setImageViewResource(R.id.assistant_icon, resources.getAssistantIcon(key))
+            val badge = if (isDefault) null else resources.getModeBadge(key)
+            if (badge != null) {
+                setImageViewResource(R.id.assistant_badge, badge)
+                setViewVisibility(R.id.assistant_badge, View.VISIBLE)
+            } else {
+                setViewVisibility(R.id.assistant_badge, View.GONE)
+            }
             if (subtitle != null) {
                 setTextViewText(R.id.assistant_subtitle, subtitle)
                 setViewVisibility(R.id.assistant_subtitle, View.VISIBLE)

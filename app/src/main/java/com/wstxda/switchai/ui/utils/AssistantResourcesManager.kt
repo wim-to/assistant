@@ -43,6 +43,20 @@ class AssistantResourcesManager(private val context: Context) {
     fun getAssistantMode(assistantValue: String?): String? =
         AssistantsMap.assistantMode[assistantValue]?.let { (_, modeRes) -> context.getString(modeRes) }
 
+    /** Small symbol shown on the icon of an entry that opens one mode of an app, or null. */
+    fun getModeBadge(assistantValue: String?): Int? =
+        when (AssistantsMap.assistantMode[assistantValue]?.second) {
+            R.string.mode_new_chat -> R.drawable.ic_mode_new_chat
+            R.string.mode_voice -> R.drawable.ic_mode_voice
+            R.string.mode_images -> R.drawable.ic_mode_images
+            R.string.mode_code -> R.drawable.ic_mode_code
+            R.string.mode_search_live -> R.drawable.ic_mode_live
+            R.string.mode_ai_mode, R.string.mode_ai -> R.drawable.ic_mode_ai
+            R.string.mode_new_note -> R.drawable.ic_mode_new_note
+            R.string.mode_sessions -> R.drawable.ic_mode_sessions
+            else -> null
+        }
+
     // Name plus mode on one line, for places with room for a single label.
     fun getAssistantFullName(assistantValue: String?): String {
         val name = getAssistantName(assistantValue)

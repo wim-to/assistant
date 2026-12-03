@@ -289,4 +289,8 @@
     <string name="clauder_sessions">Clauder · 세션</string>
     <string name="mode_new_note">새 메모</string>
     <string name="mode_sessions">세션</string>
+    <string name="clauder_status_waiting">확인 필요</string>
+    <string name="clauder_status_working">작업 중</string>
+    <string name="clauder_status_review">검토 준비됨</string>
+    <string name="clauder_status_open">Clauder 세션 열기</string>
 </resources>

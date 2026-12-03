@@ -187,4 +187,8 @@
     <string name="clauder_sessions">Clauder · Sessioni</string>
     <string name="mode_new_note">Nuova nota</string>
     <string name="mode_sessions">Sessioni</string>
+    <string name="clauder_status_waiting">Ha bisogno di te</string>
+    <string name="clauder_status_working">In corso</string>
+    <string name="clauder_status_review">Pronto per la revisione</string>
+    <string name="clauder_status_open">Apri le sessioni di Clauder</string>
 </resources>

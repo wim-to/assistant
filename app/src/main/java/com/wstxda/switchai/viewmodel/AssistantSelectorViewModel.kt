@@ -248,6 +248,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                 name = assistantResourcesManager.getAssistantName(key),
                 mode = assistantResourcesManager.getAssistantMode(key),
                 iconRes = assistantResourcesManager.getAssistantIcon(key),
+                badgeRes = assistantResourcesManager.getModeBadge(key),
                 isInstalled = key in installedKeys,
                 isPinned = key in pinnedAssistantKeys,
                 lastUsedTime = recentlyUsedAssistants.find { it.first == key }?.second ?: 0L

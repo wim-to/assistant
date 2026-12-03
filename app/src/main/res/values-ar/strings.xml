@@ -290,4 +290,8 @@
     <string name="clauder_sessions">Clauder · الجلسات</string>
     <string name="mode_new_note">ملاحظة جديدة</string>
     <string name="mode_sessions">الجلسات</string>
+    <string name="clauder_status_waiting">يحتاج إليك</string>
+    <string name="clauder_status_working">قيد العمل</string>
+    <string name="clauder_status_review">جاهز للمراجعة</string>
+    <string name="clauder_status_open">فتح جلسات Clauder</string>
 </resources>
