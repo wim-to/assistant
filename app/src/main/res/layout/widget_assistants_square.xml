@@ -209,5 +209,4 @@
         </LinearLayout>
 
     </LinearLayout>
-    <include layout="@layout/widget_clauder_status" />
 </LinearLayout>

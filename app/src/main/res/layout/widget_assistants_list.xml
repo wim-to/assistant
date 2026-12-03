@@ -41,13 +41,10 @@
             tools:ignore="UseAppTint" />
     </LinearLayout>
 
-    <include layout="@layout/widget_clauder_status" />
-
     <ListView
         android:id="@+id/assistant_list"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="match_parent"
         android:divider="@null"
         android:dividerHeight="2dp"
         android:scrollbars="none"
