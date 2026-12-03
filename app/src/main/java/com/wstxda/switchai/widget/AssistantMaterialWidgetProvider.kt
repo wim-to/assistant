@@ -119,14 +119,14 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                 }
 
                 index == 0 && shortcuts.isEmpty() -> {
-                    // Nothing chosen yet: the first slot opens the app to choose.
+                    // Nothing pinned yet: the first slot opens the picker, where assistants are pinned.
                     val label = context.getString(R.string.widget_add_assistants)
                     views.setViewVisibility(slotId, View.VISIBLE)
                     views.setImageViewResource(iconId, R.drawable.ic_add)
                     setBadge(views, slot.badgeId, null)
                     views.setTextViewText(labelId, label)
                     views.setContentDescription(slotId, label)
-                    views.setOnClickPendingIntent(slotId, settingsPendingIntent(context, appWidgetId))
+                    views.setOnClickPendingIntent(slotId, pickerPendingIntent(context, appWidgetId))
                 }
 
                 else -> views.setViewVisibility(slotId, View.INVISIBLE)
@@ -192,16 +192,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         )
     }
 
-    private fun settingsPendingIntent(context: Context, appWidgetId: Int): PendingIntent {
-        val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)
-            ?: Intent()
-        return PendingIntent.getActivity(
-            context,
-            requestCode(appWidgetId, SLOT_SETTINGS),
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-    }
 
     private fun requestCode(appWidgetId: Int, slot: Int) = appWidgetId * 100 + slot
 
@@ -218,9 +208,8 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val showSlots: Boolean = true,
     ) {
         SINGLE(R.layout.widget_assistants_square, 0, 0f, 0f, showSlots = false),
-        SQUARE(R.layout.widget_assistants_square, 3, 110f, 110f),
-        ROW_COMPACT(R.layout.widget_assistants_row_compact, 4, 180f, 50f),
-        ROW(R.layout.widget_assistants_row, 4, 290f, 50f),
+        SQUARE(R.layout.widget_assistants_square, 2, 110f, 110f),
+        ROW(R.layout.widget_assistants_row, 3, 180f, 50f),
         GRID(R.layout.widget_assistants_grid, 5, 250f, 110f),
         LIST(R.layout.widget_assistants_list, 0, 250f, 280f);
 
@@ -240,7 +229,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
     private companion object {
         const val SLOT_DEFAULT = 90
         const val SLOT_PICKER = 91
-        const val SLOT_SETTINGS = 92
         const val SLOT_LIST = 93
 
         val SLOT_IDS = listOf(

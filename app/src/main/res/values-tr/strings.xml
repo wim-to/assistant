@@ -280,9 +280,4 @@
     <string name="widget_open_assistant">%1$s uygulamasını aç</string>
     <string name="widget_add_assistants">Ekle</string>
     <string name="widget_instinct_subtitle">WhatsApp sohbeti</string>
-    <string name="pref_widget_assistants">Widget asistanları</string>
-    <string name="pref_widget_assistants_none">Henüz yok. Seçmek için dokunun.</string>
-    <string name="pref_widget_assistants_hint">İşaretli asistanlar widget\'ta ve seçicinin en üstünde görünür. Sırayı değiştirmek için sürükleyin.</string>
-    <string name="pref_widget_assistants_save">Kaydet</string>
-    <string name="pref_widget_assistants_drag">%1$s öğesini sürükleyerek taşı</string>
 </resources>

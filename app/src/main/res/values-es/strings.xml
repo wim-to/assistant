@@ -178,9 +178,4 @@
     <string name="widget_open_assistant">Abrir %1$s</string>
     <string name="widget_add_assistants">Añadir</string>
     <string name="widget_instinct_subtitle">Chat de WhatsApp</string>
-    <string name="pref_widget_assistants">Asistentes del widget</string>
-    <string name="pref_widget_assistants_none">Ninguno aún. Toca para elegir.</string>
-    <string name="pref_widget_assistants_hint">Los asistentes marcados aparecen en el widget y arriba en el selector. Arrástralos para cambiar el orden.</string>
-    <string name="pref_widget_assistants_save">Guardar</string>
-    <string name="pref_widget_assistants_drag">Reordenar %1$s</string>
 </resources>
