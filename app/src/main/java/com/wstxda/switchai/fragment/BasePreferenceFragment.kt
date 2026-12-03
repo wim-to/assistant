@@ -14,6 +14,7 @@ import com.google.android.material.color.MaterialColors
 import com.google.android.material.transition.MaterialSharedAxis
 import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.FragmentPreferencesBinding
+import com.wstxda.switchai.ui.ThemeManager
 
 abstract class BasePreferenceFragment : PreferenceFragmentCompat() {
 
@@ -109,5 +110,6 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat() {
     override fun onDestroy() {
         super.onDestroy()
         requireContext().theme.applyStyle(R.style.AppTheme, true)
+        activity?.let { ThemeManager.applyDynamicColor(it) }
     }
 }

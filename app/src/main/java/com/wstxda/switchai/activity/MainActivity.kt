@@ -5,6 +5,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.wstxda.switchai.databinding.ActivityMainBinding
 import com.wstxda.switchai.service.UpdaterService
+import com.wstxda.switchai.ui.ThemeManager
 import com.wstxda.switchai.ui.component.FreeAndroidWarnDialog
 
 class MainActivity : BaseActivity() {
@@ -13,6 +14,8 @@ class MainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
+        // The splash screen swaps in the plain app theme, which drops the wallpaper colours.
+        ThemeManager.applyDynamicColor(this)
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
