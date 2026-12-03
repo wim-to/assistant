@@ -83,15 +83,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             setupList(context, appWidgetManager, appWidgetId, views)
         } else {
             val shortcuts = WidgetAssistants.shortcuts(context)
-            // Pinned modes of the main assistant, such as Claude New chat next to Claude, become
-            // round buttons inside the main button instead of repeating the logo. Up to two fit.
-            val modes = if (layout.showSlots) {
-                shortcuts.filter {
-                    AssistantsMap.assistantMode[it]?.first == default && resources.getModeBadge(it) != null
-                }.take(MODE_BUTTONS.size)
-            } else {
-                emptyList()
-            }
+            val modes = if (layout.showSlots) foldedModes(context, default, resources) else emptyList()
             setupModeButtons(context, appWidgetId, views, layout, resources, modes)
             setupSlots(context, appWidgetId, views, layout, resources, shortcuts - modes.toSet())
         }
@@ -145,6 +137,24 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                 else -> views.setViewVisibility(slotId, View.INVISIBLE)
             }
         }
+    }
+
+    /**
+     * Modes of the main assistant pinned right next to it, such as Claude New chat pinned just
+     * after Claude. They become round buttons inside the main button instead of repeating the
+     * logo among the pins. Up to two fit.
+     */
+    private fun foldedModes(
+        context: Context, default: String, resources: AssistantResourcesManager,
+    ): List<String> {
+        val pinned = WidgetAssistants.pinned(context)
+        val index = pinned.indexOf(default)
+        if (index < 0) return emptyList()
+        fun isMode(key: String) =
+            AssistantsMap.assistantMode[key]?.first == default && resources.getModeBadge(key) != null
+        val after = pinned.drop(index + 1).takeWhile(::isMode)
+        val before = pinned.take(index).takeLastWhile(::isMode)
+        return (after + before).take(MODE_BUTTONS.size)
     }
 
     private fun setupModeButtons(
