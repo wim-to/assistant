@@ -9,23 +9,19 @@ import androidx.core.net.toUri
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.google.android.material.transition.MaterialSharedAxis
 import com.wstxda.switchai.R
 import com.wstxda.switchai.fragment.BasePreferenceFragment
 import com.wstxda.switchai.preference.DigitalAssistantPreference
 import com.wstxda.switchai.ui.component.DigitalAssistantSetupDialog
-import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.viewmodel.SettingsViewModel
-import com.wstxda.switchai.widget.utils.AssistantWidgetUpdater
 import kotlinx.coroutines.launch
 
 class MainPreferencesFragment : BasePreferenceFragment() {
 
     private val settingsViewModel: SettingsViewModel by activityViewModels()
-    private lateinit var assistantResourcesManager: AssistantResourcesManager
     private val digitalAssistantPreference by lazy { DigitalAssistantPreference(this) }
 
     private val digitalAssistantLauncher = registerForActivityResult(
@@ -66,13 +62,11 @@ class MainPreferencesFragment : BasePreferenceFragment() {
     }
 
     override fun setupViews() {
-        assistantResourcesManager = AssistantResourcesManager(requireContext())
         setupInitialVisibility()
     }
 
     override fun setupListeners() {
         setupDigitalAssistantClickListener()
-        setupDigitalAssistantIconPreferenceListener()
         setupNavigationPreferences()
         setupFooter()
     }
@@ -132,18 +126,6 @@ class MainPreferencesFragment : BasePreferenceFragment() {
         }
     }
 
-    private fun setupDigitalAssistantIconPreferenceListener() {
-        val listPreference =
-            findPreference<ListPreference>(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY)
-        listPreference?.setOnPreferenceChangeListener { preference, newValue ->
-            if (preference is ListPreference) {
-                assistantResourcesManager.updatePreferenceIcon(preference, newValue.toString())
-            }
-            AssistantWidgetUpdater.updateAllWidgets(requireContext())
-            true
-        }
-        listPreference?.let { assistantResourcesManager.updatePreferenceIcon(it, it.value) }
-    }
 
     private companion object {
         const val NAV_ASSISTANTS_PREF_KEY = "nav_assistants"
