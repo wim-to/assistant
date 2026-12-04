@@ -1,0 +1,12 @@
+OK	start	opens	shows Select assistant after 7 s	start-opens.png
+OK	settings	opens	shows Assistant settings after 5 s	settings-opens.png
+OK	settings	open-list	tapped Default assistant	settings-open-list.png
+OK	settings	list-shows	shows Select assistant after 5 s	settings-list-shows.png
+OK	rotation	landscape	shows Assistant settings after 6 s	rotation-landscape.png
+OK	rotation	portrait	shows Assistant settings after 5 s	rotation-portrait.png
+OK	dark	opens	shows Assistant settings after 5 s	dark-opens.png
+OK	large-text	opens	shows Assistant settings after 5 s	large-text-opens.png
+OK	tour	light	screenshots taken	tour-light-main.png
+OK	tour	dark	screenshots taken	tour-dark-main.png
+OK	health	crashes	no crash or freeze in logcat	
+OK	health	running	the app still runs	
