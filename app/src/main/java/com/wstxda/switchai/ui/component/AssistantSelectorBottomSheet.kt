@@ -9,24 +9,20 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
-import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.divider.MaterialDivider
 import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.DialogAssistantSelectorBinding
-import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.ui.adapter.AssistantSelectorAdapter
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
 import com.wstxda.switchai.utils.AssistantsMap
-import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.viewmodel.AssistantSelectorViewModel
 
 class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBinding>() {
 
     private val viewModel: AssistantSelectorViewModel by viewModels()
-    private val preferenceHelper by lazy { PreferenceHelper(requireContext()) }
     private lateinit var assistantSelectorAdapter: AssistantSelectorAdapter
 
     override val topDivider: MaterialDivider get() = binding.dividerTop
@@ -45,26 +41,13 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
         setupObservers()
     }
 
-    private fun activeComponents(): Set<String> = preferenceHelper.getStringSet(
-        Constants.SELECTOR_COMPONENTS_PREF_KEY, setOf(
-            Constants.SELECTOR_COMPONENT_SEARCH_BAR,
-            Constants.SELECTOR_COMPONENT_SELECTOR_TITLE,
-            Constants.SELECTOR_COMPONENT_COUNTER
-        )
-    )
-
     private fun setupTitle() {
-        titleTextView.isVisible = Constants.SELECTOR_COMPONENT_SELECTOR_TITLE in activeComponents()
+        titleTextView.isVisible = true
     }
 
+    // The picker lists only the chosen assistants, so it has no search bar.
     private fun setupSearch() {
-        val isSearchBarEnabled = Constants.SELECTOR_COMPONENT_SEARCH_BAR in activeComponents()
-        binding.dialogSearchInput.isVisible = isSearchBarEnabled
-        if (isSearchBarEnabled) {
-            binding.dialogSearchEditText.doOnTextChanged { text, _, _, _ ->
-                viewModel.searchAssistants(text?.toString())
-            }
-        }
+        binding.dialogSearchInput.isVisible = false
     }
 
     private fun setupRecyclerView() {
@@ -75,7 +58,7 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             },
             onPinClicked = { key -> viewModel.togglePinAssistant(key) },
             onDismissTipClicked = { viewModel.dismissReorderTip() },
-            showCounter = Constants.SELECTOR_COMPONENT_COUNTER in activeComponents(),
+            showCounter = false,
             // Pins are added, removed and ordered on the Assistants screen in settings.
             pinStyle = AssistantSelectorAdapter.PinStyle.NONE,
         )

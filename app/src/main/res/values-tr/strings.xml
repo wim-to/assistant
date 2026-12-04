@@ -66,14 +66,12 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Görünüm</string>
-    <string name="pref_screen_selector">Seçici</string>
     <string name="pref_screen_assistants">Asistanlar</string>
     <string name="pref_screen_shortcuts">Kısayollar</string>
     <string name="pref_footer_credit">WSTxda’nın SwitchAI uygulamasına dayanır · GPL-3.0 lisansı</string>
 
     <!--categories-->
 
-    <string name="pref_category_manager">Yönetim</string>
 
     <!--digital assistant header-->
 
@@ -90,18 +88,10 @@
 
     <!--selector-->
 
-    <string name="pref_selector">Asistan seçiciyi kullan</string>
     <string name="pref_selector_summary">Assistant’ı her açtığınızda bir asistan seçin. Kapalıyken <b>varsayılan asistanınız</b> doğrudan açılır.</string>
     <!--manager-->
-    <string name="pref_selector_manager_components">Bileşenleri yönet</string>
-    <string name="pref_selector_manager_components_summary">Seçicide hangi bileşenlerin görüntüleneceğini seçin</string>
 
-    <string name="pref_selector_manager_dynamic">Dinamik yönetim</string>
-    <string name="pref_selector_manager_dynamic_summary_off">Seçicide hangi asistanların görüntüleneceğini uygulamaların kullanılabilirliğine göre dinamik olarak yönetin</string>
-    <string name="pref_selector_manager_dynamic_summary_on">Seçicide yalnızca yüklü asistanlar gösterilir</string>
 
-    <string name="pref_selector_manager_manual">Asistanları yönet</string>
-    <string name="pref_selector_manager_manual_summary">Seçicide hangi asistanların görüntüleneceğini seçin</string>
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Açılırken titreşim</string>
@@ -136,29 +126,21 @@
     <!--search-->
     <string name="selector_search_hint">Asistanları ara</string>
     <string name="selector_search_empty">Asistan bulunamadı</string>
-    <string name="selector_empty">Gösterilecek asistan yok</string>
+    <string name="selector_empty">Burada henüz bir şey yok. Ayarlar, Asistanlar bölümünde bir asistan için Seçici\'yi açın.</string>
     <string name="selector_pin">%1$s sabitle</string>
     <string name="selector_unpin">%1$s sabitlemesini kaldır</string>
     <!--categories-->
-    <string name="selector_category_pin">Sabitlenenler</string>
     <string name="selector_category_all">Asistanlar</string>
-    <string name="selector_category_not_installed">Yüklü değil</string>
     <!--tips-->
     <string name="selector_tip_reorder">Sabitlenen asistanlarınızın yerini değiştirmek için bir tanesine dokunup basılı tutun, ardından tercih ettiğiniz konuma sürükleyin.</string>
     <string name="selector_tip_close">İpucunu kapat</string>
     <!--components-->
-    <string name="selector_component_title">Başlık</string>
-    <string name="selector_component_search_bar">Arama çubuğu</string>
-    <string name="selector_component_counter">Sayaç</string>
     <!--multi select list preference selection-->
 
-    <string name="error_min_selection">En az %1$d seçenek belirleyin</string>
-    <string name="error_max_selection">En fazla %1$d seçenek belirleyin</string>
 
     <!--app shortcut/tile-->
 
     <string name="assistant_label">Asistan</string>
-    <string name="assistant_label_open">Aç</string>
     <string name="assistant_label_select">Seç</string>
     <string name="assistant_label_selector">Seçici</string>
     <string name="assistant_label_long_selector">Seçiciyi aç</string>

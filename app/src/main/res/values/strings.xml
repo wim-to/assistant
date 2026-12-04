@@ -77,14 +77,12 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Appearance</string>
-    <string name="pref_screen_selector">Selector</string>
     <string name="pref_screen_assistants">Assistants</string>
     <string name="pref_screen_shortcuts">Shortcuts</string>
     <string name="pref_footer_credit">Based on SwitchAI by WSTxda · GPL-3.0 license</string>
 
     <!--categories-->
 
-    <string name="pref_category_manager">Manager</string>
 
     <!--digital assistant header-->
 
@@ -101,18 +99,10 @@
 
     <!--selector-->
 
-    <string name="pref_selector">Use assistant selector</string>
     <string name="pref_selector_summary">Choose an assistant each time you open Assistant. When off, your <b>default assistant</b> opens right away.</string>
     <!--manager-->
-    <string name="pref_selector_manager_components">Manage components</string>
-    <string name="pref_selector_manager_components_summary">Choose which components are displayed in the selector</string>
 
-    <string name="pref_selector_manager_dynamic">Dynamic management</string>
-    <string name="pref_selector_manager_dynamic_summary_off">Show only installed assistants in the selector</string>
-    <string name="pref_selector_manager_dynamic_summary_on">Only installed assistants are shown in the selector</string>
 
-    <string name="pref_selector_manager_manual">Manage assistants</string>
-    <string name="pref_selector_manager_manual_summary">Choose which assistants are displayed in the selector</string>
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Vibrate when opening</string>
@@ -147,29 +137,21 @@
     <!--search-->
     <string name="selector_search_hint">Search assistants</string>
     <string name="selector_search_empty">No assistants found</string>
-    <string name="selector_empty">No assistants to show</string>
+    <string name="selector_empty">Nothing here yet. Turn on Picker for an assistant in Settings, Assistants.</string>
     <string name="selector_pin">Pin %1$s</string>
     <string name="selector_unpin">Unpin %1$s</string>
     <!--categories-->
-    <string name="selector_category_pin">Pinned</string>
     <string name="selector_category_all">Assistants</string>
-    <string name="selector_category_not_installed">Not installed</string>
     <!--tips-->
     <string name="selector_tip_reorder">To rearrange your pinned assistants, tap and hold one, then drag it to the position you prefer.</string>
     <string name="selector_tip_close">Close tip</string>
     <!--components-->
-    <string name="selector_component_title">Title</string>
-    <string name="selector_component_search_bar">Search bar</string>
-    <string name="selector_component_counter">Counter</string>
     <!--multi select list preference selection-->
 
-    <string name="error_min_selection">Select at least %1$d options</string>
-    <string name="error_max_selection">Select a maximum of %1$d options</string>
 
     <!--app shortcut/tile-->
 
     <string name="assistant_label">Assistant</string>
-    <string name="assistant_label_open">Open</string>
     <string name="assistant_label_select">Select</string>
     <string name="assistant_label_selector">Selector</string>
     <string name="assistant_label_long_selector">Open selector</string>

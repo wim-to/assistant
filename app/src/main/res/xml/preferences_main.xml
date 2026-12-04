@@ -16,12 +16,6 @@
         android:title="@string/pref_screen_assistants"
         app:layout="@layout/preference_material_top" />
 
-    <Preference
-        android:icon="@drawable/ic_select"
-        android:key="nav_selector"
-        android:title="@string/pref_screen_selector"
-        app:layout="@layout/preference_material_middle" />
-
     <SwitchPreferenceCompat
         android:defaultValue="true"
         android:icon="@drawable/ic_vibration"

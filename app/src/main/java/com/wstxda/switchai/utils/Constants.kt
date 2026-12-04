@@ -14,10 +14,6 @@ object Constants {
 
     // Preferences keys: selector
 
-    const val SELECTOR_PREF_KEY = "assistant_selector"
-    const val SELECTOR_COMPONENTS_PREF_KEY = "selector_components"
-    const val SELECTOR_MANAGER_MANUAL_PREF_KEY = "selector_manager_manual"
-    const val SELECTOR_MANAGER_DYNAMIC_PREF_KEY = "selector_manager_dynamic"
 
     // Preferences keys: accessibility
 
@@ -35,7 +31,6 @@ object Constants {
 
     // Entries on the main screen; each one navigates to its sub-screen.
 
-    const val NAV_SELECTOR_PREF_KEY = "nav_selector"
     const val NAV_SHORTCUTS_PREF_KEY = "nav_shortcuts"
     const val NAV_APPEARANCE_PREF_KEY = "nav_appearance"
 
@@ -47,9 +42,6 @@ object Constants {
 
     // Assistant selector component values
 
-    const val SELECTOR_COMPONENT_SEARCH_BAR = "selector_search_bar"
-    const val SELECTOR_COMPONENT_SELECTOR_TITLE = "selector_title"
-    const val SELECTOR_COMPONENT_COUNTER = "selector_counter"
 
     // Assistant selector RecyclerView/Adapter configurations
 

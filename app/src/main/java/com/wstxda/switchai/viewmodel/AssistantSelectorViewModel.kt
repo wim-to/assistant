@@ -17,7 +17,6 @@ import com.wstxda.switchai.R
 import com.wstxda.switchai.data.AssistantItem
 import com.wstxda.switchai.logic.AssistantSearch
 import com.wstxda.switchai.logic.PackageChecker
-import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.AssistantsMap
@@ -47,17 +46,11 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
-    private val _isDynamicModeEnabled = MutableLiveData<Boolean>()
-    val isDynamicModeEnabled: LiveData<Boolean> = _isDynamicModeEnabled
-
     private val assistantStatePreferences by lazy {
         getApplication<Application>().getSharedPreferences(
             Constants.PREFS_NAME, Application.MODE_PRIVATE
         )
     }
-
-    private val preferenceHelper: PreferenceHelper =
-        PreferenceHelper(application.applicationContext)
 
     private val defaultSharedPreferences: SharedPreferences =
         PreferenceManager.getDefaultSharedPreferences(application.applicationContext)
@@ -69,20 +62,12 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
 
     private val packageChangeReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            if (isDynamicMode) {
-                loadAssistants()
-            }
+            loadAssistants()
         }
     }
 
-    private val isDynamicMode: Boolean
-        get() = defaultSharedPreferences.getBoolean(
-            Constants.SELECTOR_MANAGER_DYNAMIC_PREF_KEY, false
-        )
-
     init {
         defaultSharedPreferences.registerOnSharedPreferenceChangeListener(this)
-        _isDynamicModeEnabled.value = isDynamicMode
 
         val intentFilter = IntentFilter().apply {
             addAction(Intent.ACTION_PACKAGE_ADDED)
@@ -207,15 +192,8 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
     private fun getVisibleAssistantDetails(installedKeys: Set<String>): List<AssistantItem> {
         val context = getApplication<Application>().applicationContext
 
-        val keysToShow: Set<String> = if (isDynamicMode) {
-            installedKeys
-        } else {
-            val defaultVisibleAssistants =
-                context.resources.getStringArray(R.array.assistant_values).toSet()
-            preferenceHelper.getStringSet(
-                Constants.SELECTOR_MANAGER_MANUAL_PREF_KEY, defaultVisibleAssistants
-            )
-        }
+        // The picker shows only what has Picker turned on, on the Assistants screen.
+        val keysToShow = installedKeys.filter { it in pinnedAssistantKeys }.toSet()
 
         return AssistantsMap.assistantActivity.filterKeys { it in keysToShow }.map { (key, _) ->
             AssistantItem(
@@ -230,64 +208,15 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
         }
     }
 
+    /** The chosen assistants in their order, without section headers. */
     private fun buildCategorizedList(assistants: List<AssistantItem>): List<AssistantSelectorRecyclerView> {
-        val context = getApplication<Application>().applicationContext
-        val (installedAssistants, notInstalledAssistants) = assistants.partition { it.isInstalled }
-        val nameComparator =
-            compareBy(String.CASE_INSENSITIVE_ORDER) { it: AssistantItem -> it.name }
-                .thenBy(nullsFirst(String.CASE_INSENSITIVE_ORDER)) { it.mode }
-
-        return buildList {
-            val pinnedAssistants = installedAssistants.filter { it.isPinned }
-            val otherItems = installedAssistants.filterNot { it.isPinned }
-
-            val pinnedItems =
-                pinnedAssistantKeys.mapNotNull { key -> pinnedAssistants.find { it.key == key } }
-                    .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
-
-
-            if (pinnedItems.isNotEmpty()) {
-                add(
-                    AssistantSelectorRecyclerView.CategoryHeader(
-                        title = context.getString(R.string.selector_category_pin),
-                        count = pinnedItems.size
-                    )
-                )
-                addAll(pinnedItems)
-            }
-            if (otherItems.isNotEmpty()) {
-                add(
-                    AssistantSelectorRecyclerView.CategoryHeader(
-                        title = context.getString(R.string.selector_category_all),
-                        count = otherItems.size
-                    )
-                )
-                val sortedOthers = otherItems.sortedWith(nameComparator)
-                    .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
-                addAll(sortedOthers)
-            }
-            if (notInstalledAssistants.isNotEmpty()) {
-                add(
-                    AssistantSelectorRecyclerView.CategoryHeader(
-                        title = context.getString(R.string.selector_category_not_installed),
-                        count = notInstalledAssistants.size
-                    )
-                )
-                val sortedNotInstalled = notInstalledAssistants.sortedWith(nameComparator)
-                    .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
-                addAll(sortedNotInstalled)
-            }
-        }
+        val byKey = assistants.associateBy { it.key }
+        return pinnedAssistantKeys.mapNotNull { byKey[it] }
+            .map { AssistantSelectorRecyclerView.AssistantSelector(it) }
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
-        when (key) {
-            Constants.SELECTOR_MANAGER_MANUAL_PREF_KEY -> loadAssistants()
-            Constants.SELECTOR_MANAGER_DYNAMIC_PREF_KEY -> {
-                _isDynamicModeEnabled.value = isDynamicMode
-                loadAssistants()
-            }
-        }
+        if (key == Constants.CAT_PINNED_ASSISTANTS_KEY) loadAssistants()
     }
 
     override fun onCleared() {

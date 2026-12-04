@@ -66,14 +66,12 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Внешний вид</string>
-    <string name="pref_screen_selector">Выбор ассистента</string>
     <string name="pref_screen_assistants">Ассистенты</string>
     <string name="pref_screen_shortcuts">Ярлыки</string>
     <string name="pref_footer_credit">Основано на SwitchAI от WSTxda · Лицензия GPL-3.0</string>
 
     <!--categories-->
 
-    <string name="pref_category_manager">Управление</string>
 
     <!--digital assistant header-->
 
@@ -90,18 +88,10 @@
 
     <!--selector-->
 
-    <string name="pref_selector">Использовать выбор ассистента</string>
     <string name="pref_selector_summary">Выбирайте ассистента при каждом открытии Assistant. Если выключено, сразу открывается ваш <b>ассистент по умолчанию</b>.</string>
     <!--manager-->
-    <string name="pref_selector_manager_components">Управление компонентами</string>
-    <string name="pref_selector_manager_components_summary">Выберите, какие компоненты отображаются в меню выбора</string>
 
-    <string name="pref_selector_manager_dynamic">Динамическое управление</string>
-    <string name="pref_selector_manager_dynamic_summary_off">Динамически управляйте отображаемыми ассистентами в меню выбора в зависимости от наличия приложений</string>
-    <string name="pref_selector_manager_dynamic_summary_on">В меню выбора отображаются только установленные ассистенты</string>
 
-    <string name="pref_selector_manager_manual">Управление ассистентами</string>
-    <string name="pref_selector_manager_manual_summary">Выберите, какие ассистенты отображаются в меню выбора</string>
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Вибрация при открытии</string>
@@ -136,29 +126,21 @@
     <!--search-->
     <string name="selector_search_hint">Поиск ассистентов</string>
     <string name="selector_search_empty">Ассистенты не найдены</string>
-    <string name="selector_empty">Нет ассистентов для показа</string>
+    <string name="selector_empty">Здесь пока пусто. Включите «Выбор» для ассистента в Настройках, раздел Ассистенты.</string>
     <string name="selector_pin">Закрепить %1$s</string>
     <string name="selector_unpin">Открепить %1$s</string>
     <!--categories-->
-    <string name="selector_category_pin">Закреплённые</string>
     <string name="selector_category_all">Ассистенты</string>
-    <string name="selector_category_not_installed">Не установлены</string>
     <!--tips-->
     <string name="selector_tip_reorder">Чтобы изменить порядок закреплённых ассистентов, нажмите и удерживайте одного из них, затем перетащите на нужное место.</string>
     <string name="selector_tip_close">Закрыть подсказку</string>
     <!--components-->
-    <string name="selector_component_title">Заголовок</string>
-    <string name="selector_component_search_bar">Строка поиска</string>
-    <string name="selector_component_counter">Счётчик</string>
     <!--multi select list preference selection-->
 
-    <string name="error_min_selection">Выберите не менее %1$d вариантов</string>
-    <string name="error_max_selection">Выберите не более %1$d вариантов</string>
 
     <!--app shortcut/tile-->
 
     <string name="assistant_label">Ассистент</string>
-    <string name="assistant_label_open">Открыть</string>
     <string name="assistant_label_select">Выбрать</string>
     <string name="assistant_label_selector">Выбор</string>
     <string name="assistant_label_long_selector">Открыть выбор</string>
