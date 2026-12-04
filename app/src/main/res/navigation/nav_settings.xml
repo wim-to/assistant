@@ -15,10 +15,6 @@
             app:destination="@id/assistantsPreferencesFragment" />
 
         <action
-            android:id="@+id/settingsFragmentSelector"
-            app:destination="@id/selectorPreferencesFragment" />
-
-        <action
             android:id="@+id/settingsFragmentShortcuts"
             app:destination="@id/shortcutsPreferencesFragment" />
 
@@ -31,12 +27,6 @@
         android:id="@+id/assistantsPreferencesFragment"
         android:name="com.wstxda.switchai.fragment.preferences.AssistantsPreferencesFragment"
         android:label="@string/pref_screen_assistants"
-        tools:layout="@layout/activity_main" />
-
-    <fragment
-        android:id="@+id/selectorPreferencesFragment"
-        android:name="com.wstxda.switchai.fragment.preferences.SelectorPreferencesFragment"
-        android:label="@string/pref_screen_selector"
         tools:layout="@layout/activity_main" />
 
     <fragment

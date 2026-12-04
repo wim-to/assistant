@@ -66,14 +66,12 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Aparência</string>
-    <string name="pref_screen_selector">Seletor</string>
     <string name="pref_screen_assistants">Assistentes</string>
     <string name="pref_screen_shortcuts">Atalhos</string>
     <string name="pref_footer_credit">Baseado no SwitchAI de WSTxda · Licença GPL-3.0</string>
 
     <!--categories-->
 
-    <string name="pref_category_manager">Gerenciador</string>
 
     <!--digital assistant header-->
 
@@ -90,18 +88,10 @@
 
     <!--selector-->
 
-    <string name="pref_selector">Usar seletor de assistente</string>
     <string name="pref_selector_summary">Escolha um assistente sempre que abrir o Assistant. Quando desativado, seu <b>assistente padrão</b> abre direto.</string>
     <!--manager-->
-    <string name="pref_selector_manager_components">Gerenciar componentes</string>
-    <string name="pref_selector_manager_components_summary">Escolha quais componentes são exibidos no seletor</string>
 
-    <string name="pref_selector_manager_dynamic">Gerenciamento dinâmico</string>
-    <string name="pref_selector_manager_dynamic_summary_off">Gerencie dinamicamente quais assistentes aparecem no seletor com base na disponibilidade dos aplicativos</string>
-    <string name="pref_selector_manager_dynamic_summary_on">Apenas assistentes instalados são mostrados no seletor</string>
 
-    <string name="pref_selector_manager_manual">Gerenciar assistentes</string>
-    <string name="pref_selector_manager_manual_summary">Escolha quais assistentes serão exibidos no seletor</string>
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">Vibrar ao abrir</string>
@@ -136,29 +126,21 @@
     <!--search-->
     <string name="selector_search_hint">Pesquisar assistentes</string>
     <string name="selector_search_empty">Nenhum assistente encontrado</string>
-    <string name="selector_empty">Nenhum assistente para mostrar</string>
+    <string name="selector_empty">Nada aqui ainda. Ative Seletor para um assistente em Configurações, Assistentes.</string>
     <string name="selector_pin">Fixar %1$s</string>
     <string name="selector_unpin">Desafixar %1$s</string>
     <!--categories-->
-    <string name="selector_category_pin">Fixados</string>
     <string name="selector_category_all">Assistentes</string>
-    <string name="selector_category_not_installed">Não instalados</string>
     <!--tips-->
     <string name="selector_tip_reorder">Para reorganizar os seus assistentes fixados, toque e segure um deles e arraste-o para a posição que preferir.</string>
     <string name="selector_tip_close">Fechar dica</string>
     <!--components-->
-    <string name="selector_component_title">Título</string>
-    <string name="selector_component_search_bar">Barra de pesquisa</string>
-    <string name="selector_component_counter">Contador</string>
     <!--multi select list preference selection-->
 
-    <string name="error_min_selection">Selecione pelo menos %1$d opções</string>
-    <string name="error_max_selection">Selecione no máximo %1$d opções</string>
 
     <!--app shortcut/tile-->
 
     <string name="assistant_label">Assistente</string>
-    <string name="assistant_label_open">Abrir</string>
     <string name="assistant_label_select">Selecionar</string>
     <string name="assistant_label_selector">Seletor</string>
     <string name="assistant_label_long_selector">Abrir seletor</string>

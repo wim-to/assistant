@@ -66,14 +66,12 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">디자인</string>
-    <string name="pref_screen_selector">선택기</string>
     <string name="pref_screen_assistants">어시스턴트</string>
     <string name="pref_screen_shortcuts">바로가기</string>
     <string name="pref_footer_credit">WSTxda의 SwitchAI 기반 · GPL-3.0 라이선스</string>
 
     <!--categories-->
 
-    <string name="pref_category_manager">관리자</string>
 
     <!--digital assistant header-->
 
@@ -90,18 +88,10 @@
 
     <!--selector-->
 
-    <string name="pref_selector">어시스턴트 선택기 사용</string>
     <string name="pref_selector_summary">Assistant를 열 때마다 어시스턴트를 선택합니다. 끄면 <b>기본 어시스턴트</b>가 바로 열립니다.</string>
     <!--manager-->
-    <string name="pref_selector_manager_components">구성 요소 관리</string>
-    <string name="pref_selector_manager_components_summary">선택기에 표시할 구성 요소를 선택하세요</string>
 
-    <string name="pref_selector_manager_dynamic">동적 관리</string>
-    <string name="pref_selector_manager_dynamic_summary_off">앱 사용 가능 여부에 따라 선택기에 표시되는 어시스턴트를 동적으로 관리합니다</string>
-    <string name="pref_selector_manager_dynamic_summary_on">선택기에는 설치된 어시스턴트만 표시됩니다</string>
 
-    <string name="pref_selector_manager_manual">어시스턴트 관리</string>
-    <string name="pref_selector_manager_manual_summary">선택기에 표시될 어시스턴트를 선택하세요</string>
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">열 때 진동 피드백</string>
@@ -136,29 +126,21 @@
     <!--search-->
     <string name="selector_search_hint">어시스턴트 검색</string>
     <string name="selector_search_empty">어시스턴트를 찾을 수 없습니다</string>
-    <string name="selector_empty">표시할 어시스턴트가 없습니다</string>
+    <string name="selector_empty">아직 아무것도 없어요. 설정의 어시스턴트에서 선택기를 켜세요.</string>
     <string name="selector_pin">%1$s 고정</string>
     <string name="selector_unpin">%1$s 고정 해제</string>
     <!--categories-->
-    <string name="selector_category_pin">고정됨</string>
     <string name="selector_category_all">어시스턴트</string>
-    <string name="selector_category_not_installed">설치되지 않음</string>
     <!--tips-->
     <string name="selector_tip_reorder">고정된 어시스턴트를 길게 탭하여 원하는 위치로 드래그해 순서를 변경하세요.</string>
     <string name="selector_tip_close">팁 닫기</string>
     <!--components-->
-    <string name="selector_component_title">제목</string>
-    <string name="selector_component_search_bar">검색창</string>
-    <string name="selector_component_counter">카운터</string>
     <!--multi select list preference selection-->
 
-    <string name="error_min_selection">최소 %1$d 개의 옵션을 선택하세요</string>
-    <string name="error_max_selection">최대 %1$d 개의 옵션을 선택하세요</string>
 
     <!--app shortcut/tile-->
 
     <string name="assistant_label">어시스턴트</string>
-    <string name="assistant_label_open">열기</string>
     <string name="assistant_label_select">선택</string>
     <string name="assistant_label_selector">선택기</string>
     <string name="assistant_label_long_selector">선택기 열기</string>

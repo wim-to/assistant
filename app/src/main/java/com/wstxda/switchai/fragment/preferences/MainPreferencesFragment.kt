@@ -85,7 +85,6 @@ class MainPreferencesFragment : BasePreferenceFragment() {
     private fun setupNavigationPreferences() {
         val navActions = mapOf(
             NAV_ASSISTANTS_PREF_KEY to R.id.settingsFragmentAssistants,
-            Constants.NAV_SELECTOR_PREF_KEY to R.id.settingsFragmentSelector,
             Constants.NAV_SHORTCUTS_PREF_KEY to R.id.settingsFragmentShortcuts,
             Constants.NAV_APPEARANCE_PREF_KEY to R.id.settingsFragmentAppearance,
         )

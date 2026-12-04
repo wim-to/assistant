@@ -66,14 +66,12 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">المظهر</string>
-    <string name="pref_screen_selector">المُحدِّد</string>
     <string name="pref_screen_assistants">المساعدين</string>
     <string name="pref_screen_shortcuts">الاختصارات</string>
     <string name="pref_footer_credit">مبني على SwitchAI من WSTxda · ترخيص GPL-3.0</string>
 
     <!--categories-->
 
-    <string name="pref_category_manager">الإدارة</string>
 
     <!--digital assistant header-->
 
@@ -90,18 +88,10 @@
 
     <!--selector-->
 
-    <string name="pref_selector">استخدام مُحدِّد المساعد</string>
     <string name="pref_selector_summary">اختر مساعدًا في كل مرة تفتح فيها Assistant. عند إيقافه، يُفتح <b>المساعد الافتراضي</b> مباشرةً.</string>
     <!--manager-->
-    <string name="pref_selector_manager_components">إدارة المكونات</string>
-    <string name="pref_selector_manager_components_summary">اختر المكوّنات التي تظهر في المحدِّد</string>
 
-    <string name="pref_selector_manager_dynamic">الإدارة الديناميكية</string>
-    <string name="pref_selector_manager_dynamic_summary_off">إدارة المساعدين المعروضين في المحدِّد ديناميكيًا وفقًا لتوفّر التطبيقات</string>
-    <string name="pref_selector_manager_dynamic_summary_on">يتم عرض المساعدين المثبتين فقط في المحدِّد</string>
 
-    <string name="pref_selector_manager_manual">إدارة المساعدين</string>
-    <string name="pref_selector_manager_manual_summary">اختر المساعدين الذين يظهرون في المحدِّد</string>
     <!--accessibility-->
 
     <string name="pref_accessibility_vibration">اهتزاز عند الفتح</string>
@@ -136,29 +126,21 @@
     <!--search-->
     <string name="selector_search_hint">البحث في المساعدين</string>
     <string name="selector_search_empty">لم يتم العثور على مساعدين</string>
-    <string name="selector_empty">لا يوجد مساعدون للعرض</string>
+    <string name="selector_empty">لا شيء هنا بعد. فعّل المنتقي لمساعد من الإعدادات، المساعدون.</string>
     <string name="selector_pin">تثبيت %1$s</string>
     <string name="selector_unpin">إلغاء تثبيت %1$s</string>
     <!--categories-->
-    <string name="selector_category_pin">مثبت</string>
     <string name="selector_category_all">المساعدين</string>
-    <string name="selector_category_not_installed">غير مثبت</string>
     <!--tips-->
     <string name="selector_tip_reorder">لإعادة ترتيب مساعديك المثبتين، انقر مع الاستمرار فوق أحدهم، ثم اسحبه إلى الموضع الذي تفضله.</string>
     <string name="selector_tip_close">إغلاق النصيحة</string>
     <!--components-->
-    <string name="selector_component_title">العنوان</string>
-    <string name="selector_component_search_bar">شريط البحث</string>
-    <string name="selector_component_counter">العداد</string>
     <!--multi select list preference selection-->
 
-    <string name="error_min_selection">اختر %1$d على الأقل</string>
-    <string name="error_max_selection">اختر %1$d كحد أقصى</string>
 
     <!--app shortcut/tile-->
 
     <string name="assistant_label">المساعد</string>
-    <string name="assistant_label_open">افتح</string>
     <string name="assistant_label_select">اختر</string>
     <string name="assistant_label_selector">المحدد</string>
     <string name="assistant_label_long_selector">فتح المحدد</string>
