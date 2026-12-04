@@ -60,7 +60,7 @@
 
     <string name="app_settings">Instellingen van Assistant</string>
     <string name="pref_screen_appearance">Weergave</string>
-    <string name="pref_screen_selector">Kiezer</string>
+    <string name="pref_screen_selector">Kiezer en widget</string>
     <string name="pref_screen_shortcuts">Snelkoppelingen</string>
     <string name="pref_footer_credit">Gebaseerd op SwitchAI van WSTxda · GPL-3.0-licentie</string>
     <string name="pref_category_manager">Beheer</string>
@@ -127,7 +127,6 @@
     <string name="widget_open_assistant">%1$s openen</string>
     <string name="widget_add_assistants">Toevoegen</string>
     <string name="widget_instinct_subtitle">WhatsApp-chat</string>
-    <string name="widget_settings_title">Widget</string>
     <string name="widget_settings_main_button">Hoofdknop</string>
     <string name="widget_settings_on_main_button">Ronde knop op de hoofdknop</string>
     <string name="widget_settings_add">%1$s aan de widget toevoegen</string>

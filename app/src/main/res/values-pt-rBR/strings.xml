@@ -66,7 +66,7 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Aparência</string>
-    <string name="pref_screen_selector">Seletor</string>
+    <string name="pref_screen_selector">Seletor e widget</string>
     <string name="pref_screen_shortcuts">Atalhos</string>
     <string name="pref_footer_credit">Baseado no SwitchAI de WSTxda · Licença GPL-3.0</string>
 
@@ -187,7 +187,6 @@
     <string name="widget_open_assistant">Abrir %1$s</string>
     <string name="widget_add_assistants">Adicionar</string>
     <string name="widget_instinct_subtitle">Conversa no WhatsApp</string>
-    <string name="widget_settings_title">Widget</string>
     <string name="widget_settings_main_button">Botão principal</string>
     <string name="widget_settings_on_main_button">Botão redondo no botão principal</string>
     <string name="widget_settings_add">Adicionar %1$s ao widget</string>

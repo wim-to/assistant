@@ -575,14 +575,6 @@
             android:noHistory="true"
             android:theme="@style/AppTheme.Transparent" />
 
-        <!--widget settings-->
-
-        <activity
-            android:name=".activity.WidgetSettingsActivity"
-            android:exported="false"
-            android:label="@string/widget_settings_title"
-            android:theme="@style/AppTheme" />
-
         <!--widget configure activity-->
 
         <activity

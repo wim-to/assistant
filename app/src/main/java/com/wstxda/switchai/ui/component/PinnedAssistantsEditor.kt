@@ -1,83 +1,61 @@
-package com.wstxda.switchai.activity
+package com.wstxda.switchai.ui.component
 
-import android.appwidget.AppWidgetManager
-import android.content.Intent
-import android.os.Bundle
-import androidx.lifecycle.lifecycleScope
+import android.content.Context
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.appbar.MaterialToolbar
 import com.wstxda.switchai.R
 import com.wstxda.switchai.data.AssistantItem
 import com.wstxda.switchai.logic.PackageChecker
-import com.wstxda.switchai.ui.ThemeManager
 import com.wstxda.switchai.ui.adapter.AssistantSelectorAdapter
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.ui.utils.VibrationService.buttonVibration
 import com.wstxda.switchai.widget.utils.WidgetAssistants
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * The pinned assistants, as the widget shows them: the same ordered list as the picker's Pinned
- * section, with the default assistant first as the main button. Changes save at once.
- * It uses the picker's rows, with add and remove in place of pin. It also opens from the widget
- * itself (long-press, then Settings), as its configure activity.
+ * Edits the pinned assistants with the picker's rows: add and remove in place of pin, tap and
+ * hold to reorder. The default assistant comes first as the widget's main button, and its pinned
+ * modes are marked as round buttons on it. Changes save at once.
  */
-class WidgetSettingsActivity : BaseActivity() {
+class PinnedAssistantsEditor(private val context: Context) {
 
-    private lateinit var resources: AssistantResourcesManager
-    private lateinit var adapter: AssistantSelectorAdapter
+    private val resources = AssistantResourcesManager(context)
+    private val adapter = AssistantSelectorAdapter(
+        onAssistantClicked = ::toggle,
+        onPinClicked = { key ->
+            toggle(key)
+            context.buttonVibration()
+        },
+        onDismissTipClicked = {},
+        pinStyle = AssistantSelectorAdapter.PinStyle.WIDGET,
+    )
+    private val touchHelper = ItemTouchHelper(ReorderCallback())
+    private var attached: RecyclerView? = null
     private var defaultKey = ""
     private var chosen = listOf<String>()
     private var installed = listOf<String>()
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        ThemeManager.applyDynamicColor(this)
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_widget_settings)
-        setupToolbar(findViewById<MaterialToolbar>(R.id.toolbar))
-        title = getString(R.string.widget_settings_title)
-
-        // Opened as the widget's configure activity: report success so the widget stays.
-        val appWidgetId = intent?.getIntExtra(
-            AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID
-        ) ?: AppWidgetManager.INVALID_APPWIDGET_ID
-        if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
-            setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId))
-        }
-
-        resources = AssistantResourcesManager(this)
-        adapter = AssistantSelectorAdapter(
-            onAssistantClicked = ::toggle,
-            onPinClicked = { key ->
-                toggle(key)
-                buttonVibration()
-            },
-            onDismissTipClicked = {},
-            pinStyle = AssistantSelectorAdapter.PinStyle.WIDGET,
-        )
-        val list = findViewById<RecyclerView>(R.id.widget_assistants_list)
-        list.layoutManager = LinearLayoutManager(this)
+    fun attach(list: RecyclerView) {
+        if (attached === list) return
+        attached?.let { touchHelper.attachToRecyclerView(null) }
+        attached = list
+        list.layoutManager = LinearLayoutManager(list.context)
         list.adapter = adapter
-        ItemTouchHelper(ReorderCallback()).attachToRecyclerView(list)
-        load()
+        touchHelper.attachToRecyclerView(list)
     }
 
-    private fun load() {
-        val context = applicationContext
-        lifecycleScope.launch {
-            val (stored, apps) = withContext(Dispatchers.IO) {
-                WidgetAssistants.pinned(context) to PackageChecker(context).installedAssistants()
-            }
-            defaultKey = WidgetAssistants.defaultAssistant(context)
-            chosen = (if (defaultKey in stored) stored else listOf(defaultKey) + stored).distinct()
-            installed = apps.toList()
-            publish()
+    suspend fun load() {
+        val app = context.applicationContext
+        val (stored, apps) = withContext(Dispatchers.IO) {
+            WidgetAssistants.pinned(app) to PackageChecker(app).installedAssistants()
         }
+        defaultKey = WidgetAssistants.defaultAssistant(app)
+        chosen = (if (defaultKey in stored) stored else listOf(defaultKey) + stored).distinct()
+        installed = apps.toList()
+        publish()
     }
 
     private fun toggle(key: String) {
@@ -87,23 +65,23 @@ class WidgetSettingsActivity : BaseActivity() {
     }
 
     private fun save() {
-        WidgetAssistants.setPinned(this, chosen)
+        WidgetAssistants.setPinned(context, chosen)
         publish()
     }
 
     private fun publish() {
         val folded = WidgetAssistants.foldedModes(defaultKey, chosen).toSet()
-        fun item(key: String, onWidget: Boolean) = AssistantItem(
+        fun item(key: String, pinned: Boolean) = AssistantItem(
             key = key,
             name = resources.getAssistantName(key),
             mode = resources.getAssistantMode(key),
             iconRes = resources.getAssistantIcon(key),
             badgeRes = resources.getModeBadge(key),
-            isPinned = onWidget,
+            isPinned = pinned,
             isInstalled = true,
             note = when (key) {
-                defaultKey -> getString(R.string.widget_settings_main_button)
-                in folded -> getString(R.string.widget_settings_on_main_button)
+                defaultKey -> context.getString(R.string.widget_settings_main_button)
+                in folded -> context.getString(R.string.widget_settings_on_main_button)
                 else -> null
             },
             canPin = key != defaultKey,
@@ -114,14 +92,14 @@ class WidgetSettingsActivity : BaseActivity() {
         adapter.submitList(buildList {
             add(
                 AssistantSelectorRecyclerView.CategoryHeader(
-                    getString(R.string.selector_category_pin), chosen.size
+                    context.getString(R.string.selector_category_pin), chosen.size
                 )
             )
             chosen.forEach { add(AssistantSelectorRecyclerView.AssistantSelector(item(it, true))) }
             if (others.isNotEmpty()) {
                 add(
                     AssistantSelectorRecyclerView.CategoryHeader(
-                        getString(R.string.selector_category_all), others.size
+                        context.getString(R.string.selector_category_all), others.size
                     )
                 )
                 others.forEach { add(AssistantSelectorRecyclerView.AssistantSelector(item(it, false))) }
@@ -129,17 +107,16 @@ class WidgetSettingsActivity : BaseActivity() {
         })
     }
 
-    /** Tap and hold an assistant on the widget, then drag it, as with pins in the picker. */
     private inner class ReorderCallback :
         ItemTouchHelper.SimpleCallback(ItemTouchHelper.UP or ItemTouchHelper.DOWN, 0) {
 
-        private fun onWidget(position: Int) =
+        private fun isPinned(position: Int) =
             (adapter.currentList.getOrNull(position) as? AssistantSelectorRecyclerView.AssistantSelector)
                 ?.assistantItem?.isPinned == true
 
         override fun getDragDirs(
             recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder,
-        ) = if (onWidget(viewHolder.bindingAdapterPosition)) super.getDragDirs(recyclerView, viewHolder) else 0
+        ) = if (isPinned(viewHolder.bindingAdapterPosition)) super.getDragDirs(recyclerView, viewHolder) else 0
 
         override fun onMove(
             recyclerView: RecyclerView,
@@ -148,7 +125,7 @@ class WidgetSettingsActivity : BaseActivity() {
         ): Boolean {
             val from = viewHolder.bindingAdapterPosition
             val to = target.bindingAdapterPosition
-            if (from == RecyclerView.NO_POSITION || !onWidget(to)) return false
+            if (from == RecyclerView.NO_POSITION || !isPinned(to)) return false
             adapter.moveItem(from, to)
             return true
         }

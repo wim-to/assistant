@@ -1,7 +1,11 @@
 package com.wstxda.switchai.activity
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.navigation.fragment.NavHostFragment
+import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.ActivityMainBinding
 import com.wstxda.switchai.ui.ThemeManager
 
@@ -15,5 +19,21 @@ class MainActivity : BaseActivity() {
         ThemeManager.applyDynamicColor(this)
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+    }
+
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        if (savedInstanceState == null && intent?.getBooleanExtra(EXTRA_OPEN_SELECTOR, false) == true) {
+            val host = supportFragmentManager.findFragmentById(R.id.nav_host_container) as? NavHostFragment
+            host?.navController?.navigate(R.id.settingsFragmentSelector)
+        }
+    }
+
+    companion object {
+        private const val EXTRA_OPEN_SELECTOR = "open_selector"
+
+        /** Opens the app on the Selector and widget screen, as the widget's Settings does. */
+        fun selectorIntent(context: Context): Intent =
+            Intent(context, MainActivity::class.java).putExtra(EXTRA_OPEN_SELECTOR, true)
     }
 }

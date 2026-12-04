@@ -28,12 +28,6 @@
         android:title="@string/pref_screen_selector"
         app:layout="@layout/preference_material_top" />
 
-    <Preference
-        android:icon="@drawable/ic_widget"
-        android:key="nav_widget"
-        android:title="@string/widget_settings_title"
-        app:layout="@layout/preference_material_middle" />
-
     <SwitchPreferenceCompat
         android:defaultValue="true"
         android:icon="@drawable/ic_vibration"

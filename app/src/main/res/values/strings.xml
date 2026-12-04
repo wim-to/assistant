@@ -77,7 +77,7 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Appearance</string>
-    <string name="pref_screen_selector">Selector</string>
+    <string name="pref_screen_selector">Selector and widget</string>
     <string name="pref_screen_shortcuts">Shortcuts</string>
     <string name="pref_footer_credit">Based on SwitchAI by WSTxda · GPL-3.0 license</string>
 
@@ -198,7 +198,6 @@
 
     <string name="assistant_open_error">Failed to open assistant</string>
     <string name="assistant_application_not_found">App not found. Install it first.</string>
-    <string name="widget_settings_title">Widget</string>
     <string name="widget_settings_main_button">Main button</string>
     <string name="widget_settings_on_main_button">Round button on the main button</string>
     <string name="widget_settings_add">Add %1$s to the widget</string>

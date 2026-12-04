@@ -60,7 +60,7 @@
 
     <string name="app_settings">Assistant-Einstellungen</string>
     <string name="pref_screen_appearance">Darstellung</string>
-    <string name="pref_screen_selector">Auswahl</string>
+    <string name="pref_screen_selector">Auswahl und Widget</string>
     <string name="pref_screen_shortcuts">Verknüpfungen</string>
     <string name="pref_footer_credit">Basiert auf SwitchAI von WSTxda · Lizenz GPL-3.0</string>
     <string name="pref_category_manager">Verwaltung</string>
@@ -127,7 +127,6 @@
     <string name="widget_open_assistant">%1$s öffnen</string>
     <string name="widget_add_assistants">Hinzufügen</string>
     <string name="widget_instinct_subtitle">WhatsApp-Chat</string>
-    <string name="widget_settings_title">Widget</string>
     <string name="widget_settings_main_button">Hauptschaltfläche</string>
     <string name="widget_settings_on_main_button">Runde Schaltfläche auf der Hauptschaltfläche</string>
     <string name="widget_settings_add">%1$s zum Widget hinzufügen</string>

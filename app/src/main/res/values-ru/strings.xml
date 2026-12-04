@@ -66,7 +66,7 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Внешний вид</string>
-    <string name="pref_screen_selector">Выбор ассистента</string>
+    <string name="pref_screen_selector">Выбор ассистента и виджет</string>
     <string name="pref_screen_shortcuts">Ярлыки</string>
     <string name="pref_footer_credit">Основано на SwitchAI от WSTxda · Лицензия GPL-3.0</string>
 
@@ -187,7 +187,6 @@
     <string name="widget_open_assistant">Открыть %1$s</string>
     <string name="widget_add_assistants">Добавить</string>
     <string name="widget_instinct_subtitle">Чат в WhatsApp</string>
-    <string name="widget_settings_title">Виджет</string>
     <string name="widget_settings_main_button">Главная кнопка</string>
     <string name="widget_settings_on_main_button">Круглая кнопка на главной кнопке</string>
     <string name="widget_settings_add">Добавить %1$s на виджет</string>

@@ -13,7 +13,6 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.google.android.material.transition.MaterialSharedAxis
 import com.wstxda.switchai.R
-import com.wstxda.switchai.activity.WidgetSettingsActivity
 import com.wstxda.switchai.fragment.BasePreferenceFragment
 import com.wstxda.switchai.preference.DigitalAssistantPreference
 import com.wstxda.switchai.ui.component.DigitalAssistantSetupDialog
@@ -96,11 +95,6 @@ class MainPreferencesFragment : BasePreferenceFragment() {
             Constants.NAV_APPEARANCE_PREF_KEY to R.id.settingsFragmentAppearance,
         )
 
-        findPreference<Preference>(NAV_WIDGET_PREF_KEY)?.setOnPreferenceClickListener {
-            startActivity(Intent(requireContext(), WidgetSettingsActivity::class.java))
-            true
-        }
-
         navActions.forEach { (key, actionId) ->
             findPreference<Preference>(key)?.setOnPreferenceClickListener {
                 val navController = findNavController()
@@ -151,6 +145,5 @@ class MainPreferencesFragment : BasePreferenceFragment() {
     }
 
     private companion object {
-        const val NAV_WIDGET_PREF_KEY = "nav_widget"
     }
 }
