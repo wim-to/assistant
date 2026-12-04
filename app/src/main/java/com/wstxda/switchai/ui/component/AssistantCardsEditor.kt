@@ -19,7 +19,6 @@ import com.wstxda.switchai.logic.AssistantGroups
 import com.wstxda.switchai.logic.PackageChecker
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.ui.utils.VibrationService.buttonVibration
-import com.wstxda.switchai.ui.utils.showModeBadge
 import com.wstxda.switchai.widget.utils.WidgetAssistants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -38,7 +37,6 @@ class AssistantCardsEditor(private val context: Context) {
         val key: String,
         val title: String,
         val iconRes: Int,
-        val badgeRes: Int?,
         val onWidget: Boolean,
         val inPicker: Boolean,
         val isMain: Boolean,
@@ -112,7 +110,6 @@ class AssistantCardsEditor(private val context: Context) {
                         key = key,
                         title = resources.getAssistantMode(key) ?: resources.getAssistantName(key),
                         iconRes = resources.getAssistantIcon(key),
-                        badgeRes = resources.getModeBadge(key),
                         onWidget = key == defaultKey || key in onWidget,
                         inPicker = key in pinned,
                         isMain = key == defaultKey,
@@ -171,7 +168,6 @@ class AssistantCardsEditor(private val context: Context) {
             )
             row.rowName.text = item.title
             row.rowIcon.setImageResource(if (item.iconRes != 0) item.iconRes else R.drawable.ic_assistant)
-            row.rowBadge.showModeBadge(item.badgeRes)
 
             row.rowWidgetChip.text = context.getString(
                 if (item.isMain) R.string.widget_settings_main_button else R.string.assistants_chip_widget

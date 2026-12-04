@@ -105,6 +105,7 @@
     <string name="widget_assistants_title">Assistenti</string>
     <string name="widget_default_assistant">Assistente predefinito</string>
     <string name="widget_all_assistants">Tutti gli assistenti</string>
+    <string name="widget_more_label">Tutti</string>
     <string name="widget_open_assistant">Apri %1$s</string>
     <string name="widget_add_assistants">Aggiungi</string>
     <string name="widget_instinct_subtitle">Chat WhatsApp</string>

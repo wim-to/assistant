@@ -171,6 +171,7 @@
     <string name="widget_assistants_title">Assistants</string>
     <string name="widget_default_assistant">Default assistant</string>
     <string name="widget_all_assistants">All assistants</string>
+    <string name="widget_more_label">All</string>
     <string name="widget_open_assistant">Open %1$s</string>
     <string name="widget_add_assistants">Add</string>
     <string name="widget_instinct_subtitle">WhatsApp chat</string>

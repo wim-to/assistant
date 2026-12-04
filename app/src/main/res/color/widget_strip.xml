@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pinned assistants' strip: secondary container, half see-through over the widget surface,
+     so it sits between the two in light and dark, with dynamic colour too. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.55" android:color="@color/widget_secondary_container" />
+</selector>

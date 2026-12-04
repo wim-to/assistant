@@ -165,6 +165,7 @@
     <string name="widget_assistants_title">Асистенти</string>
     <string name="widget_default_assistant">Асистент за замовчуванням</string>
     <string name="widget_all_assistants">Усі асистенти</string>
+    <string name="widget_more_label">Усі</string>
     <string name="widget_open_assistant">Відкрити %1$s</string>
     <string name="widget_add_assistants">Додати</string>
     <string name="widget_instinct_subtitle">Чат у WhatsApp</string>

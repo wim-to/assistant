@@ -202,6 +202,7 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                 mode = assistantResourcesManager.getAssistantMode(key),
                 iconRes = assistantResourcesManager.getAssistantIcon(key),
                 badgeRes = assistantResourcesManager.getModeBadge(key),
+                note = assistantResourcesManager.getAssistantNote(key),
                 isInstalled = key in installedKeys,
                 isPinned = key in pinnedAssistantKeys
             )
