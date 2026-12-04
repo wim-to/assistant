@@ -5,25 +5,25 @@ import androidx.preference.ListPreference
 import com.wstxda.switchai.R
 import com.wstxda.switchai.fragment.BasePreferenceFragment
 import com.wstxda.switchai.preference.PinnedAssistantsPreference
-import com.wstxda.switchai.ui.component.PinnedAssistantsEditor
+import com.wstxda.switchai.ui.component.AssistantCardsEditor
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.widget.utils.AssistantWidgetUpdater
 import kotlinx.coroutines.launch
 
 /**
- * The default assistant and the pinned assistants, shared by the picker's Pinned section and the widget. The widget's
- * Settings (long-press) opens this screen too.
+ * The default assistant, then a card per installed app where each entry can be shown on the
+ * widget and pinned in the picker. The widget's Settings (long-press) opens this screen too.
  */
 class AssistantsPreferencesFragment : BasePreferenceFragment() {
 
-    private val pinnedEditor by lazy { PinnedAssistantsEditor(requireContext()) }
+    private val cardsEditor by lazy { AssistantCardsEditor(requireContext()) }
 
     override val preferencesResId: Int get() = R.xml.preferences_assistants
 
     override fun setupViews() {
         findPreference<PinnedAssistantsPreference>(PINNED_LIST_PREF_KEY)?.onBindList =
-            pinnedEditor::attach
+            cardsEditor::attach
     }
 
     override fun setupListeners() {
@@ -33,8 +33,8 @@ class AssistantsPreferencesFragment : BasePreferenceFragment() {
         defaultPreference.setOnPreferenceChangeListener { preference, newValue ->
             resources.updatePreferenceIcon(preference as ListPreference, newValue.toString())
             AssistantWidgetUpdater.updateAllWidgets(requireContext())
-            // The new default moves to the top of the list, as the widget's main button.
-            viewLifecycleOwner.lifecycleScope.launch { pinnedEditor.load() }
+            // The new default becomes the widget's main button.
+            viewLifecycleOwner.lifecycleScope.launch { cardsEditor.load() }
             true
         }
         resources.updatePreferenceIcon(defaultPreference, defaultPreference.value)
@@ -43,7 +43,7 @@ class AssistantsPreferencesFragment : BasePreferenceFragment() {
     override fun onResume() {
         super.onResume()
         // Reload on return: the default assistant or the installed apps may have changed.
-        viewLifecycleOwner.lifecycleScope.launch { pinnedEditor.load() }
+        viewLifecycleOwner.lifecycleScope.launch { cardsEditor.load() }
     }
 
     private companion object {

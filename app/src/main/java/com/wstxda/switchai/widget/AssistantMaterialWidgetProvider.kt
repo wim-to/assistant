@@ -158,10 +158,10 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         }
     }
 
-    /** Modes of the main assistant placed right next to it in the widget's settings. */
+    /** Modes of the main assistant chosen for the widget, shown on its main button. */
     private fun foldedModes(
         context: Context, default: String, resources: AssistantResourcesManager,
-    ): List<String> = WidgetAssistants.foldedModes(default, WidgetAssistants.pinned(context))
+    ): List<String> = WidgetAssistants.foldedModes(default, WidgetAssistants.onWidget(context))
         .filter { resources.getModeBadge(it) != null }
 
     private fun setupModeButtons(

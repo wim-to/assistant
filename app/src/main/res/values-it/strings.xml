@@ -127,11 +127,15 @@
     <string name="widget_add_assistants">Aggiungi</string>
     <string name="widget_instinct_subtitle">Chat WhatsApp</string>
     <string name="widget_settings_main_button">Pulsante principale</string>
-    <string name="widget_settings_on_main_button">Pulsante rotondo sul pulsante principale</string>
     <string name="widget_settings_add">Aggiungi %1$s al widget</string>
     <string name="widget_settings_remove">Rimuovi %1$s dal widget</string>
     <string name="clauder_new_note">Clauder · Nuova nota</string>
     <string name="clauder_sessions">Clauder · Sessioni</string>
     <string name="mode_new_note">Nuova nota</string>
     <string name="mode_sessions">Sessioni</string>
+    <string name="assistants_chip_widget">Widget</string>
+    <string name="assistants_chip_picker">Selettore</string>
+    <string name="assistants_move">Sposta %1$s</string>
+    <string name="assistants_show_on_widget">Mostra %1$s nel widget</string>
+    <string name="assistants_pin_in_picker">Fissa %1$s nel selettore</string>
 </resources>

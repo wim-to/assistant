@@ -161,12 +161,14 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
 
     /**
      * Puts each mode on its app's row as a round button, such as New chat on Claude's row,
-     * wherever the app is listed. A mode whose app isn't listed keeps a row of its own.
+     * wherever the app is listed. A mode whose app isn't listed keeps a row of its own, and so
+     * does a pinned mode of an app that isn't pinned, so it shows in the Pinned section.
      */
     private fun foldModes(items: List<AssistantItem>): List<AssistantItem> {
         val byKey = items.associateBy { it.key }
         fun appOf(item: AssistantItem) = AssistantsMap.assistantMode[item.key]?.first
             ?.takeIf { app -> byKey[app]?.isInstalled == item.isInstalled }
+            ?.takeUnless { app -> item.isPinned && byKey[app]?.isPinned != true }
         val modesByApp = items.filter { appOf(it) != null && it.badgeRes != null }
             .groupBy { appOf(it)!! }
         val folded = modesByApp.values.flatten().map { it.key }.toSet()

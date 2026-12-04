@@ -187,11 +187,15 @@
     <string name="widget_add_assistants">Ekle</string>
     <string name="widget_instinct_subtitle">WhatsApp sohbeti</string>
     <string name="widget_settings_main_button">Ana düğme</string>
-    <string name="widget_settings_on_main_button">Ana düğmedeki yuvarlak düğme</string>
     <string name="widget_settings_add">%1$s öğesini widget\'a ekle</string>
     <string name="widget_settings_remove">%1$s öğesini widget\'tan kaldır</string>
     <string name="clauder_new_note">Clauder · Yeni not</string>
     <string name="clauder_sessions">Clauder · Oturumlar</string>
     <string name="mode_new_note">Yeni not</string>
     <string name="mode_sessions">Oturumlar</string>
+    <string name="assistants_chip_widget">Widget</string>
+    <string name="assistants_chip_picker">Seçici</string>
+    <string name="assistants_move">%1$s öğesini taşı</string>
+    <string name="assistants_show_on_widget">%1$s öğesini widget\'ta göster</string>
+    <string name="assistants_pin_in_picker">%1$s öğesini seçicide sabitle</string>
 </resources>
