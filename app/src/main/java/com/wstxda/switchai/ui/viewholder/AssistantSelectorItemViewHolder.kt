@@ -30,7 +30,8 @@ class AssistantSelectorItemViewHolder(
         binding.assistantMode.text = subtitle
         binding.assistantMode.isVisible = subtitle.isNotEmpty()
 
-        val showPin = item.isInstalled && item.canPin
+        val showPin = item.isInstalled && item.canPin &&
+            pinStyle != AssistantSelectorAdapter.PinStyle.NONE
         binding.pinButton.visibility = if (showPin) View.VISIBLE else View.GONE
 
         binding.assistantIcon.setImageResource(
