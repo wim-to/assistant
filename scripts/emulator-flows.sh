@@ -153,7 +153,7 @@ sleep 1
 # The settings open, and so does the list of assistants behind "Default assistant".
 FLOW=settings
 open_settings
-check_text opens "Appearance" 30
+check_text opens "Assistant settings" 30
 tap "Assistants"
 check_tap open-list "Default assistant"
 check_text list-shows "Select assistant" 10
@@ -165,15 +165,15 @@ sleep 1
 # ------------------------------------------------------------------ rotation
 FLOW=rotation
 rotate 1
-check_text landscape "Appearance" 10
+check_text landscape "Assistant settings" 10
 rotate 0
-check_text portrait "Appearance" 10
+check_text portrait "Assistant settings" 10
 
 # ------------------------------------------------------------------ dark theme
 FLOW=dark
 adb shell cmd uimode night yes
 sleep 3
-check_text opens "Appearance" 10
+check_text opens "Assistant settings" 10
 adb shell cmd uimode night no
 sleep 2
 
@@ -181,7 +181,7 @@ sleep 2
 FLOW=large-text
 adb shell settings put system font_scale 2.0
 open_settings
-check_text opens "Appearance" 20
+check_text opens "Assistant settings" 20
 adb shell settings put system font_scale 1.0
 
 # ------------------------------------------------------------------ tour
