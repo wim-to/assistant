@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Tonal strip that holds the pinned assistants on the one-row and 2x2 widgets. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/widget_strip" />
-    <corners android:radius="100dp" />
-</shape>
