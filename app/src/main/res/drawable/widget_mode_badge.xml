@@ -1,7 +1,0 @@
-<!-- Mode badge on an assistant icon: primary dot with a ring in the widget's background colour. -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="@color/widget_primary" />
-    <stroke
-        android:width="2dp"
-        android:color="@color/widget_surface" />
-</shape>

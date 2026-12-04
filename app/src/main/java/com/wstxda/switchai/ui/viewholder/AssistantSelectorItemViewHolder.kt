@@ -2,17 +2,16 @@ package com.wstxda.switchai.ui.viewholder
 
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.ImageButton
 import androidx.appcompat.widget.TooltipCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.button.MaterialButton
 import com.wstxda.switchai.R
 import com.wstxda.switchai.data.AssistantItem
 import com.wstxda.switchai.databinding.ListItemAssistantListViewBinding
 import com.wstxda.switchai.ui.adapter.AssistantSelectorAdapter
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
 import com.wstxda.switchai.ui.utils.VibrationService.buttonVibration
-import com.wstxda.switchai.ui.utils.showModeBadge
 
 class AssistantSelectorItemViewHolder(
     private val binding: ListItemAssistantListViewBinding,
@@ -37,7 +36,6 @@ class AssistantSelectorItemViewHolder(
         binding.assistantIcon.setImageResource(
             if (item.iconRes != 0) item.iconRes else R.drawable.ic_assistant
         )
-        binding.assistantBadge.showModeBadge(item.badgeRes)
 
         val isWidget = pinStyle == AssistantSelectorAdapter.PinStyle.WIDGET
         binding.pinButton.setIconResource(
@@ -85,8 +83,8 @@ class AssistantSelectorItemViewHolder(
         item.modes.forEach { mode ->
             val button = inflater.inflate(
                 R.layout.item_assistant_mode_button, container, false
-            ) as MaterialButton
-            mode.badgeRes?.let { button.setIconResource(it) }
+            ) as ImageButton
+            mode.badgeRes?.let { button.setImageResource(it) }
             val fullName = listOfNotNull(mode.name, mode.mode).joinToString(" · ")
             button.contentDescription =
                 itemView.context.getString(R.string.widget_open_assistant, fullName)

@@ -119,7 +119,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         )
 
         SLOT_IDS.take(layout.slots).forEachIndexed { index, slot ->
-            val (slotId, iconId, labelId) = slot
+            val (slotId, iconId, labelId, subtitleId) = slot
             val key = shortcuts.getOrNull(index)
             when {
                 index >= slotCount -> views.setViewVisibility(slotId, View.GONE)
@@ -128,12 +128,9 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                     val name = resources.getAssistantFullName(key)
                     views.setViewVisibility(slotId, View.VISIBLE)
                     views.setImageViewResource(iconId, resources.getAssistantIcon(key))
-                    setBadge(views, slot.badgeId, resources.getModeBadge(key))
-                    // The logo already says which app, so a mode entry is labelled by its mode.
-                    views.setTextViewText(
-                        labelId,
-                        resources.getAssistantMode(key) ?: resources.getAssistantName(key),
-                    )
+                    // The app's name, and in small type under it the mode or where it opens.
+                    views.setTextViewText(labelId, resources.getAssistantName(key))
+                    setSubtitle(views, subtitleId, resources.getAssistantSubtitle(key))
                     views.setContentDescription(
                         slotId, context.getString(R.string.widget_open_assistant, name)
                     )
@@ -147,7 +144,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                     val label = context.getString(R.string.widget_add_assistants)
                     views.setViewVisibility(slotId, View.VISIBLE)
                     views.setImageViewResource(iconId, R.drawable.ic_add)
-                    setBadge(views, slot.badgeId, null)
+                    setSubtitle(views, subtitleId, null)
                     views.setTextViewText(labelId, label)
                     views.setContentDescription(slotId, label)
                     views.setOnClickPendingIntent(slotId, pickerPendingIntent(context, appWidgetId))
@@ -172,26 +169,45 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         resources: AssistantResourcesManager,
         modes: List<String>,
     ) {
-        // The row and square buttons end in text; with round buttons the end padding shrinks.
-        if (layout != Layout.GRID) {
-            val endPadding = if (modes.isEmpty()) 18 else 8
+        // With modes the main button becomes a split button: the assistant, then a segment per
+        // mode, each shaped to sit against the next.
+        val shapes = layout.shape
+        views.setInt(
+            R.id.button_assistant, "setBackgroundResource",
+            if (modes.isEmpty()) shapes.whole else shapes.first,
+        )
+        if (shapes == Shape.PILL) {
+            val endPadding = if (modes.isEmpty()) 18 else 14
             views.setViewPadding(R.id.button_assistant, dp(context, 14), 0, dp(context, endPadding), 0)
         }
-        MODE_BUTTONS.forEachIndexed { index, buttonId ->
+        views.setViewVisibility(R.id.mode_bar, if (modes.isEmpty()) View.GONE else View.VISIBLE)
+        MODE_BUTTONS.forEachIndexed { index, button ->
             val mode = modes.getOrNull(index)
-            val badge = mode?.let { resources.getModeBadge(it) }
-            if (mode == null || badge == null) {
-                views.setViewVisibility(buttonId, View.GONE)
+            val glyph = mode?.let { resources.getModeBadge(it) }
+            if (mode == null || glyph == null) {
+                views.setViewVisibility(button.id, View.GONE)
                 return@forEachIndexed
             }
-            views.setViewVisibility(buttonId, View.VISIBLE)
-            views.setImageViewResource(buttonId, badge)
+            val isLast = index == modes.lastIndex
+            views.setViewVisibility(button.id, View.VISIBLE)
+            views.setInt(
+                button.id, "setBackgroundResource",
+                when {
+                    modes.size == 1 -> shapes.only
+                    isLast -> shapes.last
+                    else -> shapes.middle
+                },
+            )
+            views.setImageViewResource(button.iconId, glyph)
+            // The 4x2 segment has room to name a lone mode; two share the width with glyphs only.
+            views.setTextViewText(button.labelId, resources.getAssistantMode(mode).orEmpty())
+            views.setViewVisibility(button.labelId, if (modes.size == 1) View.VISIBLE else View.GONE)
             views.setContentDescription(
-                buttonId,
+                button.id,
                 context.getString(R.string.widget_open_assistant, resources.getAssistantFullName(mode)),
             )
             views.setOnClickPendingIntent(
-                buttonId, openPendingIntent(context, appWidgetId, SLOT_MODE + index, mode)
+                button.id, openPendingIntent(context, appWidgetId, SLOT_MODE + index, mode)
             )
         }
     }
@@ -199,13 +215,10 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
     private fun dp(context: Context, value: Int) =
         (value * context.resources.displayMetrics.density).toInt()
 
-    private fun setBadge(views: RemoteViews, badgeId: Int, badgeRes: Int?) {
-        if (badgeRes == null) {
-            views.setViewVisibility(badgeId, View.GONE)
-        } else {
-            views.setImageViewResource(badgeId, badgeRes)
-            views.setViewVisibility(badgeId, View.VISIBLE)
-        }
+    private fun setSubtitle(views: RemoteViews, subtitleId: Int, text: String?) {
+        // Invisible rather than gone, so names stay level across a row of the grid.
+        views.setTextViewText(subtitleId, text.orEmpty())
+        views.setViewVisibility(subtitleId, if (text == null) View.INVISIBLE else View.VISIBLE)
     }
 
     private fun setupList(
@@ -269,14 +282,15 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val slots: Int,
         val minWidth: Float,
         val minHeight: Float,
+        val shape: Shape,
         val showSlots: Boolean = true,
     ) {
-        SINGLE(R.layout.widget_assistants_square, 0, 0f, 0f, showSlots = false),
-        SQUARE(R.layout.widget_assistants_square, 2, 110f, 110f),
-        ROW_SHORT(R.layout.widget_assistants_row_short, 3, 180f, 50f),
-        ROW(R.layout.widget_assistants_row, 3, 180f, 88f),
-        GRID(R.layout.widget_assistants_grid, 5, 250f, 110f),
-        LIST(R.layout.widget_assistants_list, 0, 250f, 280f);
+        SINGLE(R.layout.widget_assistants_square, 0, 0f, 0f, Shape.BLOCK, showSlots = false),
+        SQUARE(R.layout.widget_assistants_square, 2, 110f, 110f, Shape.BLOCK),
+        ROW_SHORT(R.layout.widget_assistants_row_short, 3, 180f, 50f, Shape.PILL),
+        ROW(R.layout.widget_assistants_row, 3, 180f, 88f, Shape.PILL),
+        GRID(R.layout.widget_assistants_grid, 5, 250f, 110f, Shape.HERO),
+        LIST(R.layout.widget_assistants_list, 0, 250f, 280f, Shape.HERO);
 
         companion object {
             /** Before Android 12 the provider has to choose; use the portrait size. */
@@ -289,12 +303,38 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         }
     }
 
+    /**
+     * Backgrounds of the split main button: [whole] without modes; with modes, [first] for the
+     * assistant, then [middle] or [last] per mode, or [only] for a single mode.
+     */
+    private enum class Shape(
+        val whole: Int, val first: Int, val middle: Int, val last: Int, val only: Int,
+    ) {
+        PILL(
+            R.drawable.widget_assistants_pill, R.drawable.widget_split_pill_start,
+            R.drawable.widget_split_middle, R.drawable.widget_split_pill_end,
+            R.drawable.widget_split_pill_end,
+        ),
+        BLOCK(
+            R.drawable.widget_assistants_hero, R.drawable.widget_split_block_start,
+            R.drawable.widget_split_middle, R.drawable.widget_split_block_end,
+            R.drawable.widget_split_block_end,
+        ),
+        HERO(
+            R.drawable.widget_assistants_hero, R.drawable.widget_split_hero_top,
+            R.drawable.widget_split_hero_bottom_start, R.drawable.widget_split_hero_bottom_end,
+            R.drawable.widget_split_hero_bottom,
+        ),
+    }
+
     private data class Slot(
         val id: Int,
         val iconId: Int,
         val labelId: Int,
-        val badgeId: Int,
+        val subtitleId: Int,
     )
+
+    private data class ModeButton(val id: Int, val iconId: Int, val labelId: Int)
 
     private companion object {
         const val SLOT_DEFAULT = 90
@@ -302,14 +342,17 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         const val SLOT_LIST = 93
         const val SLOT_MODE = 94
 
-        val MODE_BUTTONS = listOf(R.id.button_mode, R.id.button_mode_2)
+        val MODE_BUTTONS = listOf(
+            ModeButton(R.id.button_mode, R.id.button_mode_icon, R.id.button_mode_label),
+            ModeButton(R.id.button_mode_2, R.id.button_mode_2_icon, R.id.button_mode_2_label),
+        )
 
         val SLOT_IDS = listOf(
-            Slot(R.id.slot_1, R.id.slot_1_icon, R.id.slot_1_label, R.id.slot_1_badge),
-            Slot(R.id.slot_2, R.id.slot_2_icon, R.id.slot_2_label, R.id.slot_2_badge),
-            Slot(R.id.slot_3, R.id.slot_3_icon, R.id.slot_3_label, R.id.slot_3_badge),
-            Slot(R.id.slot_4, R.id.slot_4_icon, R.id.slot_4_label, R.id.slot_4_badge),
-            Slot(R.id.slot_5, R.id.slot_5_icon, R.id.slot_5_label, R.id.slot_5_badge),
+            Slot(R.id.slot_1, R.id.slot_1_icon, R.id.slot_1_label, R.id.slot_1_subtitle),
+            Slot(R.id.slot_2, R.id.slot_2_icon, R.id.slot_2_label, R.id.slot_2_subtitle),
+            Slot(R.id.slot_3, R.id.slot_3_icon, R.id.slot_3_label, R.id.slot_3_subtitle),
+            Slot(R.id.slot_4, R.id.slot_4_icon, R.id.slot_4_label, R.id.slot_4_subtitle),
+            Slot(R.id.slot_5, R.id.slot_5_icon, R.id.slot_5_label, R.id.slot_5_subtitle),
         )
     }
 }

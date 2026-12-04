@@ -43,9 +43,17 @@ class AssistantResourcesManager(private val context: Context) {
     fun getAssistantMode(assistantValue: String?): String? =
         AssistantsMap.assistantMode[assistantValue]?.let { (_, modeRes) -> context.getString(modeRes) }
 
-    /** Small symbol on an entry's icon: the mode it opens, or the app it runs in; null for none. */
+    /** A short line about where an entry opens, for apps that run elsewhere; null for most. */
+    fun getAssistantNote(assistantValue: String?): String? =
+        if (assistantValue == INSTINCT) context.getString(R.string.widget_instinct_subtitle) else null
+
+    /** The small line under an entry's name: the mode it opens, or where it opens. */
+    fun getAssistantSubtitle(assistantValue: String?): String? =
+        getAssistantMode(assistantValue) ?: getAssistantNote(assistantValue)
+
+    /** Symbol for a mode, used on the round mode buttons; null when the entry is not a mode. */
     fun getModeBadge(assistantValue: String?): Int? {
-        if (assistantValue == "instinct_assistant") return R.drawable.ic_mode_whatsapp
+        if (assistantValue == INSTINCT) return R.drawable.ic_mode_whatsapp
         return when (AssistantsMap.assistantMode[assistantValue]?.second) {
             R.string.mode_new_chat -> R.drawable.ic_mode_new_chat
             R.string.mode_images -> R.drawable.ic_mode_images
@@ -78,5 +86,9 @@ class AssistantResourcesManager(private val context: Context) {
         it.replaceFirstChar { char ->
             if (char.isLowerCase()) char.titlecase(Locale.getDefault()) else char.toString()
         }
+    }
+
+    private companion object {
+        const val INSTINCT = "instinct_assistant"
     }
 }

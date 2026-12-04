@@ -165,6 +165,7 @@
     <string name="widget_assistants_title">المساعدون</string>
     <string name="widget_default_assistant">المساعد الافتراضي</string>
     <string name="widget_all_assistants">كل المساعدين</string>
+    <string name="widget_more_label">الكل</string>
     <string name="widget_open_assistant">فتح %1$s</string>
     <string name="widget_add_assistants">إضافة</string>
     <string name="widget_instinct_subtitle">محادثة واتساب</string>
