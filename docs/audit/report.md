@@ -27,7 +27,15 @@ Details of each finding (what happens, how it is reached, evidence) are in `docs
 
 # Visual pass
 
-Not done yet.
+23 emulator screenshots on `main`: the picker, the Assistants screen, the default-assistant dialog, the widget previews. No Medium finding in the app.
+
+| id | what | severity | status |
+| --- | --- | --- | --- |
+| AV-0 | The emulator flows were out of date since the app's icon opens the picker (#33): six steps failed looking for "Selector" and the settings screens were never captured. The flows now open the settings on their own. | Medium (tests) | FIXED |
+| AS-1 | The large "Assistants" title starts 24 dp in, the cards 16 dp. | Low | OPEN |
+| AS-2 | "Select assistant" dialog: the first row touches the line under the title. | Low | OPEN |
+
+Not judged in this pass: Settings, Shortcuts and Appearance (not captured before the flow fix).
 
 # Verified sound
 
