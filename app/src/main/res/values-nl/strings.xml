@@ -60,7 +60,8 @@
 
     <string name="app_settings">Instellingen van Assistant</string>
     <string name="pref_screen_appearance">Weergave</string>
-    <string name="pref_screen_selector">Kiezer en widget</string>
+    <string name="pref_screen_selector">Kiezer</string>
+    <string name="pref_screen_assistants">Assistenten</string>
     <string name="pref_screen_shortcuts">Snelkoppelingen</string>
     <string name="pref_footer_credit">Gebaseerd op SwitchAI van WSTxda · GPL-3.0-licentie</string>
     <string name="pref_category_manager">Beheer</string>

@@ -1,0 +1,7 @@
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.wstxda.switchai.preference.PinnedAssistantsPreference
+        android:key="pinned_assistants_list"
+        app:iconSpaceReserved="false" />
+</androidx.preference.PreferenceScreen>

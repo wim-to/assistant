@@ -180,16 +180,14 @@ tour_screens() {
   shot "tour-$mode-main-scrolled"
   start_app
   tap "Default assistant" && shot "tour-$mode-default-dialog" && back
-  tap "Selector and widget" && shot "tour-$mode-selector" && back
+  tap "Selector" && shot "tour-$mode-selector" && back
   tap "Shortcuts" && shot "tour-$mode-shortcuts" && back
   tap "Appearance" && shot "tour-$mode-appearance" && back
   # The widget's Settings opens the app on the same screen.
-  adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.MainActivity" --ez open_selector true > /dev/null; sleep 3
-  shot "tour-$mode-selector-from-widget"
+  adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.MainActivity" --ez open_assistants true > /dev/null; sleep 3
+  shot "tour-$mode-assistants"
   adb shell input swipe 540 1800 540 600 300; sleep 1
-  shot "tour-$mode-selector-scrolled"
-  adb shell input swipe 540 1800 540 600 300; sleep 1
-  shot "tour-$mode-selector-scrolled-more"
+  shot "tour-$mode-assistants-scrolled"
   back
   adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.AssistantSelectorActivity" > /dev/null; sleep 3
   shot "tour-$mode-picker"

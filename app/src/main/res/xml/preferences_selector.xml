@@ -62,8 +62,4 @@
         android:layout="@layout/preference_material_info_top"
         android:selectable="false"
         android:title="@string/pref_selector_summary" />
-
-    <com.wstxda.switchai.preference.PinnedAssistantsPreference
-        android:key="pinned_assistants_list"
-        app:iconSpaceReserved="false" />
 </androidx.preference.PreferenceScreen>

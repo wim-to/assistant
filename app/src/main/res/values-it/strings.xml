@@ -60,7 +60,8 @@
 
     <string name="app_settings">Impostazioni di Assistant</string>
     <string name="pref_screen_appearance">Aspetto</string>
-    <string name="pref_screen_selector">Selettore e widget</string>
+    <string name="pref_screen_selector">Selettore</string>
+    <string name="pref_screen_assistants">Assistenti</string>
     <string name="pref_screen_shortcuts">Scorciatoie</string>
     <string name="pref_footer_credit">Basato su SwitchAI di WSTxda · Licenza GPL-3.0</string>
     <string name="pref_category_manager">Gestione</string>

@@ -66,7 +66,8 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Aparência</string>
-    <string name="pref_screen_selector">Seletor e widget</string>
+    <string name="pref_screen_selector">Seletor</string>
+    <string name="pref_screen_assistants">Assistentes</string>
     <string name="pref_screen_shortcuts">Atalhos</string>
     <string name="pref_footer_credit">Baseado no SwitchAI de WSTxda · Licença GPL-3.0</string>
 

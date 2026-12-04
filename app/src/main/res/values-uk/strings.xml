@@ -66,7 +66,8 @@
     <!--screens-->
 
     <string name="pref_screen_appearance">Зовнішній вигляд</string>
-    <string name="pref_screen_selector">Вибір асистента і віджет</string>
+    <string name="pref_screen_selector">Вибір асистента</string>
+    <string name="pref_screen_assistants">Асистенти</string>
     <string name="pref_screen_shortcuts">Ярлики</string>
     <string name="pref_footer_credit">Засновано на SwitchAI від WSTxda · Ліцензія GPL-3.0</string>
 
