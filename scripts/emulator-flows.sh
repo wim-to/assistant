@@ -192,6 +192,9 @@ tour_screens() {
   adb shell input swipe 540 1800 540 600 300; sleep 1
   shot "tour-$mode-assistants-scrolled"
   back
+  adb shell am start -W -n "$PKG/com.wstxda.switchai.debug.WidgetPreviewActivity" > /dev/null; sleep 3
+  shot "tour-$mode-widget-row"
+  back
   adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.AssistantSelectorActivity" > /dev/null; sleep 3
   shot "tour-$mode-picker"
   back

@@ -1,9 +1,15 @@
-<androidx.recyclerview.widget.RecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The root is a frame: a preference sets its own id on its root view, so the list can't be it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/pinned_assistants_list"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:nestedScrollingEnabled="false"
-    android:overScrollMode="never"
-    android:paddingHorizontal="16dp"
-    tools:listitem="@layout/list_item_assistant_list_view" />
+    android:layout_height="wrap_content">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/pinned_assistants_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never"
+        android:paddingHorizontal="16dp"
+        tools:listitem="@layout/list_item_assistant_list_view" />
+</FrameLayout>
