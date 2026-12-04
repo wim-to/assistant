@@ -75,5 +75,6 @@ class AssistantSelectorAdapter(
         })
     }
 
-    enum class PinStyle { PIN, WIDGET }
+    /** PIN: pin and unpin. WIDGET: add and remove, on the Assistants screen. NONE: no button. */
+    enum class PinStyle { PIN, WIDGET, NONE }
 }

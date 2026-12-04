@@ -251,12 +251,6 @@ class AssistantSelectorViewModel(application: Application) : AndroidViewModel(ap
                         count = pinnedItems.size
                     )
                 )
-                val tipDismissed = assistantStatePreferences.getBoolean(
-                    Constants.REORDER_TIP_DISMISSED_KEY, false
-                )
-                if (pinnedItems.size >= 2 && !tipDismissed) {
-                    add(AssistantSelectorRecyclerView.ReorderTip)
-                }
                 addAll(pinnedItems)
             }
             if (otherItems.isNotEmpty()) {

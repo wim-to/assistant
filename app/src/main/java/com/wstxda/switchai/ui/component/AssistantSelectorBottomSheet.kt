@@ -11,12 +11,10 @@ import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.divider.MaterialDivider
 import com.wstxda.switchai.R
-import com.wstxda.switchai.data.AssistantItem
 import com.wstxda.switchai.databinding.DialogAssistantSelectorBinding
 import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.ui.adapter.AssistantSelectorAdapter
@@ -45,7 +43,6 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
         setupSearch()
         setupRecyclerView()
         setupObservers()
-        setupReorder()
     }
 
     private fun activeComponents(): Set<String> = preferenceHelper.getStringSet(
@@ -79,6 +76,8 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             onPinClicked = { key -> viewModel.togglePinAssistant(key) },
             onDismissTipClicked = { viewModel.dismissReorderTip() },
             showCounter = Constants.SELECTOR_COMPONENT_COUNTER in activeComponents(),
+            // Pins are added, removed and ordered on the Assistants screen in settings.
+            pinStyle = AssistantSelectorAdapter.PinStyle.NONE,
         )
         binding.dialogRecyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.dialogRecyclerView.adapter = assistantSelectorAdapter
@@ -114,64 +113,6 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
     private fun refreshDividers() {
         val list = (view ?: return).findViewById<RecyclerView>(R.id.dialog_recycler_view)
         updateDividerVisibility(list.canScrollVertically(-1), list.canScrollVertically(1))
-    }
-
-    private fun setupReorder() {
-        ItemTouchHelper(
-            PinnedItemReorderCallback(
-                assistantSelectorAdapter, canReorder = { !viewModel.isSearching }
-            ) { updatedList ->
-                viewModel.updatePinnedAssistantsOrder(updatedList)
-            }).attachToRecyclerView(binding.dialogRecyclerView)
-    }
-
-    private class PinnedItemReorderCallback(
-        private val adapter: AssistantSelectorAdapter,
-        private val canReorder: () -> Boolean,
-        private val onReorderFinished: (List<AssistantItem>) -> Unit,
-    ) : ItemTouchHelper.SimpleCallback(
-        ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT,
-        0
-    ) {
-
-        override fun getDragDirs(
-            recyclerView: RecyclerView,
-            viewHolder: RecyclerView.ViewHolder,
-        ): Int {
-            val item = adapter.currentList.getOrNull(viewHolder.bindingAdapterPosition)
-            return if (canReorder() && item is AssistantSelectorRecyclerView.AssistantSelector && item.assistantItem.isPinned && item.assistantItem.isInstalled) super.getDragDirs(
-                recyclerView, viewHolder
-            ) else 0
-        }
-
-        override fun onMove(
-            recyclerView: RecyclerView,
-            viewHolder: RecyclerView.ViewHolder,
-            target: RecyclerView.ViewHolder,
-        ): Boolean {
-            val from = viewHolder.bindingAdapterPosition
-            val to = target.bindingAdapterPosition
-            val targetItem = adapter.currentList.getOrNull(to)
-            return when {
-                from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION -> false
-                targetItem is AssistantSelectorRecyclerView.AssistantSelector && targetItem.assistantItem.isPinned && targetItem.assistantItem.isInstalled -> adapter.moveItem(
-                    from, to
-                ).let { true }
-
-                else -> false
-            }
-        }
-
-        override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {}
-
-        override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
-            super.clearView(recyclerView, viewHolder)
-            val newOrder =
-                adapter.currentList.filterIsInstance<AssistantSelectorRecyclerView.AssistantSelector>()
-                    .filter { it.assistantItem.isPinned && it.assistantItem.isInstalled }
-                    .map { it.assistantItem }
-            onReorderFinished(newOrder)
-        }
     }
 
     private fun openAssistant(assistantKey: String) {
