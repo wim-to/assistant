@@ -1,0 +1,11 @@
+FAIL	start	opens	doesn't show Selector within 30 s	start-opens.png
+FAIL	selector	open-list	not on screen: Default assistant	selector-open-list-missing.png
+OK	selector	list-shows	shows Select assistant after 6 s	selector-list-shows.png
+FAIL	rotation	landscape	doesn't show Selector within 10 s	rotation-landscape.png
+FAIL	rotation	portrait	doesn't show Selector within 10 s	rotation-portrait.png
+FAIL	dark	opens	doesn't show Selector within 10 s	dark-opens.png
+FAIL	large-text	opens	doesn't show Selector within 20 s	large-text-opens.png
+OK	tour	light	screenshots taken	tour-light-main.png
+OK	tour	dark	screenshots taken	tour-dark-main.png
+OK	health	crashes	no crash or freeze in logcat	
+OK	health	running	the app still runs	
