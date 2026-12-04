@@ -96,6 +96,14 @@ start_app() {
   sleep 3
 }
 
+# The app's icon opens the picker; the settings are a screen of their own (the picker's gear,
+# the widget's Settings and Android's "app settings" all open it).
+open_settings() {
+  adb shell am force-stop "$PKG"
+  adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.MainActivity" > /dev/null
+  sleep 3
+}
+
 # rotate 0|1: portrait (0) or landscape (1).
 rotate() {
   adb shell settings put system accelerometer_rotation 0
@@ -133,14 +141,19 @@ adb logcat -c
 # Assistant's own checks. Add a flow for every fix that only showed up on a phone.
 
 # ------------------------------------------------------------------ start
+# The app's icon opens the picker.
 FLOW=start
 start_app
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
-check_text opens "Selector" 30
+check_text opens "Select assistant" 30
+adb shell input keyevent KEYCODE_BACK
+sleep 1
 
-# ------------------------------------------------------------------ assistant list
-# The list of assistants opens.
-FLOW=selector
+# ------------------------------------------------------------------ settings
+# The settings open, and so does the list of assistants behind "Default assistant".
+FLOW=settings
+open_settings
+check_text opens "Appearance" 30
 tap "Assistants"
 check_tap open-list "Default assistant"
 check_text list-shows "Select assistant" 10
@@ -152,23 +165,23 @@ sleep 1
 # ------------------------------------------------------------------ rotation
 FLOW=rotation
 rotate 1
-check_text landscape "Selector" 10
+check_text landscape "Appearance" 10
 rotate 0
-check_text portrait "Selector" 10
+check_text portrait "Appearance" 10
 
 # ------------------------------------------------------------------ dark theme
 FLOW=dark
 adb shell cmd uimode night yes
 sleep 3
-check_text opens "Selector" 10
+check_text opens "Appearance" 10
 adb shell cmd uimode night no
 sleep 2
 
 # ------------------------------------------------------------------ largest text
 FLOW=large-text
 adb shell settings put system font_scale 2.0
-start_app
-check_text opens "Selector" 20
+open_settings
+check_text opens "Appearance" 20
 adb shell settings put system font_scale 1.0
 
 # ------------------------------------------------------------------ tour
@@ -177,12 +190,11 @@ FLOW=tour
 adb root > /dev/null 2>&1; sleep 3
 tour_screens() {
   local mode=$1
-  start_app
+  open_settings
   shot "tour-$mode-main"
   adb shell input swipe 540 1800 540 600 300; sleep 1
   shot "tour-$mode-main-scrolled"
-  start_app
-  tap "Selector" && shot "tour-$mode-selector" && back
+  open_settings
   tap "Shortcuts" && shot "tour-$mode-shortcuts" && back
   tap "Appearance" && shot "tour-$mode-appearance" && back
   tap "Assistants" && shot "tour-$mode-assistants-tapped" && back
