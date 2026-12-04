@@ -116,9 +116,7 @@
     <string name="tile_added_success">Aggiunto alle Impostazioni rapide</string>
     <string name="tile_already_added">Già nelle Impostazioni rapide</string>
     <string name="widget_label">Assistenti</string>
-    <string name="widget_invisible_label">Invisibile</string>
     <string name="widget_description">Il tuo assistente predefinito e quelli fissati, a portata di tocco</string>
-    <string name="widget_invisible_description">Un widget invisibile per aprire il tuo assistente</string>
     <string name="widget_launcher_not_supported">Il tuo launcher non consente di fissare widget</string>
     <string name="assistant_open_error">Impossibile aprire l’assistente</string>
     <string name="assistant_application_not_found">App non trovata. Installala prima.</string>

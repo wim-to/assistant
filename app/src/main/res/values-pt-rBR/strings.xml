@@ -171,10 +171,8 @@
     <!--app widgets-->
 
     <string name="widget_label">Assistentes</string>
-    <string name="widget_invisible_label">Invisível</string>
     <!--widget description-->
     <string name="widget_description">Seu assistente padrão e os que você fixar, a um toque</string>
-    <string name="widget_invisible_description">Um widget invisível para acessar o seu assistente</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Seu launcher não suporta a fixação de widgets</string>
 

@@ -171,10 +171,8 @@
     <!--app widgets-->
 
     <string name="widget_label">Ассистенты</string>
-    <string name="widget_invisible_label">Невидимый</string>
     <!--widget description-->
     <string name="widget_description">Ассистент по умолчанию и закреплённые ассистенты в одно касание</string>
-    <string name="widget_invisible_description">Невидимый виджет для доступа к вашему ассистенту</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Ваш лаунчер не поддерживает закрепление виджетов</string>
 

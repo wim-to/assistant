@@ -171,10 +171,8 @@
     <!--app widgets-->
 
     <string name="widget_label">Asistanlar</string>
-    <string name="widget_invisible_label">Görünmez</string>
     <!--widget description-->
     <string name="widget_description">Varsayılan asistanınız ve sabitledikleriniz, tek dokunuşla</string>
-    <string name="widget_invisible_description">Asistanınıza erişmek için görünmez bir widget</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Başlatıcınız widget sabitlemeyi desteklemiyor</string>
 

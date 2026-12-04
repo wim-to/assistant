@@ -7,9 +7,8 @@ import android.os.Bundle
 import com.wstxda.switchai.activity.MainActivity
 
 /**
- * Opens when a widget's Settings is chosen on the home screen. The assistants widget goes to the
- * Assistants screen, where its pinned assistants are edited; the invisible widget has
- * no settings, so it opens the app's main screen.
+ * Opens when the widget's Settings is chosen on the home screen: the Assistants screen, where its
+ * pinned assistants are edited.
  */
 class WidgetConfigureActivity : Activity() {
 
@@ -22,13 +21,7 @@ class WidgetConfigureActivity : Activity() {
 
         if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
             setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId))
-            val provider = AppWidgetManager.getInstance(this).getAppWidgetInfo(appWidgetId)?.provider
-            val target = if (provider?.className == AssistantMaterialWidgetProvider::class.java.name) {
-                MainActivity.assistantsIntent(this)
-            } else {
-                Intent(this, MainActivity::class.java)
-            }
-            startActivity(target)
+            startActivity(MainActivity.assistantsIntent(this))
         }
         finish()
     }

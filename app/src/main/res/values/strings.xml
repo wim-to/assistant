@@ -182,10 +182,8 @@
     <!--app widgets-->
 
     <string name="widget_label">Assistants</string>
-    <string name="widget_invisible_label">Invisible</string>
     <!--widget description-->
     <string name="widget_description">Your default assistant and the ones you pin, each one tap away</string>
-    <string name="widget_invisible_description">An invisible widget to access your assistant</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Your launcher does not support widget pinning</string>
     <string name="widget_assistants_title">Assistants</string>

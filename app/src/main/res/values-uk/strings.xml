@@ -171,10 +171,8 @@
     <!--app widgets-->
 
     <string name="widget_label">Асистенти</string>
-    <string name="widget_invisible_label">Невидимий</string>
     <!--widget description-->
     <string name="widget_description">Асистент за замовчуванням і закріплені асистенти в один дотик</string>
-    <string name="widget_invisible_description">Невидимий віджет для доступу до вашого асистента</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Ваш лаунчер не підтримує закріплення віджетів</string>
 

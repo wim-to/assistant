@@ -171,10 +171,8 @@
     <!--app widgets-->
 
     <string name="widget_label">المساعدون</string>
-    <string name="widget_invisible_label">مخفي</string>
     <!--widget description-->
     <string name="widget_description">مساعدك الافتراضي والمساعدون الذين تثبّتهم، كل منهم بنقرة واحدة</string>
-    <string name="widget_invisible_description">ويدجيت مخفي للوصول إلى مساعدك</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">برنامج الشاشة الرئيسة لا يدعم تثبيت الويدجيت</string>
 
