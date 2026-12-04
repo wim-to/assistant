@@ -22,7 +22,7 @@
         android:theme="@style/AppTheme"
         tools:targetApi="tiramisu">
 
-        <!--main activity (settings)-->
+        <!--settings, opened from the picker's cog-->
 
         <activity
             android:name=".activity.MainActivity"
@@ -32,11 +32,10 @@
             android:theme="@style/AppThemeSplash"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
@@ -570,10 +569,18 @@
             android:name=".activity.AssistantSelectorActivity"
             android:configChanges="screenSize|keyboard|keyboardHidden"
             android:excludeFromRecents="true"
-            android:exported="false"
+            android:exported="true"
             android:launchMode="singleTop"
             android:noHistory="true"
-            android:theme="@style/AppTheme.Transparent" />
+            android:taskAffinity=""
+            android:theme="@style/AppTheme.Transparent">
+            <!-- The app's home: the picker over whatever is on screen. Settings open from its cog. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
         <!--widget configure activity-->
 
