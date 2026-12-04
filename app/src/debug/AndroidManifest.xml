@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Debug builds only: draws the one-row widget at real cell heights, for the emulator's screenshots. -->
+        <activity
+            android:name="com.wstxda.switchai.debug.WidgetPreviewActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme" />
+    </application>
+</manifest>

@@ -27,7 +27,7 @@ class PinnedAssistantsPreference @JvmOverloads constructor(
         super.onBindViewHolder(holder)
         holder.isDividerAllowedAbove = false
         holder.isDividerAllowedBelow = false
-        val list = holder.findViewById(R.id.pinned_assistants_list) as RecyclerView
+        val list = holder.findViewById(R.id.pinned_assistants_list) as? RecyclerView ?: return
         onBindList?.invoke(list)
     }
 }

@@ -136,7 +136,7 @@ adb logcat -c
 FLOW=start
 start_app
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
-check_text opens "Appearance" 30
+check_text opens "Selector" 30
 
 # ------------------------------------------------------------------ assistant list
 # The list of assistants opens.
@@ -152,15 +152,15 @@ sleep 1
 # ------------------------------------------------------------------ rotation
 FLOW=rotation
 rotate 1
-check_text landscape "Appearance" 10
+check_text landscape "Selector" 10
 rotate 0
-check_text portrait "Appearance" 10
+check_text portrait "Selector" 10
 
 # ------------------------------------------------------------------ dark theme
 FLOW=dark
 adb shell cmd uimode night yes
 sleep 3
-check_text opens "Appearance" 10
+check_text opens "Selector" 10
 adb shell cmd uimode night no
 sleep 2
 
@@ -168,7 +168,7 @@ sleep 2
 FLOW=large-text
 adb shell settings put system font_scale 2.0
 start_app
-check_text opens "Appearance" 20
+check_text opens "Selector" 20
 adb shell settings put system font_scale 1.0
 
 # ------------------------------------------------------------------ tour
@@ -185,12 +185,16 @@ tour_screens() {
   tap "Selector" && shot "tour-$mode-selector" && back
   tap "Shortcuts" && shot "tour-$mode-shortcuts" && back
   tap "Appearance" && shot "tour-$mode-appearance" && back
+  tap "Assistants" && shot "tour-$mode-assistants-tapped" && back
   # The widget's Settings opens the app on the same screen.
   adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.MainActivity" --ez open_assistants true > /dev/null; sleep 3
   shot "tour-$mode-assistants"
   tap "Default assistant" && shot "tour-$mode-default-dialog" && back
   adb shell input swipe 540 1800 540 600 300; sleep 1
   shot "tour-$mode-assistants-scrolled"
+  back
+  adb shell am start -W -n "$PKG/com.wstxda.switchai.debug.WidgetPreviewActivity" > /dev/null; sleep 3
+  shot "tour-$mode-widget-row"
   back
   adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.AssistantSelectorActivity" > /dev/null; sleep 3
   shot "tour-$mode-picker"
