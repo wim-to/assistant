@@ -9,6 +9,10 @@
     android:insetTop="4dp"
     android:insetRight="4dp"
     android:insetBottom="4dp"
+    android:paddingStart="0dp"
+    android:paddingEnd="0dp"
     app:backgroundTint="?attr/colorPrimary"
+    app:iconGravity="textStart"
+    app:iconPadding="0dp"
     app:iconSize="20dp"
     app:iconTint="?attr/colorOnPrimary" />
