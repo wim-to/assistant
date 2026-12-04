@@ -11,6 +11,10 @@
         tools:layout="@layout/activity_main">
 
         <action
+            android:id="@+id/settingsFragmentAssistants"
+            app:destination="@id/assistantsPreferencesFragment" />
+
+        <action
             android:id="@+id/settingsFragmentSelector"
             app:destination="@id/selectorPreferencesFragment" />
 
@@ -22,6 +26,12 @@
             android:id="@+id/settingsFragmentAppearance"
             app:destination="@id/appearancePreferencesFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/assistantsPreferencesFragment"
+        android:name="com.wstxda.switchai.fragment.preferences.AssistantsPreferencesFragment"
+        android:label="@string/pref_screen_assistants"
+        tools:layout="@layout/activity_main" />
 
     <fragment
         android:id="@+id/selectorPreferencesFragment"

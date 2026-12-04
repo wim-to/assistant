@@ -5,11 +5,10 @@ import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.os.Bundle
 import com.wstxda.switchai.activity.MainActivity
-import com.wstxda.switchai.activity.WidgetSettingsActivity
 
 /**
- * Opens when a widget's Settings is chosen on the home screen. The assistants widget goes to its
- * own settings; the invisible widget has none, so it opens the app's settings.
+ * Opens when the widget's Settings is chosen on the home screen: the Assistants screen, where its
+ * pinned assistants are edited.
  */
 class WidgetConfigureActivity : Activity() {
 
@@ -22,13 +21,7 @@ class WidgetConfigureActivity : Activity() {
 
         if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {
             setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId))
-            val provider = AppWidgetManager.getInstance(this).getAppWidgetInfo(appWidgetId)?.provider
-            val target = if (provider?.className == AssistantMaterialWidgetProvider::class.java.name) {
-                WidgetSettingsActivity::class.java
-            } else {
-                MainActivity::class.java
-            }
-            startActivity(Intent(this, target))
+            startActivity(MainActivity.assistantsIntent(this))
         }
         finish()
     }

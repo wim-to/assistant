@@ -67,6 +67,7 @@
 
     <string name="pref_screen_appearance">디자인</string>
     <string name="pref_screen_selector">선택기</string>
+    <string name="pref_screen_assistants">어시스턴트</string>
     <string name="pref_screen_shortcuts">바로가기</string>
     <string name="pref_footer_credit">WSTxda의 SwitchAI 기반 · GPL-3.0 라이선스</string>
 
@@ -170,10 +171,8 @@
     <!--app widgets-->
 
     <string name="widget_label">어시스턴트</string>
-    <string name="widget_invisible_label">투명</string>
     <!--widget description-->
     <string name="widget_description">기본 어시스턴트와 고정한 어시스턴트를 한 번에 탭으로</string>
-    <string name="widget_invisible_description">어시스턴트에 접근할 수 있는 투명 위젯</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">사용 중인 런처는 위젯 고정을 지원하지 않습니다</string>
 
@@ -187,7 +186,6 @@
     <string name="widget_open_assistant">%1$s 열기</string>
     <string name="widget_add_assistants">추가</string>
     <string name="widget_instinct_subtitle">WhatsApp 채팅</string>
-    <string name="widget_settings_title">위젯</string>
     <string name="widget_settings_main_button">기본 버튼</string>
     <string name="widget_settings_on_main_button">기본 버튼의 둥근 버튼</string>
     <string name="widget_settings_add">위젯에 %1$s 추가</string>

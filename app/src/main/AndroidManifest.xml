@@ -575,14 +575,6 @@
             android:noHistory="true"
             android:theme="@style/AppTheme.Transparent" />
 
-        <!--widget settings-->
-
-        <activity
-            android:name=".activity.WidgetSettingsActivity"
-            android:exported="false"
-            android:label="@string/widget_settings_title"
-            android:theme="@style/AppTheme" />
-
         <!--widget configure activity-->
 
         <activity
@@ -662,20 +654,6 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_assistant_material" />
-        </receiver>
-
-        <!--assistant invisible widget-->
-
-        <receiver
-            android:name=".widget.AssistantInvisibleWidgetProvider"
-            android:exported="true"
-            android:label="@string/widget_invisible_label">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/widget_assistant_invisible" />
         </receiver>
     </application>
 </manifest>

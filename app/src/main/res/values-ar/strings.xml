@@ -67,6 +67,7 @@
 
     <string name="pref_screen_appearance">المظهر</string>
     <string name="pref_screen_selector">المُحدِّد</string>
+    <string name="pref_screen_assistants">المساعدين</string>
     <string name="pref_screen_shortcuts">الاختصارات</string>
     <string name="pref_footer_credit">مبني على SwitchAI من WSTxda · ترخيص GPL-3.0</string>
 
@@ -170,10 +171,8 @@
     <!--app widgets-->
 
     <string name="widget_label">المساعدون</string>
-    <string name="widget_invisible_label">مخفي</string>
     <!--widget description-->
     <string name="widget_description">مساعدك الافتراضي والمساعدون الذين تثبّتهم، كل منهم بنقرة واحدة</string>
-    <string name="widget_invisible_description">ويدجيت مخفي للوصول إلى مساعدك</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">برنامج الشاشة الرئيسة لا يدعم تثبيت الويدجيت</string>
 
@@ -187,7 +186,6 @@
     <string name="widget_open_assistant">فتح %1$s</string>
     <string name="widget_add_assistants">إضافة</string>
     <string name="widget_instinct_subtitle">محادثة واتساب</string>
-    <string name="widget_settings_title">الأداة</string>
     <string name="widget_settings_main_button">الزر الرئيسي</string>
     <string name="widget_settings_on_main_button">زر دائري على الزر الرئيسي</string>
     <string name="widget_settings_add">إضافة %1$s إلى الأداة</string>

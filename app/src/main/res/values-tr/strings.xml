@@ -67,6 +67,7 @@
 
     <string name="pref_screen_appearance">Görünüm</string>
     <string name="pref_screen_selector">Seçici</string>
+    <string name="pref_screen_assistants">Asistanlar</string>
     <string name="pref_screen_shortcuts">Kısayollar</string>
     <string name="pref_footer_credit">WSTxda’nın SwitchAI uygulamasına dayanır · GPL-3.0 lisansı</string>
 
@@ -170,10 +171,8 @@
     <!--app widgets-->
 
     <string name="widget_label">Asistanlar</string>
-    <string name="widget_invisible_label">Görünmez</string>
     <!--widget description-->
     <string name="widget_description">Varsayılan asistanınız ve sabitledikleriniz, tek dokunuşla</string>
-    <string name="widget_invisible_description">Asistanınıza erişmek için görünmez bir widget</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Başlatıcınız widget sabitlemeyi desteklemiyor</string>
 
@@ -187,7 +186,6 @@
     <string name="widget_open_assistant">%1$s uygulamasını aç</string>
     <string name="widget_add_assistants">Ekle</string>
     <string name="widget_instinct_subtitle">WhatsApp sohbeti</string>
-    <string name="widget_settings_title">Widget</string>
     <string name="widget_settings_main_button">Ana düğme</string>
     <string name="widget_settings_on_main_button">Ana düğmedeki yuvarlak düğme</string>
     <string name="widget_settings_add">%1$s öğesini widget\'a ekle</string>
