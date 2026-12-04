@@ -101,13 +101,12 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- The pinned assistants share one tonal strip. -->
+    <!-- The pinned assistants, each in its own circle. -->
     <LinearLayout
         android:id="@+id/slot_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:background="@drawable/widget_assistants_strip"
         android:baselineAligned="false"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -124,11 +123,14 @@
 
             <ImageView
                 android:id="@+id/slot_1_icon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_gravity="center"
+                android:background="@drawable/widget_assistants_circle"
                 android:importantForAccessibility="no"
-                android:tint="@color/widget_on_secondary_container"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:tint="@color/widget_on_pin_container"
                 tools:ignore="UseAppTint"
                 tools:src="@drawable/ic_assistant" />
         </FrameLayout>
@@ -144,11 +146,14 @@
 
             <ImageView
                 android:id="@+id/slot_2_icon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_gravity="center"
+                android:background="@drawable/widget_assistants_circle"
                 android:importantForAccessibility="no"
-                android:tint="@color/widget_on_secondary_container"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:tint="@color/widget_on_pin_container"
                 tools:ignore="UseAppTint"
                 tools:src="@drawable/ic_assistant" />
         </FrameLayout>

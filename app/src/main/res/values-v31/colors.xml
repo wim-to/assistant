@@ -12,4 +12,9 @@
     <color name="widget_on_primary">@android:color/system_accent1_0</color>
     <color name="widget_on_surface">@android:color/system_neutral1_900</color>
     <color name="widget_on_surface_variant">@android:color/system_neutral2_700</color>
+
+    <!-- Pinned assistant circles. In dark mode a tone well above than the widget background, so the
+         circles stand apart from it instead of sinking into it. -->
+    <color name="widget_pin_container">@android:color/system_accent2_100</color>
+    <color name="widget_on_pin_container">@android:color/system_accent2_900</color>
 </resources>

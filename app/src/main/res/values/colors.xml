@@ -161,4 +161,9 @@
     <color name="md_theme_surfaceContainer_highContrast">#DFE4DD</color>
     <color name="md_theme_surfaceContainerHigh_highContrast">#D1D6CF</color>
     <color name="md_theme_surfaceContainerHighest_highContrast">#C3C8C1</color>
+
+    <!-- Pinned assistant circles. In dark mode a tone well above than the widget background, so the
+         circles stand apart from it instead of sinking into it. -->
+    <color name="widget_pin_container">@color/widget_secondary_container</color>
+    <color name="widget_on_pin_container">@color/widget_on_secondary_container</color>
 </resources>
