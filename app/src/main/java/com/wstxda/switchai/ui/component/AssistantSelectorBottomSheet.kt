@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.divider.MaterialDivider
 import com.wstxda.switchai.R
+import com.wstxda.switchai.activity.MainActivity
 import com.wstxda.switchai.databinding.DialogAssistantSelectorBinding
 import com.wstxda.switchai.ui.adapter.AssistantSelectorAdapter
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
@@ -36,12 +37,23 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupTitle()
+        setupSettingsButton()
         setupSearch()
         setupRecyclerView()
         setupObservers()
     }
 
-    private fun setupTitle() {
+    private fun setupSettingsButton() {
+        binding.dialogSettings.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+            dismiss()
+        }
+    }
+
+        private fun setupTitle() {
         titleTextView.isVisible = true
     }
 

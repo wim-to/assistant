@@ -10,20 +10,42 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/dialog_title"
-        style="?attr/textAppearanceHeadlineSmall"
+    <!-- The picker is the app's home, so settings open from here. -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:autoSizeMaxTextSize="24sp"
-        android:autoSizeMinTextSize="20sp"
-        android:autoSizeStepGranularity="2sp"
-        android:autoSizeTextType="uniform"
-        android:maxLines="4"
-        android:paddingHorizontal="14dp"
-        android:paddingBottom="24dp"
-        android:textAlignment="center"
-        tools:text="@string/assistant_selector_title" />
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/dialog_title"
+            style="?attr/textAppearanceHeadlineSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autoSizeMaxTextSize="24sp"
+            android:autoSizeMinTextSize="20sp"
+            android:autoSizeStepGranularity="2sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="4"
+            android:paddingHorizontal="64dp"
+            android:paddingBottom="24dp"
+            android:textAlignment="center"
+            tools:text="@string/assistant_selector_title" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dialog_settings"
+            style="@style/Widget.Material3Expressive.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="-8dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="@string/app_settings"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            app:icon="@drawable/ic_settings"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconTint="?attr/colorOnSurfaceVariant" />
+    </FrameLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/dialog_search_input"
