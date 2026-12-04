@@ -1,4 +1,4 @@
-<!-- One row in a short cell: the bar fills it. Taller cells get widget_assistants_row. -->
+<!-- One row in a cell under 88dp tall: the bar fills it. Taller cells get widget_assistants_row. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widget_root"

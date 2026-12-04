@@ -274,7 +274,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         SINGLE(R.layout.widget_assistants_square, 0, 0f, 0f, showSlots = false),
         SQUARE(R.layout.widget_assistants_square, 2, 110f, 110f),
         ROW_SHORT(R.layout.widget_assistants_row_short, 3, 180f, 50f),
-        ROW(R.layout.widget_assistants_row, 3, 180f, 80f),
+        ROW(R.layout.widget_assistants_row, 3, 180f, 88f),
         GRID(R.layout.widget_assistants_grid, 5, 250f, 110f),
         LIST(R.layout.widget_assistants_list, 0, 250f, 280f);
 

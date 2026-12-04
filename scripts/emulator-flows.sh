@@ -185,6 +185,7 @@ tour_screens() {
   tap "Selector" && shot "tour-$mode-selector" && back
   tap "Shortcuts" && shot "tour-$mode-shortcuts" && back
   tap "Appearance" && shot "tour-$mode-appearance" && back
+  tap "Assistants" && shot "tour-$mode-assistants-tapped" && back
   # The widget's Settings opens the app on the same screen.
   adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.MainActivity" --ez open_assistants true > /dev/null; sleep 3
   shot "tour-$mode-assistants"

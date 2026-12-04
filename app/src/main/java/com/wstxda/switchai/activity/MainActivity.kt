@@ -23,10 +23,23 @@ class MainActivity : BaseActivity() {
 
     override fun onPostCreate(savedInstanceState: Bundle?) {
         super.onPostCreate(savedInstanceState)
-        if (savedInstanceState == null && intent?.getBooleanExtra(EXTRA_OPEN_ASSISTANTS, false) == true) {
-            val host = supportFragmentManager.findFragmentById(R.id.nav_host_container) as? NavHostFragment
-            host?.navController?.navigate(R.id.settingsFragmentAssistants)
-        }
+        if (savedInstanceState == null) openAssistantsIfAsked(intent)
+    }
+
+    // The app may already be open (singleTop): the widget's Settings then arrives here.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        openAssistantsIfAsked(intent)
+    }
+
+    private fun openAssistantsIfAsked(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_OPEN_ASSISTANTS, false) != true) return
+        val host = supportFragmentManager.findFragmentById(R.id.nav_host_container) as? NavHostFragment
+        val navController = host?.navController ?: return
+        if (navController.currentDestination?.id == R.id.assistantsPreferencesFragment) return
+        navController.popBackStack(R.id.settingsFragment, false)
+        navController.navigate(R.id.settingsFragmentAssistants)
     }
 
     companion object {

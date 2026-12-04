@@ -28,7 +28,7 @@ class WidgetPreviewActivity : Activity() {
             })
             val cell = FrameLayout(this).apply { setBackgroundColor(Color.argb(60, 255, 255, 255)) }
             column.addView(cell, LinearLayout.LayoutParams(dp(360), dp(height)))
-            cell.addView(provider.previewRow(this, tall = height >= 80).apply(this, cell))
+            cell.addView(provider.previewRow(this, tall = height >= 88).apply(this, cell))
         }
         setContentView(column)
     }
