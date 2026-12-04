@@ -187,11 +187,15 @@
     <string name="widget_add_assistants">Додати</string>
     <string name="widget_instinct_subtitle">Чат у WhatsApp</string>
     <string name="widget_settings_main_button">Головна кнопка</string>
-    <string name="widget_settings_on_main_button">Кругла кнопка на головній кнопці</string>
     <string name="widget_settings_add">Додати %1$s на віджет</string>
     <string name="widget_settings_remove">Прибрати %1$s з віджета</string>
     <string name="clauder_new_note">Clauder · Нова нотатка</string>
     <string name="clauder_sessions">Clauder · Сесії</string>
     <string name="mode_new_note">Нова нотатка</string>
     <string name="mode_sessions">Сесії</string>
+    <string name="assistants_chip_widget">Віджет</string>
+    <string name="assistants_chip_picker">Вибір</string>
+    <string name="assistants_move">Перемістити %1$s</string>
+    <string name="assistants_show_on_widget">Показувати %1$s у віджеті</string>
+    <string name="assistants_pin_in_picker">Закріпити %1$s у виборі</string>
 </resources>

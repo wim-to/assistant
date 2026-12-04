@@ -62,6 +62,8 @@ object Constants {
 
     /** The widget's own ordered assistants, apart from the picker's pins. */
     const val WIDGET_ASSISTANTS_KEY = "widget_assistants"
+    const val WIDGET_SHORTCUTS_KEY = "widget_shortcuts"
+    const val ASSISTANT_ORDER_KEY = "assistant_order"
     const val CAT_RECENTLY_USED_ASSISTANTS_KEY = "recently_used_assistants"
 
     /** Persistence key for the reorder tip dismissal state. */

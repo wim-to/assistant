@@ -187,11 +187,15 @@
     <string name="widget_add_assistants">Adicionar</string>
     <string name="widget_instinct_subtitle">Conversa no WhatsApp</string>
     <string name="widget_settings_main_button">Botão principal</string>
-    <string name="widget_settings_on_main_button">Botão redondo no botão principal</string>
     <string name="widget_settings_add">Adicionar %1$s ao widget</string>
     <string name="widget_settings_remove">Remover %1$s do widget</string>
     <string name="clauder_new_note">Clauder · Nova nota</string>
     <string name="clauder_sessions">Clauder · Sessões</string>
     <string name="mode_new_note">Nova nota</string>
     <string name="mode_sessions">Sessões</string>
+    <string name="assistants_chip_widget">Widget</string>
+    <string name="assistants_chip_picker">Seletor</string>
+    <string name="assistants_move">Mover %1$s</string>
+    <string name="assistants_show_on_widget">Mostrar %1$s no widget</string>
+    <string name="assistants_pin_in_picker">Fixar %1$s no seletor</string>
 </resources>

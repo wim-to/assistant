@@ -7,9 +7,10 @@ import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
 
 /**
- * The pinned assistants: one ordered list shared by the picker's Pinned section and the widget.
- * The widget's main button is the default assistant; pinned modes of it sit on that button as
- * round buttons, and the rest of the list fills the widget's other buttons.
+ * What the picker pins and what the widget shows, chosen separately on the Assistants screen and
+ * kept in the order of that screen's cards. The widget's main button is the default assistant;
+ * its modes chosen for the widget sit on that button as round buttons, and the rest fill the
+ * widget's other buttons.
  */
 object WidgetAssistants {
 
@@ -57,15 +58,42 @@ object WidgetAssistants {
         AssistantWidgetUpdater.updateAllWidgets(context)
     }
 
-    /** The widget's pins: the pinned list without the default assistant and its folded modes. */
-    fun shortcuts(context: Context): List<String> {
-        val default = defaultAssistant(context)
-        val pinned = pinned(context)
-        val folded = foldedModes(default, pinned).toSet()
-        return pinned.filterNot { it == default || it in folded }
+    /** What the widget shows. Until chosen on its own, the same as the picker's pins. */
+    fun onWidget(context: Context): List<String> {
+        val prefs = context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
+        val stored = prefs.getString(Constants.WIDGET_SHORTCUTS_KEY, null)
+            ?: return pinned(context)
+        return stored.split(',').filter { it in AssistantsMap.assistantActivity }.distinct()
     }
 
-    /** Pinned modes of [default], such as Claude New chat, shown on the main button. */
-    fun foldedModes(default: String, pinned: List<String>): List<String> =
-        pinned.filter { AssistantsMap.assistantMode[it]?.first == default }.take(MAX_FOLDED_MODES)
+    fun setOnWidget(context: Context, keys: List<String>) {
+        context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit {
+            putString(Constants.WIDGET_SHORTCUTS_KEY, keys.distinct().joinToString(","))
+        }
+        AssistantWidgetUpdater.updateAllWidgets(context)
+    }
+
+    /** The order of the apps' cards on the Assistants screen, empty until arranged. */
+    fun cardOrder(context: Context): List<String> =
+        context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(Constants.ASSISTANT_ORDER_KEY, null)
+            ?.split(',')?.filter { it.isNotEmpty() }.orEmpty()
+
+    fun setCardOrder(context: Context, apps: List<String>) {
+        context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit {
+            putString(Constants.ASSISTANT_ORDER_KEY, apps.distinct().joinToString(","))
+        }
+    }
+
+    /** The widget's small buttons: what it shows, without the default assistant and its folded modes. */
+    fun shortcuts(context: Context): List<String> {
+        val default = defaultAssistant(context)
+        val shown = onWidget(context)
+        val folded = foldedModes(default, shown).toSet()
+        return shown.filterNot { it == default || it in folded }
+    }
+
+    /** Modes of [default] on the widget, such as Claude New chat, shown on the main button. */
+    fun foldedModes(default: String, shown: List<String>): List<String> =
+        shown.filter { AssistantsMap.assistantMode[it]?.first == default }.take(MAX_FOLDED_MODES)
 }
