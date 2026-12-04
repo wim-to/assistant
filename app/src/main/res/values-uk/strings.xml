@@ -181,4 +181,6 @@
     <string name="assistants_move">Перемістити %1$s</string>
     <string name="assistants_show_on_widget">Показувати %1$s у віджеті</string>
     <string name="assistants_pin_in_picker">Закріпити %1$s у виборі</string>
+    <string name="selector_show_grid">Показати сіткою</string>
+    <string name="selector_show_list">Показати списком</string>
 </resources>

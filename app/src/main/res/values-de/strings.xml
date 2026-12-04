@@ -121,4 +121,6 @@
     <string name="assistants_move">%1$s verschieben</string>
     <string name="assistants_show_on_widget">%1$s im Widget zeigen</string>
     <string name="assistants_pin_in_picker">%1$s in der Auswahl anheften</string>
+    <string name="selector_show_grid">Als Raster anzeigen</string>
+    <string name="selector_show_list">Als Liste anzeigen</string>
 </resources>

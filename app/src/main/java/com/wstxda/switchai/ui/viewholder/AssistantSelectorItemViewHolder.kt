@@ -22,10 +22,13 @@ class AssistantSelectorItemViewHolder(
         onAssistantClicked: (String) -> Unit,
         onPinClicked: (String) -> Unit,
         pinStyle: AssistantSelectorAdapter.PinStyle = AssistantSelectorAdapter.PinStyle.PIN,
+        half: Boolean = false,
     ) {
         val item = wrapper.assistantItem
         binding.assistantName.text = item.name
-        val subtitle = listOfNotNull(item.mode, item.note).joinToString(" · ")
+        // A half-width grid card keeps the mode, so two entries of one app stay apart, but drops
+        // the note, such as Instinct's "WhatsApp chat".
+        val subtitle = listOfNotNull(item.mode, item.note.takeUnless { half }).joinToString(" · ")
         binding.assistantMode.text = subtitle
         binding.assistantMode.isVisible = subtitle.isNotEmpty()
 

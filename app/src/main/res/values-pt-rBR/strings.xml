@@ -181,4 +181,6 @@
     <string name="assistants_move">Mover %1$s</string>
     <string name="assistants_show_on_widget">Mostrar %1$s no widget</string>
     <string name="assistants_pin_in_picker">Fixar %1$s no seletor</string>
+    <string name="selector_show_grid">Mostrar em grade</string>
+    <string name="selector_show_list">Mostrar em lista</string>
 </resources>

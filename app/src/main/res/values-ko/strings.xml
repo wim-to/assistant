@@ -181,4 +181,6 @@
     <string name="assistants_move">%1$s 이동</string>
     <string name="assistants_show_on_widget">위젯에 %1$s 표시</string>
     <string name="assistants_pin_in_picker">선택기에 %1$s 고정</string>
+    <string name="selector_show_grid">격자로 보기</string>
+    <string name="selector_show_list">목록으로 보기</string>
 </resources>

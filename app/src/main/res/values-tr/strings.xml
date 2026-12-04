@@ -181,4 +181,6 @@
     <string name="assistants_move">%1$s öğesini taşı</string>
     <string name="assistants_show_on_widget">%1$s öğesini widget\'ta göster</string>
     <string name="assistants_pin_in_picker">%1$s öğesini seçicide sabitle</string>
+    <string name="selector_show_grid">Izgara olarak göster</string>
+    <string name="selector_show_list">Liste olarak göster</string>
 </resources>

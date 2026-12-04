@@ -32,6 +32,29 @@
             android:textAlignment="center"
             tools:text="@string/assistant_selector_title" />
 
+        <!-- Switches between the list and the two-across grid; its icon shows the other layout. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/dialog_layout_toggle"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical|start"
+            android:layout_marginStart="12dp"
+            android:insetLeft="0dp"
+            android:insetTop="0dp"
+            android:insetRight="0dp"
+            android:insetBottom="0dp"
+            android:contentDescription="@string/selector_show_grid"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            app:backgroundTint="@android:color/transparent"
+            app:icon="@drawable/ic_grid"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="24dp"
+            app:iconTint="?attr/colorOnSurfaceVariant"
+            app:rippleColor="?attr/colorControlHighlight" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/dialog_settings"
             style="@style/Widget.Material3.Button.IconButton"

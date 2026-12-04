@@ -188,4 +188,6 @@
     <string name="assistants_move">Move %1$s</string>
     <string name="assistants_show_on_widget">Show %1$s on the widget</string>
     <string name="assistants_pin_in_picker">Pin %1$s in the picker</string>
+    <string name="selector_show_grid">Show as grid</string>
+    <string name="selector_show_list">Show as list</string>
 </resources>

@@ -18,6 +18,7 @@ object Constants {
     // Preferences keys: accessibility
 
     const val ACCESSIBILITY_VIBRATION_PREF_KEY = "accessibility_vibration"
+    const val PICKER_GRID_PREF_KEY = "picker_grid"
 
     // Preferences keys: shortcuts
 
