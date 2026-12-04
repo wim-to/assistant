@@ -181,4 +181,6 @@
     <string name="assistants_move">نقل %1$s</string>
     <string name="assistants_show_on_widget">عرض %1$s في الأداة</string>
     <string name="assistants_pin_in_picker">تثبيت %1$s في المنتقي</string>
+    <string name="selector_show_grid">عرض كشبكة</string>
+    <string name="selector_show_list">عرض كقائمة</string>
 </resources>

@@ -25,6 +25,34 @@ class AssistantSelectorAdapter(
     AssistantSelectorDiffCallback()
 ) {
 
+    /** Two-across grid: plain apps share a row, apps with modes keep a full-width row. */
+    var grid: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            spans = null
+            notifyItemRangeChanged(0, itemCount)
+        }
+
+    private var spans: IntArray? = null
+
+    override fun onCurrentListChanged(
+        previousList: MutableList<AssistantSelectorRecyclerView>,
+        currentList: MutableList<AssistantSelectorRecyclerView>,
+    ) {
+        spans = null
+    }
+
+    /** Columns the item at [position] takes out of [GRID_COLUMNS]. */
+    fun spanSize(position: Int): Int {
+        if (!grid) return GRID_COLUMNS
+        val sizes = spans ?: gridSpans(currentList.map(::isWide)).also { spans = it }
+        return sizes.getOrElse(position) { GRID_COLUMNS }
+    }
+
+    private fun isWide(item: AssistantSelectorRecyclerView) =
+        item !is AssistantSelectorRecyclerView.AssistantSelector || item.assistantItem.modes.isNotEmpty()
+
     override fun getItemViewType(position: Int) = when (getItem(position)) {
         is AssistantSelectorRecyclerView.CategoryHeader -> Constants.VIEW_TYPE_CATEGORY_HEADER
         is AssistantSelectorRecyclerView.AssistantSelector -> Constants.VIEW_TYPE_ASSISTANT_ITEM
@@ -60,7 +88,8 @@ class AssistantSelectorAdapter(
             )
 
             is AssistantSelectorRecyclerView.AssistantSelector -> (holder as AssistantSelectorItemViewHolder).bind(
-                item, onAssistantClicked, onPinClicked, pinStyle
+                item, onAssistantClicked, onPinClicked, pinStyle,
+                half = spanSize(position) == 1,
             )
 
             is AssistantSelectorRecyclerView.ReorderTip -> (holder as ReorderTipViewHolder).bind(
@@ -73,6 +102,30 @@ class AssistantSelectorAdapter(
         submitList(currentList.toMutableList().apply {
             Collections.swap(this, fromPosition, toPosition)
         })
+    }
+
+    companion object {
+        const val GRID_COLUMNS = 2
+
+        /**
+         * Span of each item in the two-across grid. Wide items take the whole row. A plain item
+         * that would sit alone, before a wide item or at the end, stretches over the row.
+         */
+        fun gridSpans(wide: List<Boolean>): IntArray {
+            val result = IntArray(wide.size)
+            var column = 0
+            wide.forEachIndexed { i, isWide ->
+                val alone = column == 0 && (i + 1 >= wide.size || wide[i + 1])
+                if (isWide || alone) {
+                    result[i] = GRID_COLUMNS
+                    column = 0
+                } else {
+                    result[i] = 1
+                    column = (column + 1) % GRID_COLUMNS
+                }
+            }
+            return result
+        }
     }
 
     /** PIN: pin and unpin. WIDGET: add and remove, on the Assistants screen. NONE: no button. */

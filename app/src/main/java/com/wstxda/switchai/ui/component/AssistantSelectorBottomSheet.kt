@@ -1,16 +1,20 @@
 package com.wstxda.switchai.ui.component
 
 import android.content.Intent
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.widget.TooltipCompat
+import androidx.core.content.edit
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.preference.PreferenceManager
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.divider.MaterialDivider
 import com.wstxda.switchai.R
@@ -19,7 +23,9 @@ import com.wstxda.switchai.databinding.DialogAssistantSelectorBinding
 import com.wstxda.switchai.ui.adapter.AssistantSelectorAdapter
 import com.wstxda.switchai.ui.adapter.AssistantSelectorRecyclerView
 import com.wstxda.switchai.utils.AssistantsMap
+import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.viewmodel.AssistantSelectorViewModel
+import kotlin.math.roundToInt
 
 class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBinding>() {
 
@@ -40,7 +46,30 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
         setupSettingsButton()
         setupSearch()
         setupRecyclerView()
+        setupLayoutToggle()
         setupObservers()
+    }
+
+    private val preferences by lazy { PreferenceManager.getDefaultSharedPreferences(requireContext()) }
+
+    /** The list or two-across grid, remembered; the button shows the layout it switches to. */
+    private fun setupLayoutToggle() {
+        applyLayout(preferences.getBoolean(Constants.PICKER_GRID_PREF_KEY, false))
+        binding.dialogLayoutToggle.setOnClickListener {
+            val grid = !assistantSelectorAdapter.grid
+            preferences.edit { putBoolean(Constants.PICKER_GRID_PREF_KEY, grid) }
+            applyLayout(grid)
+        }
+    }
+
+    private fun applyLayout(grid: Boolean) {
+        assistantSelectorAdapter.grid = grid
+        (binding.dialogRecyclerView.layoutManager as GridLayoutManager).spanSizeLookup.invalidateSpanIndexCache()
+        binding.dialogRecyclerView.invalidateItemDecorations()
+        val label = getString(if (grid) R.string.selector_show_list else R.string.selector_show_grid)
+        binding.dialogLayoutToggle.setIconResource(if (grid) R.drawable.ic_view_list else R.drawable.ic_grid)
+        binding.dialogLayoutToggle.contentDescription = label
+        TooltipCompat.setTooltipText(binding.dialogLayoutToggle, label)
     }
 
     private fun setupSettingsButton() {
@@ -74,7 +103,23 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             // Pins are added, removed and ordered on the Assistants screen in settings.
             pinStyle = AssistantSelectorAdapter.PinStyle.NONE,
         )
-        binding.dialogRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        val columns = AssistantSelectorAdapter.GRID_COLUMNS
+        binding.dialogRecyclerView.layoutManager = GridLayoutManager(requireContext(), columns).apply {
+            spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                override fun getSpanSize(position: Int) = assistantSelectorAdapter.spanSize(position)
+            }
+        }
+        // Cards side by side get the same 4dp gap as the rows have between them.
+        val halfGap = (2 * resources.displayMetrics.density).roundToInt()
+        binding.dialogRecyclerView.addItemDecoration(object : RecyclerView.ItemDecoration() {
+            override fun getItemOffsets(
+                outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State,
+            ) {
+                val params = view.layoutParams as GridLayoutManager.LayoutParams
+                if (params.spanSize == columns) return
+                if (params.spanIndex == 0) outRect.right = halfGap else outRect.left = halfGap
+            }
+        })
         binding.dialogRecyclerView.adapter = assistantSelectorAdapter
     }
 

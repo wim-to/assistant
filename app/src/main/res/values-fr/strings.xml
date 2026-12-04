@@ -121,4 +121,6 @@
     <string name="assistants_move">Déplacer %1$s</string>
     <string name="assistants_show_on_widget">Afficher %1$s sur le widget</string>
     <string name="assistants_pin_in_picker">Épingler %1$s dans le sélecteur</string>
+    <string name="selector_show_grid">Afficher en grille</string>
+    <string name="selector_show_list">Afficher en liste</string>
 </resources>
