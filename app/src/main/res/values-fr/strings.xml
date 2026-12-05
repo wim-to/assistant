@@ -69,9 +69,7 @@
     <string name="pref_selector_summary">Choisissez un assistant à chaque ouverture d’Assistant. Sinon, votre <b>assistant par défaut</b> s’ouvre directement.</string>
     <string name="pref_accessibility_vibration">Vibrer à l’ouverture</string>
     <string name="pref_shortcut_tile">Ajouter une vignette</string>
-    <string name="pref_shortcut_tile_summary">Une vignette dans les Réglages rapides pour ouvrir vos assistants</string>
     <string name="pref_shortcut_widget">Ajouter un widget</string>
-    <string name="pref_shortcut_widget_summary">Un widget sur l’écran d’accueil pour ouvrir vos assistants</string>
     <string name="theme_select">Thème</string>
     <string name="theme_system">Système</string>
     <string name="theme_light">Clair</string>

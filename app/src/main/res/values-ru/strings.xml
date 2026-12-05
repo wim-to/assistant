@@ -96,10 +96,8 @@
     <!--shortcuts-->
 
     <string name="pref_shortcut_tile">Добавить плитку ассистента</string>
-    <string name="pref_shortcut_tile_summary">Добавить плитку в панель быстрых настроек для удобного доступа к вашим ассистентам</string>
 
     <string name="pref_shortcut_widget">Добавить виджет ассистента</string>
-    <string name="pref_shortcut_widget_summary">Добавить виджет на главный экран для быстрого доступа к вашим ассистентам</string>
 
     <!--themes-->
 

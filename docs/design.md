@@ -15,3 +15,21 @@ XML preferences rather than Compose.
   choice, without a white detail inside. The splash screen shows the same icon.
 - Languages: English, Dutch, French, German, Spanish and Italian, plus the upstream
   translations (Arabic, Korean, Brazilian Portuguese, Russian, Turkish, Ukrainian).
+
+## Subtext under settings rows
+
+This app's rule for the supporting line under a settings row (Android's settings guidelines:
+show the status, keep explanations brief, longer ones go elsewhere).
+
+1. A row that holds a value (choice, text, time) shows the current value.
+2. A row that opens another settings page shows that page's current state when it has a
+   meaningful one (Settings › Assistants shows the main assistant, Appearance shows the theme).
+   A page with no single state (Shortcuts) has no subtext. Never a list of what is inside the
+   page and never a description of it.
+3. A switch or action row gets subtext only for a consequence, where data goes, or a term people
+   may not know: one short sentence, never restating the label or what tapping does.
+4. A longer explanation goes in footer text below the row (the info row with the info icon in
+   `preference_material_info_bottom`, as under "Set as digital assistant") or on the page the
+   row opens, never under the row itself.
+
+Kept as they are: the Dynamic color line from the shared wording, warnings and errors.

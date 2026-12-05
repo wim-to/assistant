@@ -96,10 +96,8 @@
     <!--shortcuts-->
 
     <string name="pref_shortcut_tile">Adicionar bloco do assistente</string>
-    <string name="pref_shortcut_tile_summary">Adicione um bloco ao painel de configurações rápidas para facilitar o acesso aos seus assistentes</string>
 
     <string name="pref_shortcut_widget">Adicionar widget do assistente</string>
-    <string name="pref_shortcut_widget_summary">Adicione um widget à sua tela inicial para acessar rapidamente os seus assistentes</string>
 
     <!--themes-->
 

@@ -31,13 +31,6 @@
         app:layout="@layout/preference_material_add_shortcut" />
 
     <Preference
-        android:icon="@drawable/ic_info"
-        android:layout="@layout/preference_material_info_bottom"
-        android:selectable="false"
-        android:key="shortcut_tile_info"
-        android:title="@string/pref_shortcut_tile_summary" />
-
-    <Preference
         android:icon="@drawable/header_widget"
         android:selectable="false"
         android:layout="@layout/preference_material_header" />
@@ -47,10 +40,4 @@
         android:key="shortcut_widget"
         android:title="@string/pref_shortcut_widget"
         app:layout="@layout/preference_material_add_shortcut" />
-
-    <Preference
-        android:icon="@drawable/ic_info"
-        android:layout="@layout/preference_material_info_bottom"
-        android:selectable="false"
-        android:title="@string/pref_shortcut_widget_summary" />
 </androidx.preference.PreferenceScreen>

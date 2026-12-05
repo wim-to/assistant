@@ -96,10 +96,8 @@
     <!--shortcuts-->
 
     <string name="pref_shortcut_tile">Asistan kutucuğu ekle</string>
-    <string name="pref_shortcut_tile_summary">Asistanlarınıza kolay erişim için hızlı ayarlar paneline bir kutucuk ekleyin</string>
 
     <string name="pref_shortcut_widget">Asistan widget\'ı ekle</string>
-    <string name="pref_shortcut_widget_summary">Asistanlarınıza hızlı erişim için ana ekranınıza bir widget ekleyin</string>
 
     <!--themes-->
 

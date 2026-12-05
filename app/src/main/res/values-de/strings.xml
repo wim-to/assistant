@@ -69,9 +69,7 @@
     <string name="pref_selector_summary">Wähle bei jedem Öffnen von Assistant einen Assistenten aus. Ist das aus, öffnet sich direkt dein <b>Standardassistent</b>.</string>
     <string name="pref_accessibility_vibration">Beim Öffnen vibrieren</string>
     <string name="pref_shortcut_tile">Kachel hinzufügen</string>
-    <string name="pref_shortcut_tile_summary">Eine Kachel in den Schnelleinstellungen für schnellen Zugriff auf deine Assistenten</string>
     <string name="pref_shortcut_widget">Widget hinzufügen</string>
-    <string name="pref_shortcut_widget_summary">Ein Widget auf dem Startbildschirm für schnellen Zugriff auf deine Assistenten</string>
     <string name="theme_select">Design</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
