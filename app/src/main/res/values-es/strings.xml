@@ -99,8 +99,6 @@
     <string name="widget_launcher_not_supported">Tu launcher no permite fijar widgets</string>
     <string name="assistant_open_error">No se ha podido abrir el asistente</string>
     <string name="assistant_application_not_found">App no encontrada. Instálala primero.</string>
-    <string name="widget_assistants_title">Asistentes</string>
-    <string name="widget_default_assistant">Asistente predeterminado</string>
     <string name="widget_all_assistants">Todos los asistentes</string>
     <string name="widget_more_label">Todos</string>
     <string name="widget_open_assistant">Abrir %1$s</string>

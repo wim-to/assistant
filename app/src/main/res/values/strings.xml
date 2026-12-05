@@ -168,8 +168,6 @@
     <string name="widget_description">Your default assistant and the ones you pin, each one tap away</string>
     <!--pinning widget-->
     <string name="widget_launcher_not_supported">Your launcher does not support widget pinning</string>
-    <string name="widget_assistants_title">Assistants</string>
-    <string name="widget_default_assistant">Default assistant</string>
     <string name="widget_all_assistants">All assistants</string>
     <string name="widget_more_label">All</string>
     <string name="widget_open_assistant">Open %1$s</string>

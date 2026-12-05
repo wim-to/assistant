@@ -159,8 +159,6 @@
 
     <string name="assistant_open_error">تعذّر فتح المساعد</string>
     <string name="assistant_application_not_found">لم يتم العثور على التطبيق. برجاء تثبيته أولا.</string>
-    <string name="widget_assistants_title">المساعدون</string>
-    <string name="widget_default_assistant">المساعد الافتراضي</string>
     <string name="widget_all_assistants">كل المساعدين</string>
     <string name="widget_more_label">الكل</string>
     <string name="widget_open_assistant">فتح %1$s</string>

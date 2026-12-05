@@ -159,8 +159,6 @@
 
     <string name="assistant_open_error">Не вдалося відкрити асистента</string>
     <string name="assistant_application_not_found">Застосунок не знайдено. Будь ласка, спочатку встановіть його.</string>
-    <string name="widget_assistants_title">Асистенти</string>
-    <string name="widget_default_assistant">Асистент за замовчуванням</string>
     <string name="widget_all_assistants">Усі асистенти</string>
     <string name="widget_more_label">Усі</string>
     <string name="widget_open_assistant">Відкрити %1$s</string>

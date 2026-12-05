@@ -16,7 +16,7 @@
         android:baselineAligned="false"
         android:orientation="horizontal">
 
-        <LinearLayout
+        <RelativeLayout
             android:id="@+id/button_assistant"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -24,43 +24,33 @@
             android:background="@drawable/widget_assistants_hero"
             android:clickable="true"
             android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp">
+            android:padding="12dp">
 
-            <FrameLayout
-                android:layout_width="34dp"
-                android:layout_height="34dp">
-
-                <ImageView
-                    android:id="@+id/button_assistant_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"
-                    android:tint="@color/widget_on_primary"
-                    tools:ignore="UseAppTint"
-                    tools:src="@drawable/ic_assistant" />
-            </FrameLayout>
+            <ImageView
+                android:id="@+id/button_assistant_icon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:importantForAccessibility="no"
+                android:tint="@color/widget_on_primary"
+                tools:ignore="UseAppTint"
+                tools:src="@drawable/ic_assistant" />
 
             <TextView
                 android:id="@+id/button_assistant_title"
-                android:layout_width="0dp"
-                android:layout_weight="1"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
+                android:layout_alignParentBottom="true"
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
                 android:textColor="@color/widget_on_primary"
-                android:textSize="16sp"
+                android:textSize="17sp"
                 tools:text="@string/assistant_label" />
-        </LinearLayout>
+        </RelativeLayout>
 
         <FrameLayout
             android:id="@+id/button_mode"
-            android:layout_width="44dp"
+            android:layout_width="52dp"
             android:layout_height="match_parent"
             android:layout_marginStart="2dp"
             android:background="@drawable/widget_split_block_end"
@@ -81,7 +71,7 @@
 
         <FrameLayout
             android:id="@+id/button_mode_2"
-            android:layout_width="44dp"
+            android:layout_width="52dp"
             android:layout_height="match_parent"
             android:layout_marginStart="2dp"
             android:background="@drawable/widget_split_block_end"

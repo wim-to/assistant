@@ -159,8 +159,6 @@
 
     <string name="assistant_open_error">Asistan açılamadı</string>
     <string name="assistant_application_not_found">Uygulama bulunamadı. Lütfen önce yükleyin.</string>
-    <string name="widget_assistants_title">Asistanlar</string>
-    <string name="widget_default_assistant">Varsayılan asistan</string>
     <string name="widget_all_assistants">Tüm asistanlar</string>
     <string name="widget_more_label">Tümü</string>
     <string name="widget_open_assistant">%1$s uygulamasını aç</string>

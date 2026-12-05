@@ -129,12 +129,12 @@
 
                 <ImageView
                     android:id="@+id/slot_1_icon"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="center"
                     android:background="@drawable/widget_assistants_circle"
                     android:importantForAccessibility="no"
-                    android:padding="11dp"
+                    android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:tint="@color/widget_on_pin_container"
                     tools:ignore="UseAppTint"
@@ -152,12 +152,12 @@
 
                 <ImageView
                     android:id="@+id/slot_2_icon"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="center"
                     android:background="@drawable/widget_assistants_circle"
                     android:importantForAccessibility="no"
-                    android:padding="11dp"
+                    android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:tint="@color/widget_on_pin_container"
                     tools:ignore="UseAppTint"
@@ -175,12 +175,12 @@
 
                 <ImageView
                     android:id="@+id/slot_3_icon"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:layout_gravity="center"
                     android:background="@drawable/widget_assistants_circle"
                     android:importantForAccessibility="no"
-                    android:padding="11dp"
+                    android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:tint="@color/widget_on_pin_container"
                     tools:ignore="UseAppTint"
