@@ -49,6 +49,7 @@
             android:maxLines="2"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="?attr/colorOnSecondaryContainer" />
+
     </LinearLayout>
 
     <com.google.android.material.chip.ChipGroup
@@ -59,7 +60,7 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/row_widget_chip"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.App.Chip.AssistantToggle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/assistants_chip_widget"
@@ -68,7 +69,7 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/row_picker_chip"
-            style="@style/Widget.Material3.Chip.Filter"
+            style="@style/Widget.App.Chip.AssistantToggle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/assistants_chip_picker"

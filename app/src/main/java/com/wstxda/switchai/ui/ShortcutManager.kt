@@ -15,6 +15,7 @@ import com.wstxda.switchai.R
 import com.wstxda.switchai.activity.AssistantSelectorActivity
 import com.wstxda.switchai.service.AssistantService
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
+import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.widget.utils.WidgetAssistants
 
 class ShortcutManager(private val context: Context) {
@@ -25,43 +26,51 @@ class ShortcutManager(private val context: Context) {
             return
         }
 
-        val defaultAssistant = WidgetAssistants.defaultAssistant(context)
-        val assistantShortcut = createShortcut(
-            id = "assistant_shortcut",
-            label = resources.getAssistantFullName(defaultAssistant),
-            longLabel = null,
-            iconRes = resources.getAssistantIcon(defaultAssistant),
-            target = AssistantService::class.java
-        )
-
-        val selectorShortcut = createShortcut(
+        // The picker first, then the assistants in the order of the Assistants screen. Launchers
+        // show only the first few.
+        val max = ShortcutManagerCompat.getMaxShortcutCountPerActivity(context)
+        val selector = createShortcut(
             id = "assistant_selector_shortcut",
             label = context.getString(R.string.assistant_label_selector),
             longLabel = context.getString(R.string.assistant_label_long_selector),
             iconRes = R.drawable.ic_select,
-            target = AssistantSelectorActivity::class.java
+            target = AssistantSelectorActivity::class.java,
+            rank = 0,
         )
-
-        assistantShortcut?.let {
-            ShortcutManagerCompat.pushDynamicShortcut(context, it)
+        val assistants = WidgetAssistants.launcherShortcuts(context).mapIndexed { index, key ->
+            createShortcut(
+                id = "assistant_$key",
+                label = resources.getAssistantMode(key) ?: resources.getAssistantName(key),
+                longLabel = resources.getAssistantFullName(key),
+                iconRes = resources.getAssistantIcon(key),
+                target = AssistantService::class.java,
+                assistantKey = key,
+                rank = index + 1,
+            )
         }
-        selectorShortcut?.let {
-            ShortcutManagerCompat.pushDynamicShortcut(context, it)
-        }
+        val shortcuts = (listOf(selector) + assistants).filterNotNull().take(max)
+        runCatching { ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts) }
     }
 
     private fun createShortcut(
-        id: String, label: String?, longLabel: String?, iconRes: Int?, target: Class<*>
+        id: String,
+        label: String?,
+        longLabel: String?,
+        iconRes: Int?,
+        target: Class<*>,
+        assistantKey: String? = null,
+        rank: Int = 0,
     ): ShortcutInfoCompat? {
         if (label.isNullOrEmpty() || iconRes == null) return null
 
         val intent = Intent(context, target).apply {
             action = Intent.ACTION_VIEW
             putExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID, id)
+            assistantKey?.let { putExtra(Constants.EXTRA_ASSISTANT_KEY, it) }
         }
 
         return ShortcutInfoCompat.Builder(context, id).setShortLabel(label)
-            .setLongLabel(longLabel ?: label).setIcon(createAdaptiveIcon(iconRes)).setIntent(intent)
+            .setLongLabel(longLabel ?: label).setRank(rank).setIcon(createAdaptiveIcon(iconRes)).setIntent(intent)
             .build()
     }
 

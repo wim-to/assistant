@@ -63,9 +63,6 @@
     <string name="pref_screen_assistants">Assistants</string>
     <string name="pref_screen_shortcuts">Raccourcis</string>
     <string name="pref_footer_credit">Basé sur SwitchAI de WSTxda · Licence GPL-3.0</string>
-    <string name="pref_digital_assistant">Assistant par défaut</string>
-    <string name="pref_setup_digital_assistant">Configurer l’assistant numérique</string>
-    <string name="pref_setup_digital_assistant_summary">Définir Assistant comme application d’assistant numérique par défaut</string>
     <string name="pref_theme">Thème</string>
     <string name="pref_dynamic_color">Couleurs dynamiques</string>
     <string name="pref_dynamic_color_summary">Utiliser les couleurs du fond d’écran</string>
@@ -123,4 +120,7 @@
     <string name="assistants_pin_in_picker">Épingler %1$s dans le sélecteur</string>
     <string name="selector_show_grid">Afficher en grille</string>
     <string name="selector_show_list">Afficher en liste</string>
+    <string name="pref_shortcut_assistant">Définir comme assistant numérique</string>
+    <string name="pref_shortcut_assistant_done">Assistant est votre assistant numérique</string>
+    <string name="pref_shortcut_assistant_summary">Faites d\'Assistant votre application d\'assistant numérique par défaut. Le sélecteur s\'ouvre alors quand vous maintenez le bouton Marche/Arrêt ou balayez depuis un coin inférieur.</string>
 </resources>

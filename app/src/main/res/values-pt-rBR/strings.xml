@@ -75,10 +75,7 @@
 
     <!--digital assistant header-->
 
-    <string name="pref_digital_assistant">Assistente padrão</string>
     <!--setup-->
-    <string name="pref_setup_digital_assistant">Configurar assistente digital</string>
-    <string name="pref_setup_digital_assistant_summary">Definir o Assistant como o aplicativo de assistente digital padrão</string>
 
     <!--appearance-->
 
@@ -183,4 +180,7 @@
     <string name="assistants_pin_in_picker">Fixar %1$s no seletor</string>
     <string name="selector_show_grid">Mostrar em grade</string>
     <string name="selector_show_list">Mostrar em lista</string>
+    <string name="pref_shortcut_assistant">Definir como assistente digital</string>
+    <string name="pref_shortcut_assistant_done">O Assistant é seu assistente digital</string>
+    <string name="pref_shortcut_assistant_summary">Torne o Assistant seu app de assistente digital padrão. O seletor abre quando você mantém o botão liga/desliga pressionado ou desliza de um canto inferior.</string>
 </resources>

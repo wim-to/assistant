@@ -4,8 +4,8 @@
     android:tint="?attr/colorOnSurfaceVariant"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Three stacked rows: the picker shown as a list. -->
+    <!-- Two stacked rows: the picker shown as a list. -->
     <path
         android:fillColor="@android:color/white"
-        android:pathData="M4.6,4L19.4,4A1.6,1.6 0,0 1,21 5.6L21,6.6A1.6,1.6 0,0 1,19.4 8.2L4.6,8.2A1.6,1.6 0,0 1,3 6.6L3,5.6A1.6,1.6 0,0 1,4.6 4ZM4.6,9.9L19.4,9.9A1.6,1.6 0,0 1,21 11.5L21,12.5A1.6,1.6 0,0 1,19.4 14.1L4.6,14.1A1.6,1.6 0,0 1,3 12.5L3,11.5A1.6,1.6 0,0 1,4.6 9.9ZM4.6,15.8L19.4,15.8A1.6,1.6 0,0 1,21 17.4L21,18.4A1.6,1.6 0,0 1,19.4 20L4.6,20A1.6,1.6 0,0 1,3 18.4L3,17.4A1.6,1.6 0,0 1,4.6 15.8Z" />
+        android:pathData="M5,4h14a2,2 0,0 1,2 2v3.5a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2V6a2,2 0,0 1,2 -2zM5,12.5h14a2,2 0,0 1,2 2V18a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2v-3.5a2,2 0,0 1,2 -2z" />
 </vector>

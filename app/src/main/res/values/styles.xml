@@ -29,4 +29,16 @@
     <style name="Theme.Component.BottomSheet.Modal" parent="@style/Widget.Material3.BottomSheet">
         <item name="backgroundTint">?attr/colorSurfaceContainer</item>
     </style>
+
+    <!--on/off chips on the Assistants cards: filled primary when on, outlined when off-->
+    <style name="Widget.App.Chip.AssistantToggle" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/assistant_chip_background</item>
+        <item name="chipStrokeColor">@color/assistant_chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/assistant_chip_content</item>
+        <item name="chipIconTint">@color/assistant_chip_content</item>
+        <item name="checkedIconTint">@color/assistant_chip_content</item>
+        <item name="checkedIconVisible">true</item>
+        <item name="elevation">0dp</item>
+    </style>
 </resources>

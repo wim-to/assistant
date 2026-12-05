@@ -63,9 +63,6 @@
     <string name="pref_screen_assistants">Assistenti</string>
     <string name="pref_screen_shortcuts">Scorciatoie</string>
     <string name="pref_footer_credit">Basato su SwitchAI di WSTxda · Licenza GPL-3.0</string>
-    <string name="pref_digital_assistant">Assistente predefinito</string>
-    <string name="pref_setup_digital_assistant">Configura assistente digitale</string>
-    <string name="pref_setup_digital_assistant_summary">Imposta Assistant come app di assistente digitale predefinita</string>
     <string name="pref_theme">Tema</string>
     <string name="pref_dynamic_color">Colori dinamici</string>
     <string name="pref_dynamic_color_summary">Usa i colori dello sfondo</string>
@@ -123,4 +120,7 @@
     <string name="assistants_pin_in_picker">Fissa %1$s nel selettore</string>
     <string name="selector_show_grid">Mostra come griglia</string>
     <string name="selector_show_list">Mostra come elenco</string>
+    <string name="pref_shortcut_assistant">Imposta come assistente digitale</string>
+    <string name="pref_shortcut_assistant_done">Assistant è il tuo assistente digitale</string>
+    <string name="pref_shortcut_assistant_summary">Rendi Assistant la tua app di assistente digitale predefinita. Il selettore si apre quando tieni premuto il tasto di accensione o scorri da un angolo in basso.</string>
 </resources>
