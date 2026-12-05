@@ -392,20 +392,20 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1,
         ),
 
-        /** 3×2: two columns, three pins and the picker, names only. */
-        GRID_MEDIUM(
+        /** 4×2: three columns, five pins and the picker; the mode segment as a glyph. */
+        GRID_WIDE(
             R.layout.widget_assistants_grid, Kind.GRID, Shape.HERO,
-            slots = listOf(0, 1, 3), slotsInLayout = 5,
+            slots = listOf(0, 1, 2, 3, 4), slotsInLayout = 5, subtitles = true,
         ),
 
-        /** 4×2 and wider: three columns, five pins and the picker, with subtitles. */
-        GRID_WIDE(
+        /** 5×2 and wider: as 4×2, with room to name the mode. */
+        GRID_FULL(
             R.layout.widget_assistants_grid, Kind.GRID, Shape.HERO,
             slots = listOf(0, 1, 2, 3, 4), slotsInLayout = 5, subtitles = true, modeLabel = true,
         ),
 
         /** Three rows or more: the split bar on top, a grid of every pin under it. */
-        TALL_NARROW(R.layout.widget_assistants_tall, Kind.TALL, Shape.BLOCK, maxModes = 1),
+        TALL_NARROW(R.layout.widget_assistants_tall_narrow, Kind.TALL, Shape.PILL, maxModes = 1),
         TALL_WIDE(R.layout.widget_assistants_tall, Kind.TALL, Shape.BLOCK, modeLabel = true);
 
         companion object {
@@ -416,10 +416,11 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                 return when {
                     column == 0 -> TINY
                     row >= 3 -> if (column == 1) TALL_NARROW else TALL_WIDE
+                    // 3×2 is too narrow for the hero tile beside a grid, so it uses the 2×2 layout.
                     row == 2 -> when (column) {
-                        1 -> SQUARE
-                        2 -> GRID_MEDIUM
-                        else -> GRID_WIDE
+                        1, 2 -> SQUARE
+                        3 -> GRID_WIDE
+                        else -> GRID_FULL
                     }
                     else -> {
                         val short = row == 0
