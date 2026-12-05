@@ -39,9 +39,9 @@
     <string name="mode_ai_mode">AI Mode</string>
     <string name="mode_ai" translatable="false">AI</string>
     <string name="clauder" translatable="false">Clauder</string>
-    <string name="clauder_new_note">Clauder · New note</string>
+    <string name="clauder_issues">Clauder · Issues</string>
     <string name="clauder_sessions">Clauder · Sessions</string>
-    <string name="mode_new_note">New note</string>
+    <string name="mode_issues">Issues</string>
     <string name="mode_sessions">Sessions</string>
     <string name="kimi">Kimi</string>
     <string name="kruti">Kruti</string>

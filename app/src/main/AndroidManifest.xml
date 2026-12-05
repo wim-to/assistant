@@ -348,10 +348,10 @@
             android:theme="@style/AppTheme.Transparent" />
 
         <activity
-            android:name=".assistant.ClauderNewNoteAssistant"
+            android:name=".assistant.ClauderIssuesAssistant"
             android:excludeFromRecents="true"
             android:exported="false"
-            android:label="@string/clauder_new_note"
+            android:label="@string/clauder_issues"
             android:launchMode="singleTop"
             android:noHistory="true"
             android:theme="@style/AppTheme.Transparent" />

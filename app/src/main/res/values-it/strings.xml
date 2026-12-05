@@ -109,9 +109,9 @@
     <string name="widget_settings_main_button">Pulsante principale</string>
     <string name="widget_settings_add">Aggiungi %1$s al widget</string>
     <string name="widget_settings_remove">Rimuovi %1$s dal widget</string>
-    <string name="clauder_new_note">Clauder · Nuova nota</string>
+    <string name="clauder_issues">Clauder · Issue</string>
     <string name="clauder_sessions">Clauder · Sessioni</string>
-    <string name="mode_new_note">Nuova nota</string>
+    <string name="mode_issues">Issue</string>
     <string name="mode_sessions">Sessioni</string>
     <string name="assistants_chip_widget">Widget</string>
     <string name="assistants_chip_picker">Selettore</string>

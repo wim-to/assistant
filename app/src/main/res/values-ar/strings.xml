@@ -169,9 +169,9 @@
     <string name="widget_settings_main_button">الزر الرئيسي</string>
     <string name="widget_settings_add">إضافة %1$s إلى الأداة</string>
     <string name="widget_settings_remove">إزالة %1$s من الأداة</string>
-    <string name="clauder_new_note">Clauder · ملاحظة جديدة</string>
+    <string name="clauder_issues">Clauder · المشكلات</string>
     <string name="clauder_sessions">Clauder · الجلسات</string>
-    <string name="mode_new_note">ملاحظة جديدة</string>
+    <string name="mode_issues">المشكلات</string>
     <string name="mode_sessions">الجلسات</string>
     <string name="assistants_chip_widget">الأداة</string>
     <string name="assistants_chip_picker">المنتقي</string>

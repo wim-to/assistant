@@ -48,4 +48,4 @@ Build: keystore secrets only in `release.yml`. App: none.
 No network from the app. It starts other apps/browser with: `market://details`, `https://www.google.com/search`, `https://www.google.com/gasearch`, `https://chatgpt.com`, `https://claude.ai`, `claude://code/new`, `https://github.com/wimvdon/assistant`.
 
 ## Third-party entry points the app depends on (hard-coded)
-49 launcher classes via `createAssistantIntent(...)`, `com.whatsapp.Conversation` with a fixed JID (Instinct), `to.wim.clauder.MainActivity` plus actions `to.wim.clauder.action.NEW_NOTE` / `SESSIONS` (exist in `/home/user/clauder` `shortcuts/AppLaunch.kt:18-19`), `notion.local.id.OPEN_NOTION_AI`.
+49 launcher classes via `createAssistantIntent(...)`, `com.whatsapp.Conversation` with a fixed JID (Instinct), `to.wim.clauder.MainActivity` plus actions `to.wim.clauder.action.ISSUES` / `SESSIONS` (defined in Clauder's `shortcuts/AppLaunch.kt`), `notion.local.id.OPEN_NOTION_AI`.
