@@ -62,7 +62,6 @@ object AssistantsMap {
         "claude_code_assistant" to ClaudeCodeAssistant::class.java,
         "google_ai_mode_assistant" to GoogleAIModeAssistant::class.java,
         "notion_ai_assistant" to NotionAIAssistant::class.java,
-        "clauder_new_note_assistant" to ClauderIssuesAssistant::class.java,
         "clauder_sessions_assistant" to ClauderSessionsAssistant::class.java,
     )
 
@@ -123,7 +122,6 @@ object AssistantsMap {
         "claude_code_assistant" to "com.anthropic.claude",
         "google_ai_mode_assistant" to "com.google.android.googlequicksearchbox",
         "notion_ai_assistant" to "notion.id",
-        "clauder_new_note_assistant" to "to.wim.clauder",
         "clauder_sessions_assistant" to "to.wim.clauder",
     )
 
@@ -135,7 +133,6 @@ object AssistantsMap {
         "claude_code_assistant" to ("claude_assistant" to R.string.mode_code),
         "google_ai_mode_assistant" to ("google_assistant" to R.string.mode_ai_mode),
         "notion_ai_assistant" to ("notion_assistant" to R.string.mode_ai),
-        "clauder_new_note_assistant" to ("clauder_assistant" to R.string.mode_issues),
         "clauder_sessions_assistant" to ("clauder_assistant" to R.string.mode_sessions),
     )
 }

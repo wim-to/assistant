@@ -167,9 +167,7 @@
     <string name="widget_settings_main_button">Головна кнопка</string>
     <string name="widget_settings_add">Додати %1$s на віджет</string>
     <string name="widget_settings_remove">Прибрати %1$s з віджета</string>
-    <string name="clauder_issues">Clauder · Задачі</string>
     <string name="clauder_sessions">Clauder · Сесії</string>
-    <string name="mode_issues">Задачі</string>
     <string name="mode_sessions">Сесії</string>
     <string name="assistants_chip_widget">Віджет</string>
     <string name="assistants_chip_picker">Вибір</string>
