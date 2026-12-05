@@ -2,11 +2,10 @@ package com.wstxda.switchai.ui.component
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.res.ColorStateList
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.ViewGroup
+import androidx.core.content.edit
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -14,7 +13,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
-import com.google.android.material.color.MaterialColors
 import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.ItemAssistantCardBinding
 import com.wstxda.switchai.databinding.ItemAssistantCardRowBinding
@@ -22,6 +20,7 @@ import com.wstxda.switchai.logic.AssistantGroups
 import com.wstxda.switchai.logic.PackageChecker
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.ui.utils.VibrationService.buttonVibration
+import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.widget.utils.WidgetAssistants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -31,8 +30,9 @@ import kotlin.math.roundToInt
 /**
  * The Assistants screen's cards: one per installed app, with the app and its modes, each with a
  * Widget chip (shown on the widget) and a Picker chip (pinned in the picker). Dragging a card
- * reorders both. The home button beside a name makes it the widget's main button; that entry is
- * always on the widget, so its chip reads "Main button" and can't be turned off.
+ * reorders both. The first entry of the top card is the widget's main button: it is always on the
+ * widget, so its chip reads "Main button" and can't be turned off. Dragging another card to the
+ * top makes that app the main button.
  * Changes save at once.
  */
 class AssistantCardsEditor(private val context: Context) {
@@ -76,6 +76,8 @@ class AssistantCardsEditor(private val context: Context) {
         val order = WidgetAssistants.cardOrder(app)
             .ifEmpty { (onWidget + pinned).map(AssistantGroups::appOf).distinct() }
         groups = AssistantGroups.group(installed, order, resources::getAssistantName)
+        moveDefaultToTopOnce(app)
+        syncMainButton()
         publish()
     }
 
@@ -83,13 +85,6 @@ class AssistantCardsEditor(private val context: Context) {
         if (key == defaultKey) return
         onWidget = if (key in onWidget) onWidget - key else onWidget + key
         WidgetAssistants.setOnWidget(context, AssistantGroups.arrange(onWidget, groups))
-        publish()
-    }
-
-    private fun makeMain(key: String) {
-        if (key == defaultKey) return
-        defaultKey = key
-        WidgetAssistants.setDefaultAssistant(context, key)
         publish()
     }
 
@@ -107,7 +102,33 @@ class AssistantCardsEditor(private val context: Context) {
         pinned = AssistantGroups.arrange(pinned, groups)
         WidgetAssistants.setOnWidget(context, onWidget)
         WidgetAssistants.setPinned(context, pinned)
+        syncMainButton()
         publish()
+    }
+
+    /**
+     * Before 0.18 the main button was chosen separately. Bring its card to the top once, so the
+     * main button stays the same after updating.
+     */
+    private fun moveDefaultToTopOnce(app: Context) {
+        val prefs = app.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
+        if (prefs.getBoolean(Constants.MAIN_IS_TOP_CARD_KEY, false)) return
+        val stored = WidgetAssistants.defaultAssistant(app)
+        val index = groups.indexOfFirst { stored in it }
+        if (index > 0) {
+            groups = listOf(groups[index]) + groups.filterIndexed { i, _ -> i != index }
+            WidgetAssistants.setCardOrder(app, groups.map { AssistantGroups.appOf(it.first()) })
+        }
+        prefs.edit { putBoolean(Constants.MAIN_IS_TOP_CARD_KEY, true) }
+    }
+
+    /** The main button is the first entry of the top card. */
+    private fun syncMainButton() {
+        val first = groups.firstOrNull()?.firstOrNull() ?: return
+        if (first != defaultKey) {
+            defaultKey = first
+            WidgetAssistants.setDefaultAssistant(context, first)
+        }
     }
 
     private fun publish() {
@@ -180,32 +201,6 @@ class AssistantCardsEditor(private val context: Context) {
             row.rowName.text = item.title
             row.rowIcon.setImageResource(if (item.iconRes != 0) item.iconRes else R.drawable.ic_assistant)
 
-            row.rowMainButton.apply {
-                setImageResource(if (item.isMain) R.drawable.ic_home_filled else R.drawable.ic_home)
-                if (item.isMain) {
-                    setBackgroundResource(R.drawable.bg_main_button_on)
-                } else {
-                    setBackgroundResource(selectableBorderless)
-                }
-                imageTintList = ColorStateList.valueOf(
-                    MaterialColors.getColor(
-                        this,
-                        if (item.isMain) com.google.android.material.R.attr.colorOnPrimary
-                        else com.google.android.material.R.attr.colorOnSecondaryContainer,
-                    )
-                )
-                contentDescription = context.getString(
-                    if (item.isMain) R.string.assistants_is_main else R.string.assistants_make_main,
-                    fullName,
-                )
-                setOnClickListener {
-                    if (!item.isMain) {
-                        it.context.buttonVibration()
-                        makeMain(item.key)
-                    }
-                }
-            }
-
             row.rowWidgetChip.text = context.getString(
                 if (item.isMain) R.string.widget_settings_main_button else R.string.assistants_chip_widget
             )
@@ -232,12 +227,6 @@ class AssistantCardsEditor(private val context: Context) {
                 onToggle()
             }
         }
-    }
-
-    private val selectableBorderless: Int by lazy {
-        TypedValue().also {
-            context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, it, true)
-        }.resourceId
     }
 
     private fun dp(value: Int) = (value * context.resources.displayMetrics.density).roundToInt()

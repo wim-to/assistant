@@ -123,6 +123,4 @@
     <string name="pref_shortcut_assistant">Als digitalen Assistenten einrichten</string>
     <string name="pref_shortcut_assistant_done">Assistant ist dein digitaler Assistent</string>
     <string name="pref_shortcut_assistant_summary">Mach Assistant zu deiner Standard-App für den digitalen Assistenten. Dann öffnet sich die Auswahl, wenn du die Ein/Aus-Taste gedrückt hältst oder aus einer unteren Ecke wischst.</string>
-    <string name="assistants_make_main">%1$s zur Haupttaste des Widgets machen</string>
-    <string name="assistants_is_main">%1$s ist die Haupttaste des Widgets</string>
 </resources>

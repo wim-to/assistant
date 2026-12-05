@@ -123,6 +123,4 @@
     <string name="pref_shortcut_assistant">Imposta come assistente digitale</string>
     <string name="pref_shortcut_assistant_done">Assistant è il tuo assistente digitale</string>
     <string name="pref_shortcut_assistant_summary">Rendi Assistant la tua app di assistente digitale predefinita. Il selettore si apre quando tieni premuto il tasto di accensione o scorri da un angolo in basso.</string>
-    <string name="assistants_make_main">Rendi %1$s il pulsante principale del widget</string>
-    <string name="assistants_is_main">%1$s è il pulsante principale del widget</string>
 </resources>

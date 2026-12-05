@@ -183,6 +183,4 @@
     <string name="pref_shortcut_assistant">디지털 어시스턴트로 설정</string>
     <string name="pref_shortcut_assistant_done">Assistant가 디지털 어시스턴트입니다</string>
     <string name="pref_shortcut_assistant_summary">Assistant를 기본 디지털 어시스턴트 앱으로 설정하세요. 전원 버튼을 길게 누르거나 아래쪽 모서리에서 스와이프하면 선택 화면이 열립니다.</string>
-    <string name="assistants_make_main">%1$s을(를) 위젯의 기본 버튼으로 설정</string>
-    <string name="assistants_is_main">%1$s은(는) 위젯의 기본 버튼입니다</string>
 </resources>

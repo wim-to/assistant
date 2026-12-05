@@ -183,6 +183,4 @@
     <string name="pref_shortcut_assistant">Сделать цифровым ассистентом</string>
     <string name="pref_shortcut_assistant_done">Assistant — ваш цифровой ассистент</string>
     <string name="pref_shortcut_assistant_summary">Сделайте Assistant стандартным приложением цифрового ассистента. Тогда выбор будет открываться, когда вы удерживаете кнопку питания или проводите от нижнего угла.</string>
-    <string name="assistants_make_main">Сделать %1$s главной кнопкой виджета</string>
-    <string name="assistants_is_main">%1$s — главная кнопка виджета</string>
 </resources>

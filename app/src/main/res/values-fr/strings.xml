@@ -123,6 +123,4 @@
     <string name="pref_shortcut_assistant">Définir comme assistant numérique</string>
     <string name="pref_shortcut_assistant_done">Assistant est votre assistant numérique</string>
     <string name="pref_shortcut_assistant_summary">Faites d\'Assistant votre application d\'assistant numérique par défaut. Le sélecteur s\'ouvre alors quand vous maintenez le bouton Marche/Arrêt ou balayez depuis un coin inférieur.</string>
-    <string name="assistants_make_main">Faire de %1$s le bouton principal du widget</string>
-    <string name="assistants_is_main">%1$s est le bouton principal du widget</string>
 </resources>

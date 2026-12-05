@@ -80,4 +80,5 @@ object Constants {
     const val IS_ASSIST_SETUP_DONE = "is_assist_setup_done"
 
     const val PREFS_NAME = "assistant_selector_prefs"
+    const val MAIN_IS_TOP_CARD_KEY = "main_is_top_card"
 }

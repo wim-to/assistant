@@ -183,6 +183,4 @@
     <string name="pref_shortcut_assistant">Dijital asistan olarak ayarla</string>
     <string name="pref_shortcut_assistant_done">Assistant dijital asistanınız</string>
     <string name="pref_shortcut_assistant_summary">Assistant\'ı varsayılan dijital asistan uygulamanız yapın. Güç düğmesini basılı tuttuğunuzda veya alt köşeden kaydırdığınızda seçici açılır.</string>
-    <string name="assistants_make_main">%1$s öğesini widget\'ın ana düğmesi yap</string>
-    <string name="assistants_is_main">%1$s widget\'ın ana düğmesi</string>
 </resources>

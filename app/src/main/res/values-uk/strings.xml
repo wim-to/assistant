@@ -183,6 +183,4 @@
     <string name="pref_shortcut_assistant">Налаштувати як цифрового асистента</string>
     <string name="pref_shortcut_assistant_done">Assistant — ваш цифровий асистент</string>
     <string name="pref_shortcut_assistant_summary">Зробіть Assistant стандартним застосунком цифрового асистента. Тоді вибір відкриватиметься, коли ви утримуєте кнопку живлення або проводите від нижнього кута.</string>
-    <string name="assistants_make_main">Зробити %1$s головною кнопкою віджета</string>
-    <string name="assistants_is_main">%1$s — головна кнопка віджета</string>
 </resources>

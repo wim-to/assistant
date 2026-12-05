@@ -15,8 +15,8 @@ import com.wstxda.switchai.ui.component.DigitalAssistantSetupDialog
 import com.wstxda.switchai.utils.Constants
 
 /**
- * Ways to open Assistant: a Quick Settings tile (Android 13+), the home-screen widget, and
- * making Assistant the device's digital assistant.
+ * Ways to open Assistant: making it the device's digital assistant, a Quick Settings tile
+ * (Android 13+) and the home-screen widget.
  */
 class ShortcutsPreferencesFragment : BasePreferenceFragment() {
 

@@ -120,8 +120,6 @@
     <string name="assistants_chip_picker">Kiezer</string>
     <string name="assistants_move">%1$s verplaatsen</string>
     <string name="assistants_show_on_widget">%1$s op de widget tonen</string>
-    <string name="assistants_make_main">%1$s de hoofdknop van de widget maken</string>
-    <string name="assistants_is_main">%1$s is de hoofdknop van de widget</string>
     <string name="assistants_pin_in_picker">%1$s vastzetten in de kiezer</string>
     <string name="selector_show_grid">Als raster tonen</string>
     <string name="selector_show_list">Als lijst tonen</string>

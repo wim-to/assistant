@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app or one of its modes: a main-button toggle beside the name, and its Widget and
-     Picker chips under it. -->
+<!-- The app or one of its modes, with its Widget and Picker chips under the name. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -51,16 +50,6 @@
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="?attr/colorOnSecondaryContainer" />
 
-        <!-- Makes this entry the widget's main button; filled on the current one. -->
-        <ImageButton
-            android:id="@+id/row_main_button"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="8dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:scaleType="center"
-            android:src="@drawable/ic_home"
-            app:tint="?attr/colorOnSecondaryContainer" />
     </LinearLayout>
 
     <com.google.android.material.chip.ChipGroup

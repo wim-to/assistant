@@ -183,6 +183,4 @@
     <string name="pref_shortcut_assistant">Definir como assistente digital</string>
     <string name="pref_shortcut_assistant_done">O Assistant é seu assistente digital</string>
     <string name="pref_shortcut_assistant_summary">Torne o Assistant seu app de assistente digital padrão. O seletor abre quando você mantém o botão liga/desliga pressionado ou desliza de um canto inferior.</string>
-    <string name="assistants_make_main">Tornar %1$s o botão principal do widget</string>
-    <string name="assistants_is_main">%1$s é o botão principal do widget</string>
 </resources>
