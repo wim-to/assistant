@@ -386,10 +386,10 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true, rowWidth = 373f,
         ),
 
-        /** 2×2: a small split pill with the picker in the corner, four pins with names below. */
+        /** 2×2: a split pill with the name, then three pins with names and the picker. */
         SQUARE(
             R.layout.widget_assistants_square, Kind.SQUARE, Shape.PILL,
-            slots = listOf(0, 1, 2, 3), slotsInLayout = 4, maxModes = 1,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1,
         ),
 
         /** 3×2: two columns, three pins and the picker, names only. */
