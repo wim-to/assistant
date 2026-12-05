@@ -75,10 +75,7 @@
 
     <!--digital assistant header-->
 
-    <string name="pref_digital_assistant">المساعد الافتراضي</string>
     <!--setup-->
-    <string name="pref_setup_digital_assistant">إعداد المساعد الرقمي</string>
-    <string name="pref_setup_digital_assistant_summary">ضبط Assistant كتطبيق المساعد الرقمي الافتراضي</string>
 
     <!--appearance-->
 
@@ -183,4 +180,9 @@
     <string name="assistants_pin_in_picker">تثبيت %1$s في المنتقي</string>
     <string name="selector_show_grid">عرض كشبكة</string>
     <string name="selector_show_list">عرض كقائمة</string>
+    <string name="pref_shortcut_assistant">تعيين كمساعد رقمي</string>
+    <string name="pref_shortcut_assistant_done">Assistant هو مساعدك الرقمي</string>
+    <string name="pref_shortcut_assistant_summary">اجعل Assistant تطبيق المساعد الرقمي التلقائي. عندها يفتح المحدد عند الضغط مطولاً على زر التشغيل أو السحب من زاوية سفلية.</string>
+    <string name="assistants_make_main">جعل %1$s الزر الرئيسي للأداة</string>
+    <string name="assistants_is_main">%1$s هو الزر الرئيسي للأداة</string>
 </resources>

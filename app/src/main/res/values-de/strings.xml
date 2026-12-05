@@ -63,9 +63,6 @@
     <string name="pref_screen_assistants">Assistenten</string>
     <string name="pref_screen_shortcuts">Verknüpfungen</string>
     <string name="pref_footer_credit">Basiert auf SwitchAI von WSTxda · Lizenz GPL-3.0</string>
-    <string name="pref_digital_assistant">Standardassistent</string>
-    <string name="pref_setup_digital_assistant">Digitalen Assistenten einrichten</string>
-    <string name="pref_setup_digital_assistant_summary">Assistant als Standard-App für den digitalen Assistenten festlegen</string>
     <string name="pref_theme">Design</string>
     <string name="pref_dynamic_color">Dynamische Farben</string>
     <string name="pref_dynamic_color_summary">Farben deines Hintergrundbilds verwenden</string>
@@ -123,4 +120,9 @@
     <string name="assistants_pin_in_picker">%1$s in der Auswahl anheften</string>
     <string name="selector_show_grid">Als Raster anzeigen</string>
     <string name="selector_show_list">Als Liste anzeigen</string>
+    <string name="pref_shortcut_assistant">Als digitalen Assistenten einrichten</string>
+    <string name="pref_shortcut_assistant_done">Assistant ist dein digitaler Assistent</string>
+    <string name="pref_shortcut_assistant_summary">Mach Assistant zu deiner Standard-App für den digitalen Assistenten. Dann öffnet sich die Auswahl, wenn du die Ein/Aus-Taste gedrückt hältst oder aus einer unteren Ecke wischst.</string>
+    <string name="assistants_make_main">%1$s zur Haupttaste des Widgets machen</string>
+    <string name="assistants_is_main">%1$s ist die Haupttaste des Widgets</string>
 </resources>

@@ -63,9 +63,6 @@
     <string name="pref_screen_assistants">Assistenten</string>
     <string name="pref_screen_shortcuts">Snelkoppelingen</string>
     <string name="pref_footer_credit">Gebaseerd op SwitchAI van WSTxda · GPL-3.0-licentie</string>
-    <string name="pref_digital_assistant">Standaardassistent</string>
-    <string name="pref_setup_digital_assistant">Digitale assistent instellen</string>
-    <string name="pref_setup_digital_assistant_summary">Stel Assistant in als standaard-app voor digitale assistent</string>
     <string name="pref_theme">Thema</string>
     <string name="pref_dynamic_color">Dynamische kleuren</string>
     <string name="pref_dynamic_color_summary">Kleuren van je achtergrond gebruiken</string>
@@ -75,6 +72,9 @@
     <string name="pref_shortcut_tile_summary">Een tegel in Snelle instellingen om snel je assistenten te openen</string>
     <string name="pref_shortcut_widget">Widget toevoegen</string>
     <string name="pref_shortcut_widget_summary">Een widget op je startscherm om snel je assistenten te openen</string>
+    <string name="pref_shortcut_assistant">Instellen als digitale assistent</string>
+    <string name="pref_shortcut_assistant_done">Assistant is je digitale assistent</string>
+    <string name="pref_shortcut_assistant_summary">Maak Assistant je standaard-app voor digitale assistent. Dan opent de kiezer als je de aan/uit-knop ingedrukt houdt of vanuit een onderhoek veegt.</string>
     <string name="theme_select">Thema</string>
     <string name="theme_system">Systeem</string>
     <string name="theme_light">Licht</string>
@@ -120,6 +120,8 @@
     <string name="assistants_chip_picker">Kiezer</string>
     <string name="assistants_move">%1$s verplaatsen</string>
     <string name="assistants_show_on_widget">%1$s op de widget tonen</string>
+    <string name="assistants_make_main">%1$s de hoofdknop van de widget maken</string>
+    <string name="assistants_is_main">%1$s is de hoofdknop van de widget</string>
     <string name="assistants_pin_in_picker">%1$s vastzetten in de kiezer</string>
     <string name="selector_show_grid">Als raster tonen</string>
     <string name="selector_show_list">Als lijst tonen</string>

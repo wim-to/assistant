@@ -3,14 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <Preference
-        android:icon="@drawable/ic_open"
-        android:key="digital_assistant_setup"
-        android:summary="@string/pref_setup_digital_assistant_summary"
-        android:title="@string/pref_setup_digital_assistant"
-        app:isPreferenceVisible="false"
-        app:layout="@layout/preference_material_warning_setup" />
-
-    <Preference
         android:icon="@drawable/ic_pin_outline"
         android:key="nav_assistants"
         android:title="@string/pref_screen_assistants"

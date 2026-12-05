@@ -3,6 +3,7 @@
 
     <Preference
         android:icon="@drawable/header_tile"
+        android:key="shortcut_tile_header"
         android:selectable="false"
         android:layout="@layout/preference_material_header" />
 
@@ -16,6 +17,7 @@
         android:icon="@drawable/ic_info"
         android:layout="@layout/preference_material_info_bottom"
         android:selectable="false"
+        android:key="shortcut_tile_info"
         android:title="@string/pref_shortcut_tile_summary" />
 
     <Preference
@@ -34,4 +36,21 @@
         android:layout="@layout/preference_material_info_bottom"
         android:selectable="false"
         android:title="@string/pref_shortcut_widget_summary" />
+
+    <Preference
+        android:icon="@drawable/header_selector"
+        android:selectable="false"
+        android:layout="@layout/preference_material_header" />
+
+    <Preference
+        android:icon="@drawable/ic_open"
+        android:key="digital_assistant_setup"
+        android:title="@string/pref_shortcut_assistant"
+        app:layout="@layout/preference_material_add_shortcut" />
+
+    <Preference
+        android:icon="@drawable/ic_info"
+        android:layout="@layout/preference_material_info_bottom"
+        android:selectable="false"
+        android:title="@string/pref_shortcut_assistant_summary" />
 </androidx.preference.PreferenceScreen>

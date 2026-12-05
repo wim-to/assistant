@@ -75,10 +75,7 @@
 
     <!--digital assistant header-->
 
-    <string name="pref_digital_assistant">Асистент за замовчуванням</string>
     <!--setup-->
-    <string name="pref_setup_digital_assistant">Налаштування цифрового асистента</string>
-    <string name="pref_setup_digital_assistant_summary">Встановіть Assistant як стандартний застосунок цифрового асистента</string>
 
     <!--appearance-->
 
@@ -183,4 +180,9 @@
     <string name="assistants_pin_in_picker">Закріпити %1$s у виборі</string>
     <string name="selector_show_grid">Показати сіткою</string>
     <string name="selector_show_list">Показати списком</string>
+    <string name="pref_shortcut_assistant">Налаштувати як цифрового асистента</string>
+    <string name="pref_shortcut_assistant_done">Assistant — ваш цифровий асистент</string>
+    <string name="pref_shortcut_assistant_summary">Зробіть Assistant стандартним застосунком цифрового асистента. Тоді вибір відкриватиметься, коли ви утримуєте кнопку живлення або проводите від нижнього кута.</string>
+    <string name="assistants_make_main">Зробити %1$s головною кнопкою віджета</string>
+    <string name="assistants_is_main">%1$s — головна кнопка віджета</string>
 </resources>

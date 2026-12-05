@@ -2,6 +2,7 @@ package com.wstxda.switchai.widget.utils
 
 import android.content.Context
 import androidx.core.content.edit
+import androidx.preference.PreferenceManager
 import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
@@ -25,6 +26,13 @@ object WidgetAssistants {
             Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, null
         )
         return selected?.takeIf { it in AssistantsMap.assistantActivity } ?: FALLBACK_DEFAULT
+    }
+
+    fun setDefaultAssistant(context: Context, key: String) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit {
+            putString(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, key)
+        }
+        AssistantWidgetUpdater.updateAllWidgets(context)
     }
 
     fun pinned(context: Context): List<String> {

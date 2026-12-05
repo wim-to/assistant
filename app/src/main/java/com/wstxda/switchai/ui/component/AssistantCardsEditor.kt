@@ -2,6 +2,8 @@ package com.wstxda.switchai.ui.component
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.ColorStateList
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.ViewGroup
@@ -12,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
+import com.google.android.material.color.MaterialColors
 import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.ItemAssistantCardBinding
 import com.wstxda.switchai.databinding.ItemAssistantCardRowBinding
@@ -28,7 +31,8 @@ import kotlin.math.roundToInt
 /**
  * The Assistants screen's cards: one per installed app, with the app and its modes, each with a
  * Widget chip (shown on the widget) and a Picker chip (pinned in the picker). Dragging a card
- * reorders both. The default assistant is the widget's main button, so its Widget chip is fixed.
+ * reorders both. The home button beside a name makes it the widget's main button; that entry is
+ * always on the widget, so its chip reads "Main button" and can't be turned off.
  * Changes save at once.
  */
 class AssistantCardsEditor(private val context: Context) {
@@ -79,6 +83,13 @@ class AssistantCardsEditor(private val context: Context) {
         if (key == defaultKey) return
         onWidget = if (key in onWidget) onWidget - key else onWidget + key
         WidgetAssistants.setOnWidget(context, AssistantGroups.arrange(onWidget, groups))
+        publish()
+    }
+
+    private fun makeMain(key: String) {
+        if (key == defaultKey) return
+        defaultKey = key
+        WidgetAssistants.setDefaultAssistant(context, key)
         publish()
     }
 
@@ -169,13 +180,42 @@ class AssistantCardsEditor(private val context: Context) {
             row.rowName.text = item.title
             row.rowIcon.setImageResource(if (item.iconRes != 0) item.iconRes else R.drawable.ic_assistant)
 
+            row.rowMainButton.apply {
+                setImageResource(if (item.isMain) R.drawable.ic_home_filled else R.drawable.ic_home)
+                if (item.isMain) {
+                    setBackgroundResource(R.drawable.bg_main_button_on)
+                } else {
+                    setBackgroundResource(selectableBorderless)
+                }
+                imageTintList = ColorStateList.valueOf(
+                    MaterialColors.getColor(
+                        this,
+                        if (item.isMain) com.google.android.material.R.attr.colorOnPrimary
+                        else com.google.android.material.R.attr.colorOnSecondaryContainer,
+                    )
+                )
+                contentDescription = context.getString(
+                    if (item.isMain) R.string.assistants_is_main else R.string.assistants_make_main,
+                    fullName,
+                )
+                setOnClickListener {
+                    if (!item.isMain) {
+                        it.context.buttonVibration()
+                        makeMain(item.key)
+                    }
+                }
+            }
+
             row.rowWidgetChip.text = context.getString(
                 if (item.isMain) R.string.widget_settings_main_button else R.string.assistants_chip_widget
             )
-            row.rowWidgetChip.isEnabled = !item.isMain
             row.rowWidgetChip.bindToggle(
                 item.onWidget, context.getString(R.string.assistants_show_on_widget, fullName),
             ) { toggleWidget(item.key) }
+            // The main button is always on the widget: show it as on, but don't let it toggle.
+            // Disabling it instead would grey it out and make it read as off.
+            row.rowWidgetChip.isClickable = !item.isMain
+            row.rowWidgetChip.isFocusable = !item.isMain
             row.rowPickerChip.bindToggle(
                 item.inPicker, context.getString(R.string.assistants_pin_in_picker, fullName),
             ) { togglePicker(item.key) }
@@ -184,7 +224,7 @@ class AssistantCardsEditor(private val context: Context) {
         private fun Chip.bindToggle(checked: Boolean, label: String, onToggle: () -> Unit) {
             setOnCheckedChangeListener(null)
             isChecked = checked
-            // The check mark shows when on; a plus shows when off.
+            // On: filled chip with a check mark. Off: outlined chip with a plus.
             isChipIconVisible = !checked
             contentDescription = label
             setOnCheckedChangeListener { chip, _ ->
@@ -192,6 +232,12 @@ class AssistantCardsEditor(private val context: Context) {
                 onToggle()
             }
         }
+    }
+
+    private val selectableBorderless: Int by lazy {
+        TypedValue().also {
+            context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, it, true)
+        }.resourceId
     }
 
     private fun dp(value: Int) = (value * context.resources.displayMetrics.density).roundToInt()
