@@ -6,7 +6,7 @@ import com.wstxda.switchai.utils.AssistantProperties
 
 // Clauder is Wim's companion app for Claude (github.com/wimvdon/clauder). Its main screen is
 // exported and takes the same actions as its own long-press shortcuts, so these entries open
-// Clauder itself, a new note or the Sessions tab.
+// Clauder itself, its Issues tab or its Sessions tab.
 private const val CLAUDER = "to.wim.clauder"
 private const val CLAUDER_MAIN = "$CLAUDER.MainActivity"
 
@@ -23,12 +23,14 @@ class ClauderAssistant : ModeAssistant() {
         listOf(clauderIntent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER))
 }
 
-class ClauderNewNoteAssistant : ModeAssistant() {
+// Opens the Issues tab, which replaced notes. Its key is still "clauder_new_note_assistant" so
+// pins, cards and shortcuts saved while it opened a new note keep working.
+class ClauderIssuesAssistant : ModeAssistant() {
     companion object : AssistantProperties {
         override val packageName = CLAUDER
     }
 
-    override fun createIntents() = listOf(clauderIntent("to.wim.clauder.action.NEW_NOTE"))
+    override fun createIntents() = listOf(clauderIntent("to.wim.clauder.action.ISSUES"))
 }
 
 class ClauderSessionsAssistant : ModeAssistant() {

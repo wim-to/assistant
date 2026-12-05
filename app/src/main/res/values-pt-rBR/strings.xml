@@ -169,9 +169,9 @@
     <string name="widget_settings_main_button">Botão principal</string>
     <string name="widget_settings_add">Adicionar %1$s ao widget</string>
     <string name="widget_settings_remove">Remover %1$s do widget</string>
-    <string name="clauder_new_note">Clauder · Nova nota</string>
+    <string name="clauder_issues">Clauder · Issues</string>
     <string name="clauder_sessions">Clauder · Sessões</string>
-    <string name="mode_new_note">Nova nota</string>
+    <string name="mode_issues">Issues</string>
     <string name="mode_sessions">Sessões</string>
     <string name="assistants_chip_widget">Widget</string>
     <string name="assistants_chip_picker">Seletor</string>

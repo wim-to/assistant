@@ -169,9 +169,9 @@
     <string name="widget_settings_main_button">Главная кнопка</string>
     <string name="widget_settings_add">Добавить %1$s на виджет</string>
     <string name="widget_settings_remove">Убрать %1$s с виджета</string>
-    <string name="clauder_new_note">Clauder · Новая заметка</string>
+    <string name="clauder_issues">Clauder · Задачи</string>
     <string name="clauder_sessions">Clauder · Сессии</string>
-    <string name="mode_new_note">Новая заметка</string>
+    <string name="mode_issues">Задачи</string>
     <string name="mode_sessions">Сессии</string>
     <string name="assistants_chip_widget">Виджет</string>
     <string name="assistants_chip_picker">Выбор</string>

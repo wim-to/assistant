@@ -169,9 +169,9 @@
     <string name="widget_settings_main_button">기본 버튼</string>
     <string name="widget_settings_add">위젯에 %1$s 추가</string>
     <string name="widget_settings_remove">위젯에서 %1$s 삭제</string>
-    <string name="clauder_new_note">Clauder · 새 메모</string>
+    <string name="clauder_issues">Clauder · 이슈</string>
     <string name="clauder_sessions">Clauder · 세션</string>
-    <string name="mode_new_note">새 메모</string>
+    <string name="mode_issues">이슈</string>
     <string name="mode_sessions">세션</string>
     <string name="assistants_chip_widget">위젯</string>
     <string name="assistants_chip_picker">선택기</string>
