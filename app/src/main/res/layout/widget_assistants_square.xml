@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 2x2: a split pill with the name, then three pins with names and the picker in a 2x2 grid. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widget_root"
@@ -8,28 +9,30 @@
     android:orientation="vertical"
     android:padding="10dp">
 
-    <!-- Split button: the main assistant, then one segment per mode of it (New chat...). -->
+    <!-- Split button: the main assistant with its name, then its mode (New chat...). -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="46dp"
         android:baselineAligned="false"
         android:orientation="horizontal">
 
-        <RelativeLayout
+        <LinearLayout
             android:id="@+id/button_assistant"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@drawable/widget_assistants_hero"
+            android:background="@drawable/widget_assistants_pill"
             android:clickable="true"
             android:focusable="true"
-            android:padding="12dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="6dp">
 
             <ImageView
                 android:id="@+id/button_assistant_icon"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:importantForAccessibility="no"
                 android:tint="@color/widget_on_primary"
                 tools:ignore="UseAppTint"
@@ -37,52 +40,33 @@
 
             <TextView
                 android:id="@+id/button_assistant_title"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
+                android:layout_marginStart="6dp"
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
                 android:textColor="@color/widget_on_primary"
-                android:textSize="17sp"
+                android:textSize="13sp"
                 tools:text="@string/assistant_label" />
-        </RelativeLayout>
+        </LinearLayout>
 
         <FrameLayout
             android:id="@+id/button_mode"
-            android:layout_width="52dp"
+            android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginStart="2dp"
-            android:background="@drawable/widget_split_block_end"
+            android:background="@drawable/widget_split_pill_end"
             android:clickable="true"
             android:focusable="true"
+            android:paddingStart="6dp"
+            android:paddingEnd="8dp"
             android:visibility="gone">
 
             <ImageView
                 android:id="@+id/button_mode_icon"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no"
-                android:tint="@color/widget_on_primary"
-                tools:ignore="UseAppTint"
-                tools:src="@drawable/ic_mode_new_chat" />
-        </FrameLayout>
-
-        <FrameLayout
-            android:id="@+id/button_mode_2"
-            android:layout_width="52dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="2dp"
-            android:background="@drawable/widget_split_block_end"
-            android:clickable="true"
-            android:focusable="true"
-            android:visibility="gone">
-
-            <ImageView
-                android:id="@+id/button_mode_2_icon"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:layout_gravity="center"
                 android:importantForAccessibility="no"
                 android:tint="@color/widget_on_primary"
@@ -91,83 +75,176 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- The pinned assistants, each in its own circle. -->
+    <!-- The pinned assistants, each in its own circle, two per row. -->
     <LinearLayout
         android:id="@+id/slot_row"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:baselineAligned="false"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="2dp">
-
-        <FrameLayout
-            android:id="@+id/slot_1"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_assistants_plain"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:id="@+id/slot_1_icon"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="center"
-                android:background="@drawable/widget_assistants_circle"
-                android:importantForAccessibility="no"
-                android:padding="10dp"
-                android:scaleType="fitCenter"
-                android:tint="@color/widget_on_pin_container"
-                tools:ignore="UseAppTint"
-                tools:src="@drawable/ic_assistant" />
-        </FrameLayout>
-
-        <FrameLayout
-            android:id="@+id/slot_2"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_assistants_plain"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:id="@+id/slot_2_icon"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="center"
-                android:background="@drawable/widget_assistants_circle"
-                android:importantForAccessibility="no"
-                android:padding="10dp"
-                android:scaleType="fitCenter"
-                android:tint="@color/widget_on_pin_container"
-                tools:ignore="UseAppTint"
-                tools:src="@drawable/ic_assistant" />
-        </FrameLayout>
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <LinearLayout
-            android:id="@+id/button_more"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:layout_weight="1"
-            android:background="@drawable/widget_assistants_plain"
-            android:clickable="true"
-            android:contentDescription="@string/widget_all_assistants"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:importantForAccessibility="no"
-                android:scaleType="center"
-                android:src="@drawable/ic_select"
-                android:tint="@color/widget_on_surface_variant"
-                tools:ignore="UseAppTint" />
+            <LinearLayout
+                android:id="@+id/slot_1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/widget_assistants_plain"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="2dp">
+
+                <ImageView
+                    android:id="@+id/slot_1_icon"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/widget_assistants_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:scaleType="fitCenter"
+                    android:tint="@color/widget_on_pin_container"
+                    tools:ignore="UseAppTint"
+                    tools:src="@drawable/ic_assistant" />
+
+                <TextView
+                    android:id="@+id/slot_1_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:textColor="@color/widget_on_surface_variant"
+                    android:textSize="11sp"
+                    tools:text="@string/assistant_label" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/slot_2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/widget_assistants_plain"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="2dp">
+
+                <ImageView
+                    android:id="@+id/slot_2_icon"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/widget_assistants_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:scaleType="fitCenter"
+                    android:tint="@color/widget_on_pin_container"
+                    tools:ignore="UseAppTint"
+                    tools:src="@drawable/ic_assistant" />
+
+                <TextView
+                    android:id="@+id/slot_2_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:textColor="@color/widget_on_surface_variant"
+                    android:textSize="11sp"
+                    tools:text="@string/assistant_label" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/slot_3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/widget_assistants_plain"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="2dp">
+
+                <ImageView
+                    android:id="@+id/slot_3_icon"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/widget_assistants_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:scaleType="fitCenter"
+                    android:tint="@color/widget_on_pin_container"
+                    tools:ignore="UseAppTint"
+                    tools:src="@drawable/ic_assistant" />
+
+                <TextView
+                    android:id="@+id/slot_3_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:textColor="@color/widget_on_surface_variant"
+                    android:textSize="11sp"
+                    tools:text="@string/assistant_label" />
+            </LinearLayout>
+
+            <!-- All assistants, in the grid like on the larger widget. -->
+            <LinearLayout
+                android:id="@+id/button_more"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/widget_assistants_plain"
+                android:clickable="true"
+                android:contentDescription="@string/widget_all_assistants"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="2dp">
+
+                <ImageView
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_select"
+                    android:tint="@color/widget_on_surface_variant"
+                    tools:ignore="UseAppTint" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:importantForAccessibility="no"
+                    android:maxLines="1"
+                    android:text="@string/widget_more_label"
+                    android:textColor="@color/widget_on_surface_variant"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
