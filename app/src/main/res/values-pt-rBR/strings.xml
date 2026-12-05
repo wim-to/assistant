@@ -159,8 +159,6 @@
 
     <string name="assistant_open_error">Não foi possível abrir o assistente</string>
     <string name="assistant_application_not_found">Aplicativo não encontrado. Instale-o primeiro.</string>
-    <string name="widget_assistants_title">Assistentes</string>
-    <string name="widget_default_assistant">Assistente padrão</string>
     <string name="widget_all_assistants">Todos os assistentes</string>
     <string name="widget_more_label">Todos</string>
     <string name="widget_open_assistant">Abrir %1$s</string>

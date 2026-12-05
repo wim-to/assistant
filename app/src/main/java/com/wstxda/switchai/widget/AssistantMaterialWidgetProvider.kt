@@ -46,13 +46,23 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val resources = AssistantResourcesManager(context)
         val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // Let the launcher pick the layout for the size the widget really has, in either
-            // orientation. Each size is the smallest the layout still fits in.
-            RemoteViews(Layout.entries.associate { layout ->
-                SizeF(layout.minWidth, layout.minHeight) to
-                    buildViews(context, appWidgetManager, appWidgetId, layout, resources)
+            // orientation. It takes the closest size that fits, and since these sizes form a
+            // grid, that is the one with the most columns and rows the widget has room for.
+            RemoteViews(SIZES.associate { (width, height) ->
+                SizeF(width, height) to buildViews(
+                    context, appWidgetManager, appWidgetId, Layout.forSize(width, height), resources
+                )
             })
         } else {
-            val layout = Layout.forOptions(appWidgetManager.getAppWidgetOptions(appWidgetId))
+            val options = appWidgetManager.getAppWidgetOptions(appWidgetId)
+            val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
+            val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+            // Before Android 12 the provider has to choose; use the portrait size.
+            val layout = if (width == 0 || height == 0) {
+                Layout.forSize(WIDE, TWO_ROWS)
+            } else {
+                Layout.forSize(width.toFloat(), height.toFloat())
+            }
             buildViews(context, appWidgetManager, appWidgetId, layout, resources)
         }
         appWidgetManager.updateAppWidget(appWidgetId, views)
@@ -63,7 +73,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         context,
         AppWidgetManager.getInstance(context),
         AppWidgetManager.INVALID_APPWIDGET_ID,
-        if (tall) Layout.ROW else Layout.ROW_SHORT,
+        Layout.forSize(WIDE, if (tall) TALL_ROW else 0f),
         AssistantResourcesManager(context),
     )
 
@@ -89,40 +99,60 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         )
         views.setOnClickPendingIntent(R.id.button_more, pickerPendingIntent(context, appWidgetId))
 
-        if (layout == Layout.LIST) {
-            setupList(context, appWidgetManager, appWidgetId, views)
-        } else {
-            val shortcuts = WidgetAssistants.shortcuts(context)
-            val modes = if (layout.showSlots) foldedModes(context, default, resources) else emptyList()
-            setupModeButtons(context, appWidgetId, views, layout, resources, modes)
-            // A main button with a mode on it takes the room of one more pin per mode.
-            val slotCount = (layout.slots - modes.size).coerceAtLeast(0)
+        val modes = foldedModes(context, default, resources).take(layout.maxModes)
+        setupModeButtons(context, appWidgetId, views, layout, resources, modes)
+        if (layout.kind == Kind.ROW) {
+            val showTitle = layout.rowTitle && modes.size <= 1 ||
+                layout.rowTitleWithoutModes && modes.isEmpty()
+            views.setViewVisibility(
+                R.id.button_assistant_title, if (showTitle) View.VISIBLE else View.GONE
+            )
+            val endPadding = when {
+                !showTitle -> if (modes.isEmpty()) 12 else 8
+                modes.isEmpty() -> 18
+                else -> 14
+            }
+            views.setViewPadding(
+                R.id.button_assistant,
+                dp(context, if (showTitle) 14 else 12), 0, dp(context, endPadding), 0,
+            )
+        }
+
+        if (layout.kind == Kind.TALL) {
+            setupGrid(context, appWidgetManager, appWidgetId, views)
+        } else if (layout.kind != Kind.TINY) {
+            // In a row, a second mode segment takes the room of one pin.
+            val dropped = if (layout.kind == Kind.ROW && modes.size > 1) 1 else 0
+            val shown = layout.slots.dropLast(dropped)
             setupSlots(
-                context, appWidgetId, views, layout, slotCount, resources, shortcuts
+                context, appWidgetId, views, layout, shown, resources,
+                WidgetAssistants.shortcuts(context),
             )
         }
         return views
     }
 
+    /**
+     * Fills the layout's pin buttons: [shown] are the indexes into [SLOT_IDS] that get a pin, in
+     * order. The layout's other slots are hidden, so the remaining cells share the width.
+     */
     private fun setupSlots(
         context: Context,
         appWidgetId: Int,
         views: RemoteViews,
         layout: Layout,
-        slotCount: Int,
+        shown: List<Int>,
         resources: AssistantResourcesManager,
         pinned: List<String>,
     ) {
-        val shortcuts = pinned.take(slotCount)
-        views.setViewVisibility(
-            R.id.slot_row, if (layout.showSlots && slotCount > 0) View.VISIBLE else View.GONE
-        )
+        views.setViewVisibility(R.id.slot_row, if (shown.isEmpty()) View.GONE else View.VISIBLE)
 
-        SLOT_IDS.take(layout.slots).forEachIndexed { index, slot ->
+        SLOT_IDS.take(layout.slotsInLayout).forEachIndexed { index, slot ->
             val (slotId, iconId, labelId, subtitleId) = slot
-            val key = shortcuts.getOrNull(index)
+            val position = shown.indexOf(index)
+            val key = pinned.getOrNull(position)
             when {
-                index >= slotCount -> views.setViewVisibility(slotId, View.GONE)
+                position < 0 -> views.setViewVisibility(slotId, View.GONE)
 
                 key != null -> {
                     val name = resources.getAssistantFullName(key)
@@ -130,7 +160,11 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                     views.setImageViewResource(iconId, resources.getAssistantIcon(key))
                     // The app's name, and in small type under it the mode or where it opens.
                     views.setTextViewText(labelId, resources.getAssistantName(key))
-                    setSubtitle(views, subtitleId, resources.getAssistantSubtitle(key))
+                    setSubtitle(
+                        views, subtitleId,
+                        resources.getAssistantSubtitle(key).takeIf { layout.subtitles },
+                        layout.subtitles,
+                    )
                     views.setContentDescription(
                         slotId, context.getString(R.string.widget_open_assistant, name)
                     )
@@ -139,17 +173,18 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                     )
                 }
 
-                index == 0 && shortcuts.isEmpty() -> {
+                position == 0 && pinned.isEmpty() -> {
                     // Nothing pinned yet: the first slot opens the picker, where assistants are pinned.
                     val label = context.getString(R.string.widget_add_assistants)
                     views.setViewVisibility(slotId, View.VISIBLE)
                     views.setImageViewResource(iconId, R.drawable.ic_add)
-                    setSubtitle(views, subtitleId, null)
+                    setSubtitle(views, subtitleId, null, layout.subtitles)
                     views.setTextViewText(labelId, label)
                     views.setContentDescription(slotId, label)
                     views.setOnClickPendingIntent(slotId, pickerPendingIntent(context, appWidgetId))
                 }
 
+                // Fewer pins than cells: keep the cell, empty, so the columns stay in line.
                 else -> views.setViewVisibility(slotId, View.INVISIBLE)
             }
         }
@@ -176,10 +211,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             R.id.button_assistant, "setBackgroundResource",
             if (modes.isEmpty()) shapes.whole else shapes.first,
         )
-        if (shapes == Shape.PILL) {
-            val endPadding = if (modes.isEmpty()) 18 else 14
-            views.setViewPadding(R.id.button_assistant, dp(context, 14), 0, dp(context, endPadding), 0)
-        }
         views.setViewVisibility(R.id.mode_bar, if (modes.isEmpty()) View.GONE else View.VISIBLE)
         MODE_BUTTONS.forEachIndexed { index, button ->
             val mode = modes.getOrNull(index)
@@ -199,9 +230,11 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                 },
             )
             views.setImageViewResource(button.iconId, glyph)
-            // The 4x2 segment has room to name a lone mode; two share the width with glyphs only.
+            // Wide layouts have room to name a lone mode; two share the width with glyphs only.
             views.setTextViewText(button.labelId, resources.getAssistantMode(mode).orEmpty())
-            views.setViewVisibility(button.labelId, if (modes.size == 1) View.VISIBLE else View.GONE)
+            views.setViewVisibility(
+                button.labelId, if (modes.size == 1 && layout.modeLabel) View.VISIBLE else View.GONE
+            )
             views.setContentDescription(
                 button.id,
                 context.getString(R.string.widget_open_assistant, resources.getAssistantFullName(mode)),
@@ -215,20 +248,27 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
     private fun dp(context: Context, value: Int) =
         (value * context.resources.displayMetrics.density).toInt()
 
-    private fun setSubtitle(views: RemoteViews, subtitleId: Int, text: String?) {
+    private fun setSubtitle(views: RemoteViews, subtitleId: Int, text: String?, shown: Boolean) {
         // Invisible rather than gone, so names stay level across a row of the grid.
         views.setTextViewText(subtitleId, text.orEmpty())
-        views.setViewVisibility(subtitleId, if (text == null) View.INVISIBLE else View.VISIBLE)
+        views.setViewVisibility(
+            subtitleId,
+            when {
+                !shown -> View.GONE
+                text == null -> View.INVISIBLE
+                else -> View.VISIBLE
+            },
+        )
     }
 
-    private fun setupList(
+    private fun setupGrid(
         context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, views: RemoteViews,
     ) {
         val serviceIntent = Intent(context, WidgetAssistantListService::class.java).apply {
             putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
             data = toUri(Intent.URI_INTENT_SCHEME).toUri()
         }
-        @Suppress("DEPRECATION") views.setRemoteAdapter(R.id.assistant_list, serviceIntent)
+        @Suppress("DEPRECATION") views.setRemoteAdapter(R.id.assistant_grid, serviceIntent)
 
         // Each row fills in its assistant key; the template must stay mutable for that.
         val template = PendingIntent.getActivity(
@@ -237,9 +277,9 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             Intent(context, AssistantService::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
         )
-        views.setPendingIntentTemplate(R.id.assistant_list, template)
+        views.setPendingIntentTemplate(R.id.assistant_grid, template)
         @Suppress("DEPRECATION") appWidgetManager.notifyAppWidgetViewDataChanged(
-            appWidgetId, R.id.assistant_list
+            appWidgetId, R.id.assistant_grid
         )
     }
 
@@ -272,33 +312,101 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
 
     private fun requestCode(appWidgetId: Int, slot: Int) = appWidgetId * 100 + slot
 
+    private enum class Kind { TINY, ROW, SQUARE, GRID, TALL }
+
     /**
-     * [minWidth] and [minHeight] (dp): the smallest size each layout fits in. On Android 12+ the
-     * launcher picks, among the layouts that fit, the one whose size is closest to the widget's,
-     * so these sit near real cell sizes (4×1 ≈ 350×60, 4×2 ≈ 350×230, 2×2 ≈ 170×180).
+     * One drawn layout. [slots] are the indexes into [SLOT_IDS] that hold pins, in order;
+     * [slotsInLayout] is how many slot views the layout file has.
      */
     private enum class Layout(
         val resId: Int,
-        val slots: Int,
-        val minWidth: Float,
-        val minHeight: Float,
+        val kind: Kind,
         val shape: Shape,
-        val showSlots: Boolean = true,
+        val slots: List<Int> = emptyList(),
+        val slotsInLayout: Int = 0,
+        val maxModes: Int = WidgetAssistants.MAX_FOLDED_MODES,
+        val rowTitle: Boolean = false,
+        val rowTitleWithoutModes: Boolean = false,
+        val subtitles: Boolean = false,
+        val modeLabel: Boolean = false,
     ) {
-        SINGLE(R.layout.widget_assistants_square, 0, 0f, 0f, Shape.BLOCK, showSlots = false),
-        SQUARE(R.layout.widget_assistants_square, 2, 110f, 110f, Shape.BLOCK),
-        ROW_SHORT(R.layout.widget_assistants_row_short, 3, 180f, 50f, Shape.PILL),
-        ROW(R.layout.widget_assistants_row, 3, 180f, 88f, Shape.PILL),
-        GRID(R.layout.widget_assistants_grid, 5, 250f, 110f, Shape.HERO),
-        LIST(R.layout.widget_assistants_list, 0, 250f, 280f, Shape.HERO);
+        /** 1 column: the main assistant alone. */
+        TINY(R.layout.widget_assistants_tiny, Kind.TINY, Shape.BLOCK, maxModes = 0),
+
+        /** 2×1: the split pill and the picker; the name only when no mode sits beside it. */
+        ROW_NARROW_SHORT(
+            R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
+            slotsInLayout = 3, maxModes = 1, rowTitleWithoutModes = true,
+        ),
+        ROW_NARROW(
+            R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
+            slotsInLayout = 3, maxModes = 1, rowTitleWithoutModes = true,
+        ),
+
+        /** 3×1: two pins; the name only when no mode sits beside it. */
+        ROW_MEDIUM_SHORT(
+            R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
+            slots = listOf(0, 1), slotsInLayout = 3, rowTitleWithoutModes = true,
+        ),
+        ROW_MEDIUM(
+            R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
+            slots = listOf(0, 1), slotsInLayout = 3, rowTitleWithoutModes = true,
+        ),
+
+        /** 4×1 and wider: three pins and the name. */
+        ROW_WIDE_SHORT(
+            R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true,
+        ),
+        ROW_WIDE(
+            R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true,
+        ),
+
+        /** 2×2: the main assistant as a tile with its mode beside it, two pins under it. */
+        SQUARE(
+            R.layout.widget_assistants_square, Kind.SQUARE, Shape.BLOCK,
+            slots = listOf(0, 1), slotsInLayout = 2, maxModes = 1,
+        ),
+
+        /** 3×2: two columns, three pins and the picker, names only. */
+        GRID_MEDIUM(
+            R.layout.widget_assistants_grid, Kind.GRID, Shape.HERO,
+            slots = listOf(0, 1, 3), slotsInLayout = 5,
+        ),
+
+        /** 4×2 and wider: three columns, five pins and the picker, with subtitles. */
+        GRID_WIDE(
+            R.layout.widget_assistants_grid, Kind.GRID, Shape.HERO,
+            slots = listOf(0, 1, 2, 3, 4), slotsInLayout = 5, subtitles = true, modeLabel = true,
+        ),
+
+        /** Three rows or more: the split bar on top, a grid of every pin under it. */
+        TALL_NARROW(R.layout.widget_assistants_tall, Kind.TALL, Shape.BLOCK, maxModes = 1),
+        TALL_WIDE(R.layout.widget_assistants_tall, Kind.TALL, Shape.BLOCK, modeLabel = true);
 
         companion object {
-            /** Before Android 12 the provider has to choose; use the portrait size. */
-            fun forOptions(options: Bundle): Layout {
-                val width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH)
-                val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
-                if (width == 0 || height == 0) return GRID
-                return entries.last { width >= it.minWidth && height >= it.minHeight }
+            /** The layout for a widget of [width] × [height] dp. */
+            fun forSize(width: Float, height: Float): Layout {
+                val column = COLUMNS.indexOfLast { width >= it }
+                val row = ROWS.indexOfLast { height >= it }
+                return when {
+                    column == 0 -> TINY
+                    row >= 3 -> if (column == 1) TALL_NARROW else TALL_WIDE
+                    row == 2 -> when (column) {
+                        1 -> SQUARE
+                        2 -> GRID_MEDIUM
+                        else -> GRID_WIDE
+                    }
+                    else -> {
+                        val short = row == 0
+                        when (column) {
+                            1 -> if (short) ROW_NARROW_SHORT else ROW_NARROW
+                            2 -> if (short) ROW_MEDIUM_SHORT else ROW_MEDIUM
+                            else -> if (short) ROW_WIDE_SHORT else ROW_WIDE
+                        }
+                    }
+                }
             }
         }
     }
@@ -337,10 +445,26 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
     private data class ModeButton(val id: Int, val iconId: Int, val labelId: Int)
 
     private companion object {
+        /**
+         * Where the layouts change (dp). Cells are roughly 90 dp wide and 100 dp tall, so these
+         * sit between 1, 2, 3 and 4 columns, and between a short row, a row, 2 rows and 3 rows.
+         */
+        val COLUMNS = listOf(0f, 130f, 220f, 300f)
+        val ROWS = listOf(0f, TALL_ROW, 150f, 260f)
+
+        /** Every column and row boundary; one column needs only one size, it is always TINY. */
+        val SIZES = listOf(0f to 0f) +
+            COLUMNS.drop(1).flatMap { width -> ROWS.map { height -> width to height } }
+
         const val SLOT_DEFAULT = 90
         const val SLOT_PICKER = 91
         const val SLOT_LIST = 93
         const val SLOT_MODE = 94
+
+        /** A row this tall gets the bar of fixed height instead of one that fills it. */
+        const val TALL_ROW = 88f
+        const val WIDE = 350f
+        const val TWO_ROWS = 200f
 
         val MODE_BUTTONS = listOf(
             ModeButton(R.id.button_mode, R.id.button_mode_icon, R.id.button_mode_label),

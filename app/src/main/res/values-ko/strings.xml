@@ -159,8 +159,6 @@
 
     <string name="assistant_open_error">어시스턴트를 열지 못했습니다</string>
     <string name="assistant_application_not_found">애플리케이션을 찾을 수 없습니다. 먼저 설치하세요.</string>
-    <string name="widget_assistants_title">어시스턴트</string>
-    <string name="widget_default_assistant">기본 어시스턴트</string>
     <string name="widget_all_assistants">모든 어시스턴트</string>
     <string name="widget_more_label">전체</string>
     <string name="widget_open_assistant">%1$s 열기</string>

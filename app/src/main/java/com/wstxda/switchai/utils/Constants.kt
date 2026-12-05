@@ -74,6 +74,7 @@ object Constants {
     // Assistant widget
 
     const val EXTRA_ASSISTANT_KEY = "assistant_key"
+    const val EXTRA_OPEN_PICKER = "open_picker"
 
     // SharedPreferences
 

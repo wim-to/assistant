@@ -99,8 +99,6 @@
     <string name="widget_launcher_not_supported">Votre lanceur ne permet pas d’épingler des widgets</string>
     <string name="assistant_open_error">Impossible d’ouvrir l’assistant</string>
     <string name="assistant_application_not_found">Application introuvable. Installez-la d’abord.</string>
-    <string name="widget_assistants_title">Assistants</string>
-    <string name="widget_default_assistant">Assistant par défaut</string>
     <string name="widget_all_assistants">Tous les assistants</string>
     <string name="widget_more_label">Tous</string>
     <string name="widget_open_assistant">Ouvrir %1$s</string>

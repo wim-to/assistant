@@ -99,8 +99,6 @@
     <string name="widget_launcher_not_supported">Dein Launcher kann keine Widgets anheften</string>
     <string name="assistant_open_error">Assistent konnte nicht geöffnet werden</string>
     <string name="assistant_application_not_found">App nicht gefunden. Installiere sie zuerst.</string>
-    <string name="widget_assistants_title">Assistenten</string>
-    <string name="widget_default_assistant">Standardassistent</string>
     <string name="widget_all_assistants">Alle Assistenten</string>
     <string name="widget_more_label">Alle</string>
     <string name="widget_open_assistant">%1$s öffnen</string>
