@@ -3,7 +3,9 @@ package com.wstxda.switchai.widget.utils
 import android.content.Context
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
+import com.wstxda.switchai.logic.AssistantGroups
 import com.wstxda.switchai.logic.PreferenceHelper
+import com.wstxda.switchai.ui.ShortcutManager
 import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
 
@@ -32,6 +34,7 @@ object WidgetAssistants {
         PreferenceManager.getDefaultSharedPreferences(context).edit {
             putString(Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, key)
         }
+        ShortcutManager(context).updateDynamicShortcuts()
         AssistantWidgetUpdater.updateAllWidgets(context)
     }
 
@@ -63,6 +66,7 @@ object WidgetAssistants {
         context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit {
             putString(Constants.CAT_PINNED_ASSISTANTS_KEY, keys.distinct().joinToString(","))
         }
+        ShortcutManager(context).updateDynamicShortcuts()
         AssistantWidgetUpdater.updateAllWidgets(context)
     }
 
@@ -78,6 +82,7 @@ object WidgetAssistants {
         context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit {
             putString(Constants.WIDGET_SHORTCUTS_KEY, keys.distinct().joinToString(","))
         }
+        ShortcutManager(context).updateDynamicShortcuts()
         AssistantWidgetUpdater.updateAllWidgets(context)
     }
 
@@ -91,6 +96,22 @@ object WidgetAssistants {
         context.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit {
             putString(Constants.ASSISTANT_ORDER_KEY, apps.distinct().joinToString(","))
         }
+        ShortcutManager(context).updateDynamicShortcuts()
+    }
+
+    /**
+     * The assistants for the app icon's long-press menu: the main button, then everything on the
+     * widget or pinned in the picker, in the order of the Assistants screen's cards.
+     */
+    fun launcherShortcuts(context: Context): List<String> {
+        val default = defaultAssistant(context)
+        val cards = cardOrder(context)
+        return (listOf(default) + onWidget(context) + pinned(context)).distinct().sortedWith(
+            compareBy(
+                { key -> if (key == default) -1 else cards.indexOf(AssistantGroups.appOf(key)).takeIf { it >= 0 } ?: Int.MAX_VALUE },
+                { key -> if (AssistantGroups.appOf(key) == key) 0 else 1 },
+            )
+        )
     }
 
     /** The widget's small buttons: what it shows, without the default assistant and its folded modes. */
