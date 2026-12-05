@@ -33,3 +33,16 @@ show the status, keep explanations brief, longer ones go elsewhere).
    row opens, never under the row itself.
 
 Kept as they are: the Dynamic color line from the shared wording, warnings and errors.
+
+## Material 3 Expressive (2026-12-05)
+
+The owner's choice for all of their Android apps: use the newest Material 3 Expressive parts,
+experimental ones included. Here that means:
+
+- Every app theme (`AppTheme.Base` in each `values*/themes.xml`) inherits from
+  `Theme.Material3Expressive.*` instead of `Theme.Material3.*`, so buttons, switches, dialogs and
+  sheets take the Expressive shapes and motion of Material Components 1.14. The medium contrast
+  overlays already did.
+- Loading in the assistant picker already uses the Expressive `LoadingIndicator`.
+- Theme stays a list row that opens a dialog and shows the current value, per the subtext rule
+  above; no connected button group in settings.
