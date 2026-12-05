@@ -102,8 +102,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val modes = foldedModes(context, default, resources).take(layout.maxModes)
         setupModeButtons(context, appWidgetId, views, layout, resources, modes)
         if (layout.kind == Kind.ROW) {
-            val showTitle = layout.rowTitle && modes.size <= 1 ||
-                layout.rowTitleWithoutModes && modes.isEmpty()
+            val showTitle = layout.rowTitle && modes.size <= 1
             views.setViewVisibility(
                 R.id.button_assistant_title, if (showTitle) View.VISIBLE else View.GONE
             )
@@ -121,15 +120,28 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         if (layout.kind == Kind.TALL) {
             setupGrid(context, appWidgetManager, appWidgetId, views)
         } else if (layout.kind != Kind.TINY) {
-            // In a row, a second mode segment takes the room of one pin.
-            val dropped = if (layout.kind == Kind.ROW && modes.size > 1) 1 else 0
-            val shown = layout.slots.dropLast(dropped)
+            val shown = if (layout.kind == Kind.ROW) {
+                layout.slots.take(rowPins(layout, modes.size))
+            } else {
+                layout.slots
+            }
             setupSlots(
                 context, appWidgetId, views, layout, shown, resources,
                 WidgetAssistants.shortcuts(context),
             )
         }
         return views
+    }
+
+    /**
+     * How many pins a row has room for once the split button takes its share: every cell,
+     * the picker's included, gets at least [ROW_CELL] dp so the circles keep a gap between them.
+     */
+    private fun rowPins(layout: Layout, modes: Int): Int {
+        val showTitle = layout.rowTitle && modes <= 1
+        val button = (if (showTitle) ROW_BUTTON_WITH_NAME else ROW_BUTTON_ICON) + modes * ROW_MODE
+        val cells = ((layout.rowWidth - ROW_PADDING - button) / ROW_CELL).toInt()
+        return (cells - 1).coerceIn(0, layout.slots.size)
     }
 
     /**
@@ -326,41 +338,42 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val slotsInLayout: Int = 0,
         val maxModes: Int = WidgetAssistants.MAX_FOLDED_MODES,
         val rowTitle: Boolean = false,
-        val rowTitleWithoutModes: Boolean = false,
+        /** A row's usual width on a Pixel (dp), to work out how many pins fit beside the button. */
+        val rowWidth: Float = 0f,
         val subtitles: Boolean = false,
         val modeLabel: Boolean = false,
     ) {
         /** 1 column: the main assistant alone. */
         TINY(R.layout.widget_assistants_tiny, Kind.TINY, Shape.BLOCK, maxModes = 0),
 
-        /** 2×1: the split pill and the picker; the name only when no mode sits beside it. */
+        /** 2×1: the split pill as icons and the picker. */
         ROW_NARROW_SHORT(
             R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
-            slotsInLayout = 3, maxModes = 1, rowTitleWithoutModes = true,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1, rowWidth = 186f,
         ),
         ROW_NARROW(
             R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
-            slotsInLayout = 3, maxModes = 1, rowTitleWithoutModes = true,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1, rowWidth = 186f,
         ),
 
-        /** 3×1: two pins; the name only when no mode sits beside it. */
+        /** 3×1: the split pill as icons, then as many pins as keep their gaps. */
         ROW_MEDIUM_SHORT(
             R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1), slotsInLayout = 3, rowTitleWithoutModes = true,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowWidth = 280f,
         ),
         ROW_MEDIUM(
             R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1), slotsInLayout = 3, rowTitleWithoutModes = true,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowWidth = 280f,
         ),
 
-        /** 4×1 and wider: three pins and the name. */
+        /** 4×1 and wider: the name (unless two modes need the room), then the pins that fit. */
         ROW_WIDE_SHORT(
             R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true, rowWidth = 370f,
         ),
         ROW_WIDE(
             R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true, rowWidth = 370f,
         ),
 
         /** 2×2: the main assistant as a tile with its mode beside it, two pins under it. */
@@ -463,6 +476,13 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
 
         /** A row this tall gets the bar of fixed height instead of one that fills it. */
         const val TALL_ROW = 88f
+
+        /** Widths in a row (dp): its padding, the split button's parts and the least per cell. */
+        const val ROW_PADDING = 30f
+        const val ROW_BUTTON_WITH_NAME = 124f
+        const val ROW_BUTTON_ICON = 60f
+        const val ROW_MODE = 50f
+        const val ROW_CELL = 52f
         const val WIDE = 350f
         const val TWO_ROWS = 200f
 
