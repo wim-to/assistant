@@ -96,10 +96,8 @@
     <!--shortcuts-->
 
     <string name="pref_shortcut_tile">إضافة مربع المساعد</string>
-    <string name="pref_shortcut_tile_summary">أضف مربعًا إلى لوحة الإعدادات السريعة للوصول السهل إلى مساعديك</string>
 
     <string name="pref_shortcut_widget">إضافة ويدجيت المساعد</string>
-    <string name="pref_shortcut_widget_summary">أضف ويدجيت إلى شاشتك الرئيسة للوصول السريع إلى مساعديك</string>
 
     <!--themes-->
 

@@ -105,10 +105,8 @@
     <!--shortcuts-->
 
     <string name="pref_shortcut_tile">Add assistant tile</string>
-    <string name="pref_shortcut_tile_summary">Add a tile to the quick settings panel for easy access to your assistants</string>
 
     <string name="pref_shortcut_widget">Add assistant widget</string>
-    <string name="pref_shortcut_widget_summary">Add a widget to your home screen for quick access to your assistants</string>
     <string name="pref_shortcut_assistant">Set as digital assistant</string>
     <string name="pref_shortcut_assistant_done">Assistant is your digital assistant</string>
     <string name="pref_shortcut_assistant_summary">Make Assistant your default digital assistant app. The picker then opens when you hold the power button or swipe in from a bottom corner.</string>

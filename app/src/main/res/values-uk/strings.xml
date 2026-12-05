@@ -96,10 +96,8 @@
     <!--shortcuts-->
 
     <string name="pref_shortcut_tile">Додати плитку асистента</string>
-    <string name="pref_shortcut_tile_summary">Додати плитку до панелі швидких налаштувань для зручного доступу до ваших асистентів</string>
 
     <string name="pref_shortcut_widget">Додати віджет асистента</string>
-    <string name="pref_shortcut_widget_summary">Додати віджет на головний екран для швидкого доступу до ваших асистентів</string>
 
     <!--themes-->
 

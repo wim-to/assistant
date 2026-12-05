@@ -96,10 +96,8 @@
     <!--shortcuts-->
 
     <string name="pref_shortcut_tile">어시스턴트 타일 추가</string>
-    <string name="pref_shortcut_tile_summary">빠른 설정 패널에 타일을 추가하여 어시스턴트에 쉽게 접근할 수 있습니다</string>
 
     <string name="pref_shortcut_widget">어시스턴트 위젯 추가</string>
-    <string name="pref_shortcut_widget_summary">홈 화면에 위젯을 추가하여 어시스턴트에 빠르게 접근할 수 있습니다</string>
 
     <!--themes-->
 

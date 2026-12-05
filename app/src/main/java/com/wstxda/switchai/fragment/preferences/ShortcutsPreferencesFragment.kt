@@ -38,7 +38,7 @@ class ShortcutsPreferencesFragment : BasePreferenceFragment() {
     override fun setupViews() {
         // Adding a tile from the app needs Android 13.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            listOf(TILE_HEADER_PREF_KEY, Constants.SHORTCUT_TILE_PREF_KEY, TILE_INFO_PREF_KEY)
+            listOf(TILE_HEADER_PREF_KEY, Constants.SHORTCUT_TILE_PREF_KEY)
                 .forEach { findPreference<Preference>(it)?.isVisible = false }
         }
     }
@@ -89,6 +89,5 @@ class ShortcutsPreferencesFragment : BasePreferenceFragment() {
 
     private companion object {
         const val TILE_HEADER_PREF_KEY = "shortcut_tile_header"
-        const val TILE_INFO_PREF_KEY = "shortcut_tile_info"
     }
 }

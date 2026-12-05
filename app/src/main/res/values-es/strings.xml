@@ -69,9 +69,7 @@
     <string name="pref_selector_summary">Elige un asistente cada vez que abres Assistant. Si está desactivado, se abre directamente tu <b>asistente predeterminado</b>.</string>
     <string name="pref_accessibility_vibration">Vibrar al abrir</string>
     <string name="pref_shortcut_tile">Añadir icono</string>
-    <string name="pref_shortcut_tile_summary">Un icono en Ajustes rápidos para abrir tus asistentes</string>
     <string name="pref_shortcut_widget">Añadir widget</string>
-    <string name="pref_shortcut_widget_summary">Un widget en la pantalla de inicio para abrir tus asistentes</string>
     <string name="theme_select">Tema</string>
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
