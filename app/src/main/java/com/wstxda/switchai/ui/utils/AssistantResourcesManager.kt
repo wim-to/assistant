@@ -59,7 +59,6 @@ class AssistantResourcesManager(private val context: Context) {
             R.string.mode_images -> R.drawable.ic_mode_images
             R.string.mode_code -> R.drawable.ic_mode_code
             R.string.mode_ai_mode, R.string.mode_ai -> R.drawable.ic_mode_ai
-            R.string.mode_issues -> R.drawable.ic_mode_issues
             R.string.mode_sessions -> R.drawable.ic_mode_sessions
             else -> null
         }
