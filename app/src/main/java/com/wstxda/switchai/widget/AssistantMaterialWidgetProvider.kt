@@ -349,37 +349,47 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         /** 2×1: the split pill as icons and the picker. */
         ROW_NARROW_SHORT(
             R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1, rowWidth = 186f,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1, rowWidth = 141f,
         ),
         ROW_NARROW(
             R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1, rowWidth = 186f,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1, rowWidth = 141f,
         ),
 
         /** 3×1: the split pill as icons, then as many pins as keep their gaps. */
         ROW_MEDIUM_SHORT(
             R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, rowWidth = 280f,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowWidth = 219f,
         ),
         ROW_MEDIUM(
             R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, rowWidth = 280f,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowWidth = 219f,
         ),
 
-        /** 4×1 and wider: the name (unless two modes need the room), then the pins that fit. */
+        /** 4×1: the split pill as icons, then the pins that fit. */
         ROW_WIDE_SHORT(
             R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true, rowWidth = 370f,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowWidth = 297f,
         ),
         ROW_WIDE(
             R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true, rowWidth = 370f,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowWidth = 297f,
         ),
 
-        /** 2×2: the main assistant as a tile with its mode beside it, two pins under it. */
+        /** 5×1 and wider: the name (unless two modes need the room), then the pins that fit. */
+        ROW_FULL_SHORT(
+            R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true, rowWidth = 373f,
+        ),
+        ROW_FULL(
+            R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, rowTitle = true, rowWidth = 373f,
+        ),
+
+        /** 2×2: the main assistant as a tile with its mode as a bar under it, two pins below. */
         SQUARE(
-            R.layout.widget_assistants_square, Kind.SQUARE, Shape.BLOCK,
-            slots = listOf(0, 1), slotsInLayout = 2, maxModes = 1,
+            R.layout.widget_assistants_square, Kind.SQUARE, Shape.HERO,
+            slots = listOf(0, 1), slotsInLayout = 2, maxModes = 1, modeLabel = true,
         ),
 
         /** 3×2: two columns, three pins and the picker, names only. */
@@ -416,7 +426,8 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                         when (column) {
                             1 -> if (short) ROW_NARROW_SHORT else ROW_NARROW
                             2 -> if (short) ROW_MEDIUM_SHORT else ROW_MEDIUM
-                            else -> if (short) ROW_WIDE_SHORT else ROW_WIDE
+                            3 -> if (short) ROW_WIDE_SHORT else ROW_WIDE
+                            else -> if (short) ROW_FULL_SHORT else ROW_FULL
                         }
                     }
                 }
@@ -459,15 +470,21 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
 
     private companion object {
         /**
-         * Where the layouts change (dp). Cells are roughly 90 dp wide and 100 dp tall, so these
-         * sit between 1, 2, 3 and 4 columns, and between a short row, a row, 2 rows and 3 rows.
+         * Where the layouts change (dp). On a 5-column Pixel home screen a widget is about 63,
+         * 141, 219, 297 or 373 dp wide and 100 dp tall per row, so these sit between 1 to 5
+         * columns, and between a short row, a row, 2 rows and 3 rows.
          */
-        val COLUMNS = listOf(0f, 130f, 220f, 300f)
+        val COLUMNS = listOf(0f, 110f, 190f, 270f, 350f)
         val ROWS = listOf(0f, TALL_ROW, 150f, 260f)
 
-        /** Every column and row boundary; one column needs only one size, it is always TINY. */
+        /**
+         * Every column and row boundary, at most the 16 sizes a RemoteViews takes. One column is
+         * always TINY, so it needs one size; a 2-column row shorter than [TALL_ROW] is left out
+         * to stay within 16 and gets TINY too.
+         */
         val SIZES = listOf(0f to 0f) +
             COLUMNS.drop(1).flatMap { width -> ROWS.map { height -> width to height } }
+                .filterNot { (width, height) -> width == COLUMNS[1] && height == 0f }
 
         const val SLOT_DEFAULT = 90
         const val SLOT_PICKER = 91
