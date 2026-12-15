@@ -7,6 +7,9 @@ import com.wstxda.switchai.widget.WidgetAssistantList
 class WidgetAssistantListService : RemoteViewsService() {
 
     override fun onGetViewFactory(intent: Intent): RemoteViewsFactory {
-        return WidgetAssistantList(this.applicationContext)
+        return WidgetAssistantList(
+            this.applicationContext,
+            intent.getIntExtra(WidgetAssistantList.EXTRA_MAX_MODES, WidgetAssistants.MAX_FOLDED_MODES),
+        )
     }
 }

@@ -118,7 +118,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         }
 
         if (layout.kind == Kind.TALL) {
-            setupGrid(context, appWidgetManager, appWidgetId, views)
+            setupGrid(context, appWidgetManager, appWidgetId, views, layout.maxModes)
         } else if (layout.kind != Kind.TINY) {
             val shown = if (layout.kind == Kind.ROW) {
                 layout.slots.take(rowPins(layout, modes.size))
@@ -127,7 +127,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             }
             setupSlots(
                 context, appWidgetId, views, layout, shown, resources,
-                WidgetAssistants.shortcuts(context),
+                WidgetAssistants.shortcuts(context, layout.maxModes),
             )
         }
         return views
@@ -275,9 +275,12 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
 
     private fun setupGrid(
         context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, views: RemoteViews,
+        maxModes: Int,
     ) {
         val serviceIntent = Intent(context, WidgetAssistantListService::class.java).apply {
             putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+            // Modes that don't fit on the main button show in the grid (see WidgetAssistants.shortcuts).
+            putExtra(WidgetAssistantList.EXTRA_MAX_MODES, maxModes)
             data = toUri(Intent.URI_INTENT_SCHEME).toUri()
         }
         @Suppress("DEPRECATION") views.setRemoteAdapter(R.id.assistant_grid, serviceIntent)

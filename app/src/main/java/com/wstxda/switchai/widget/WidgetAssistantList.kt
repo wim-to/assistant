@@ -14,7 +14,14 @@ import com.wstxda.switchai.widget.utils.WidgetAssistants
  * Cells of the tall widget's grid: the pinned assistants in their order, then one cell that opens
  * the picker. The main assistant and its modes sit above the grid, so they are left out here.
  */
-class WidgetAssistantList(private val context: Context) : RemoteViewsService.RemoteViewsFactory {
+class WidgetAssistantList(
+    private val context: Context,
+    private val maxModes: Int = WidgetAssistants.MAX_FOLDED_MODES,
+) : RemoteViewsService.RemoteViewsFactory {
+
+    companion object {
+        const val EXTRA_MAX_MODES = "max_modes"
+    }
 
     @Volatile
     private var assistants: List<String> = emptyList()
@@ -25,7 +32,7 @@ class WidgetAssistantList(private val context: Context) : RemoteViewsService.Rem
     }
 
     override fun onDataSetChanged() {
-        assistants = WidgetAssistants.shortcuts(context)
+        assistants = WidgetAssistants.shortcuts(context, maxModes)
     }
 
     override fun onDestroy() {}
