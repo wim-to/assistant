@@ -114,11 +114,15 @@ object WidgetAssistants {
         )
     }
 
-    /** The widget's small buttons: what it shows, without the default assistant and its folded modes. */
-    fun shortcuts(context: Context): List<String> {
+    /**
+     * The widget's small buttons: what it shows, without the default assistant and the modes
+     * folded onto its button. A size with room for fewer round buttons ([maxModes]) keeps the
+     * other modes as small buttons, so no mode chosen for the widget goes missing.
+     */
+    fun shortcuts(context: Context, maxModes: Int = MAX_FOLDED_MODES): List<String> {
         val default = defaultAssistant(context)
         val shown = onWidget(context)
-        val folded = foldedModes(default, shown).toSet()
+        val folded = foldedModes(default, shown).take(maxModes).toSet()
         return shown.filterNot { it == default || it in folded }
     }
 
