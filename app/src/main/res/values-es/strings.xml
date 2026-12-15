@@ -117,4 +117,5 @@
     <string name="pref_shortcut_assistant">Configurar como asistente digital</string>
     <string name="pref_shortcut_assistant_done">Assistant es tu asistente digital</string>
     <string name="pref_shortcut_assistant_summary">Haz de Assistant tu app de asistente digital predeterminada. El selector se abrirá al mantener pulsado el botón de encendido o deslizar desde una esquina inferior.</string>
+    <string name="shortcut_removed">Ya no está en Assistant</string>
 </resources>

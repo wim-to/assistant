@@ -117,4 +117,5 @@
     <string name="assistants_pin_in_picker">%1$s vastzetten in de kiezer</string>
     <string name="selector_show_grid">Als raster tonen</string>
     <string name="selector_show_list">Als lijst tonen</string>
+    <string name="shortcut_removed">Niet meer in Assistant</string>
 </resources>

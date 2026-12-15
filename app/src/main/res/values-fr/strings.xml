@@ -117,4 +117,5 @@
     <string name="pref_shortcut_assistant">Définir comme assistant numérique</string>
     <string name="pref_shortcut_assistant_done">Assistant est votre assistant numérique</string>
     <string name="pref_shortcut_assistant_summary">Faites d\'Assistant votre application d\'assistant numérique par défaut. Le sélecteur s\'ouvre alors quand vous maintenez le bouton Marche/Arrêt ou balayez depuis un coin inférieur.</string>
+    <string name="shortcut_removed">N’est plus dans Assistant</string>
 </resources>
