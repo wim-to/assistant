@@ -117,4 +117,5 @@
     <string name="pref_shortcut_assistant">Als digitalen Assistenten einrichten</string>
     <string name="pref_shortcut_assistant_done">Assistant ist dein digitaler Assistent</string>
     <string name="pref_shortcut_assistant_summary">Mach Assistant zu deiner Standard-App für den digitalen Assistenten. Dann öffnet sich die Auswahl, wenn du die Ein/Aus-Taste gedrückt hältst oder aus einer unteren Ecke wischst.</string>
+    <string name="shortcut_removed">Nicht mehr in Assistant</string>
 </resources>

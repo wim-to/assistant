@@ -15,6 +15,7 @@ import com.wstxda.switchai.R
 import com.wstxda.switchai.activity.AssistantSelectorActivity
 import com.wstxda.switchai.service.AssistantService
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
+import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.widget.utils.WidgetAssistants
 
@@ -30,7 +31,7 @@ class ShortcutManager(private val context: Context) {
         // show only the first few.
         val max = ShortcutManagerCompat.getMaxShortcutCountPerActivity(context)
         val selector = createShortcut(
-            id = "assistant_selector_shortcut",
+            id = SELECTOR_ID,
             label = context.getString(R.string.assistant_label_selector),
             longLabel = context.getString(R.string.assistant_label_long_selector),
             iconRes = R.drawable.ic_select,
@@ -39,7 +40,7 @@ class ShortcutManager(private val context: Context) {
         )
         val assistants = WidgetAssistants.launcherShortcuts(context).mapIndexed { index, key ->
             createShortcut(
-                id = "assistant_$key",
+                id = ASSISTANT_PREFIX + key,
                 label = resources.getAssistantMode(key) ?: resources.getAssistantName(key),
                 longLabel = resources.getAssistantFullName(key),
                 iconRes = resources.getAssistantIcon(key),
@@ -50,6 +51,29 @@ class ShortcutManager(private val context: Context) {
         }
         val shortcuts = (listOf(selector) + assistants).filterNotNull().take(max)
         runCatching { ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts) }
+        disableRetired()
+    }
+
+    /**
+     * A shortcut pinned to the home screen for an entry that was removed (Clauder · Issues) would
+     * open the default assistant instead. It is greyed out, saying why, as launchers do for a
+     * removed shortcut.
+     */
+    private fun disableRetired() {
+        runCatching {
+            val pinned = ShortcutManagerCompat.getShortcuts(context, ShortcutManagerCompat.FLAG_MATCH_PINNED).map { it.id }
+            val retired = pinned.filter { id ->
+                id != SELECTOR_ID && id.startsWith(ASSISTANT_PREFIX) && id.removePrefix(ASSISTANT_PREFIX) !in AssistantsMap.assistantActivity
+            }
+            if (retired.isNotEmpty()) {
+                ShortcutManagerCompat.disableShortcuts(context, retired, context.getString(R.string.shortcut_removed))
+            }
+        }
+    }
+
+    private companion object {
+        const val SELECTOR_ID = "assistant_selector_shortcut"
+        const val ASSISTANT_PREFIX = "assistant_"
     }
 
     private fun createShortcut(
