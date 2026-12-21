@@ -12,4 +12,15 @@
         android:overScrollMode="never"
         android:paddingHorizontal="16dp"
         tools:listitem="@layout/item_assistant_card" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/pinned_assistants_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="16dp"
+        android:text="@string/assistants_none_installed"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:visibility="gone" />
 </FrameLayout>

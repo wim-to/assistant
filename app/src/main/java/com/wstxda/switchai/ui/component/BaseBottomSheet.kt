@@ -46,7 +46,12 @@ abstract class BaseBottomSheet<VB : ViewBinding> : BottomSheetDialogFragment() {
         super.onStart()
         if (defaultExpanded) {
             dialog?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
-                ?.let { BottomSheetBehavior.from(it).state = BottomSheetBehavior.STATE_EXPANDED }
+                ?.let {
+                    BottomSheetBehavior.from(it).apply {
+                        skipCollapsed = true
+                        state = BottomSheetBehavior.STATE_EXPANDED
+                    }
+                }
         }
     }
 

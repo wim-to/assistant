@@ -150,15 +150,12 @@ adb shell input keyevent KEYCODE_BACK
 sleep 1
 
 # ------------------------------------------------------------------ settings
-# The settings open, and so does the list of assistants behind "Default assistant".
+# The settings open, and so does the Assistants screen. The emulator has none of the assistant apps.
 FLOW=settings
 open_settings
 check_text opens "Assistant settings" 30
-tap "Assistants"
-check_tap open-list "Default assistant"
-check_text list-shows "Select assistant" 10
-adb shell input keyevent KEYCODE_BACK
-sleep 1
+check_tap open-list "Assistants"
+check_text list-shows "None of the supported apps is installed" 10
 adb shell input keyevent KEYCODE_BACK
 sleep 1
 
@@ -201,7 +198,6 @@ tour_screens() {
   # The widget's Settings opens the app on the same screen.
   adb shell am start -W -n "$PKG/com.wstxda.switchai.activity.MainActivity" --ez open_assistants true > /dev/null; sleep 3
   shot "tour-$mode-assistants"
-  tap "Default assistant" && shot "tour-$mode-default-dialog" && back
   adb shell input swipe 540 1800 540 600 300; sleep 1
   shot "tour-$mode-assistants-scrolled"
   back

@@ -78,32 +78,6 @@
             app:rippleColor="?attr/colorControlHighlight" />
     </FrameLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/dialog_search_input"
-        style="?attr/textInputOutlinedDenseStyle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="24dp"
-        android:paddingBottom="24dp"
-        app:boxBackgroundColor="?attr/colorSurfaceContainerHighest"
-        app:boxStrokeColor="?attr/colorSurfaceContainerHighest"
-        app:boxStrokeWidth="0dp"
-        app:endIconMode="clear_text"
-        app:expandedHintEnabled="false"
-        app:placeholderText="@string/selector_search_hint"
-        app:placeholderTextColor="?attr/colorOnSurfaceVariant"
-        app:shapeAppearance="?attr/shapeAppearanceCornerExtraExtraLarge"
-        app:startIconDrawable="@drawable/ic_search"
-        app:startIconTint="?attr/colorOnSurface">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/dialog_search_edit_text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:forceHasOverlappingRendering="false"
-            android:maxLines="1" />
-    </com.google.android.material.textfield.TextInputLayout>
-
     <com.google.android.material.divider.MaterialDivider
         android:id="@+id/divider_top"
         style="?attr/materialDividerStyle"
@@ -131,12 +105,22 @@
         android:accessibilityLiveRegion="polite"
         android:paddingHorizontal="24dp"
         android:paddingTop="8dp"
-        android:paddingBottom="32dp"
+        android:paddingBottom="16dp"
+        android:text="@string/selector_empty"
         android:textAlignment="center"
         android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textColor="?attr/colorOnSurfaceVariant"
-        android:visibility="gone"
-        tools:text="@string/selector_search_empty" />
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/dialog_empty_button"
+        style="?attr/materialButtonTonalStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:text="@string/pref_screen_assistants"
+        android:visibility="gone" />
 
     <com.google.android.material.loadingindicator.LoadingIndicator
         android:id="@+id/dialog_loading"

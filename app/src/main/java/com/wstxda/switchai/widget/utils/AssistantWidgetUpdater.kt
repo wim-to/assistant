@@ -4,6 +4,9 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import androidx.core.content.edit
+import com.wstxda.switchai.logic.PackageChecker
+import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.widget.AssistantMaterialWidgetProvider
 
 object AssistantWidgetUpdater {
@@ -19,5 +22,14 @@ object AssistantWidgetUpdater {
             }
             context.sendBroadcast(intent)
         }
+    }
+
+    /** Redraws the widgets when an assistant app came or went since the last check. */
+    fun updateIfAppsChanged(context: Context) {
+        val prefs = context.getSharedPreferences(Constants.DEVICE_PREFS_NAME, Context.MODE_PRIVATE)
+        val installed = PackageChecker(context).installedAssistants()
+        if (prefs.getStringSet(Constants.INSTALLED_ASSISTANTS_KEY, null) == installed) return
+        prefs.edit { putStringSet(Constants.INSTALLED_ASSISTANTS_KEY, installed) }
+        updateAllWidgets(context)
     }
 }

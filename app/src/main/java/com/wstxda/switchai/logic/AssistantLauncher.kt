@@ -29,6 +29,14 @@ fun Context.openAssistant(
         (this::class.companionObjectInstance as? AssistantProperties)?.packageName?.takeIf { it.isNotBlank() }
     }.getOrNull()
 
+    // The app may have renamed or closed the screen asked for: open it on its main screen then.
+    val mainScreen = pkg?.let { runCatching { packageManager.getLaunchIntentForPackage(it) }.getOrNull() }
+        ?.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    if (mainScreen != null && openAssistant(mainScreen)) {
+        onAssistantOpened()
+        return true
+    }
+
     val handled = pkg?.let { openOnStore(it) } ?: false
 
     showToast(errorMessage)

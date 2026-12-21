@@ -128,6 +128,7 @@ dependencies {
     implementation(libs.androidx.transition)
     implementation(libs.androidx.splashscreen)
     implementation(libs.google.material)
+    testImplementation(libs.junit)
 }
 
 // Used by the workflows to name the APK <app>-<version>.apk: ./gradlew -q :app:printApkBaseName

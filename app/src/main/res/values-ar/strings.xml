@@ -119,8 +119,6 @@
 
     <string name="assistant_selector_title">اختيار المساعد</string>
     <!--search-->
-    <string name="selector_search_hint">البحث في المساعدين</string>
-    <string name="selector_search_empty">لم يتم العثور على مساعدين</string>
     <string name="selector_empty">لا شيء هنا بعد. فعّل المنتقي لمساعد من الإعدادات، المساعدون.</string>
     <string name="selector_pin">تثبيت %1$s</string>
     <string name="selector_unpin">إلغاء تثبيت %1$s</string>
@@ -170,6 +168,9 @@
     <string name="assistants_chip_widget">الأداة</string>
     <string name="assistants_chip_picker">المنتقي</string>
     <string name="assistants_move">نقل %1$s</string>
+    <string name="assistants_move_up">نقل لأعلى</string>
+    <string name="assistants_move_down">نقل لأسفل</string>
+    <string name="assistants_none_installed">لا يوجد أي من التطبيقات المدعومة مثبتًا</string>
     <string name="assistants_show_on_widget">عرض %1$s في الأداة</string>
     <string name="assistants_pin_in_picker">تثبيت %1$s في المنتقي</string>
     <string name="selector_show_grid">عرض كشبكة</string>

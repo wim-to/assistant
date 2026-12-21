@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mirror image of the left-to-right shape. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:attr/colorControlHighlight">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/widget_primary" />
+            <corners
+                android:bottomRightRadius="24dp"
+                android:bottomLeftRadius="8dp"
+                android:topRightRadius="24dp"
+                android:topLeftRadius="8dp" />
+        </shape>
+    </item>
+</ripple>

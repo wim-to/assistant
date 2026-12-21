@@ -37,6 +37,10 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
     override val titleTextView: TextView get() = binding.dialogTitle
     override val titleResId: Int get() = R.string.assistant_selector_title
 
+    // On a wide window the collapsed sheet would show little more than its title.
+    override val defaultExpanded: Boolean
+        get() = resources.configuration.run { screenWidthDp > screenHeightDp }
+
     override fun getBinding(inflater: LayoutInflater, container: ViewGroup?) =
         DialogAssistantSelectorBinding.inflate(inflater, container, false)
 
@@ -44,7 +48,6 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
         super.onViewCreated(view, savedInstanceState)
         setupTitle()
         setupSettingsButton()
-        setupSearch()
         setupRecyclerView()
         setupLayoutToggle()
         setupObservers()
@@ -62,7 +65,14 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
         }
     }
 
-    private fun applyLayout(grid: Boolean) {
+    /** Two cards side by side need this much width at normal text size, or names break in two. */
+    private fun hasRoomForGrid(): Boolean {
+        val config = resources.configuration
+        return config.screenWidthDp / config.fontScale >= MIN_GRID_WIDTH_DP
+    }
+
+    private fun applyLayout(gridChosen: Boolean) {
+        val grid = gridChosen && hasRoomForGrid()
         assistantSelectorAdapter.grid = grid
         (binding.dialogRecyclerView.layoutManager as GridLayoutManager).spanSizeLookup.invalidateSpanIndexCache()
         binding.dialogRecyclerView.invalidateItemDecorations()
@@ -80,15 +90,17 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             )
             dismiss()
         }
+        binding.dialogEmptyButton.setOnClickListener {
+            startActivity(
+                MainActivity.assistantsIntent(requireContext())
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+            dismiss()
+        }
     }
 
-        private fun setupTitle() {
+    private fun setupTitle() {
         titleTextView.isVisible = true
-    }
-
-    // The picker lists only the chosen assistants, so it has no search bar.
-    private fun setupSearch() {
-        binding.dialogSearchInput.isVisible = false
     }
 
     private fun setupRecyclerView() {
@@ -97,8 +109,8 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
                 openAssistant(key)
                 dismiss()
             },
-            onPinClicked = { key -> viewModel.togglePinAssistant(key) },
-            onDismissTipClicked = { viewModel.dismissReorderTip() },
+            onPinClicked = {},
+            onDismissTipClicked = {},
             showCounter = false,
             // Pins are added, removed and ordered on the Assistants screen in settings.
             pinStyle = AssistantSelectorAdapter.PinStyle.NONE,
@@ -117,7 +129,9 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             ) {
                 val params = view.layoutParams as GridLayoutManager.LayoutParams
                 if (params.spanSize == columns) return
-                if (params.spanIndex == 0) outRect.right = halfGap else outRect.left = halfGap
+                val gapAtEnd = params.spanIndex == 0
+                val rtl = parent.layoutDirection == View.LAYOUT_DIRECTION_RTL
+                if (gapAtEnd != rtl) outRect.right = halfGap else outRect.left = halfGap
             }
         })
         binding.dialogRecyclerView.adapter = assistantSelectorAdapter
@@ -133,12 +147,10 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             binding.dialogRecyclerView.isInvisible = isLoading
         }
 
-        viewModel.emptyState.observe(viewLifecycleOwner) { state ->
-            binding.dialogEmpty.isVisible = state != AssistantSelectorViewModel.EmptyState.NONE
-            binding.dialogEmpty.setText(
-                if (state == AssistantSelectorViewModel.EmptyState.NO_ASSISTANTS) R.string.selector_empty
-                else R.string.selector_search_empty
-            )
+        viewModel.isEmpty.observe(viewLifecycleOwner) { isEmpty ->
+            binding.dialogEmpty.isVisible = isEmpty
+            binding.dialogEmptyButton.isVisible = isEmpty
+            binding.dialogLayoutToggle.isVisible = !isEmpty && hasRoomForGrid()
         }
     }
 
@@ -161,5 +173,9 @@ class AssistantSelectorBottomSheet : BaseBottomSheet<DialogAssistantSelectorBind
             context.startActivity(
                 Intent(context, activityClass).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK })
         } ?: Toast.makeText(context, R.string.assistant_open_error, Toast.LENGTH_SHORT).show()
+    }
+
+    private companion object {
+        const val MIN_GRID_WIDTH_DP = 300
     }
 }

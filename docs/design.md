@@ -46,3 +46,25 @@ experimental ones included. Here that means:
 - Loading in the assistant picker already uses the Expressive `LoadingIndicator`.
 - Theme stays a list row that opens a dialog and shows the current value, per the subtext rule
   above; no connected button group in settings.
+
+## Assistants, picker and widget (2026-12-22)
+
+- **One set of rules** in `logic/AssistantSelection.kt`, used by the Assistants screen, the picker,
+  the widget and the app icon's menu, and covered by unit tests. Only installed apps show; the
+  stored choices keep the others, so an app that comes back is where it was.
+- Nothing chosen yet: every installed app shows in the picker and on the widget. Without its app,
+  the main button is the first installed one.
+- Widget and Picker chips are independent: a change to one never changes the other.
+- A widget size without room for a mode's name shows the mode instead of the app's name when the
+  app itself is also there, so two buttons never look the same. 2×1 shows the main button and the
+  picker only.
+- The picker has no search: it lists only the chosen assistants. Empty, it has a button to the
+  Assistants screen. In landscape and on tablets it opens in full. The grid needs 300 dp at normal
+  text size; with larger text it becomes a list.
+- Settings content is at most 640 dp wide, in the middle of a wider window.
+- Reordering also works without dragging: Move up and Move down on the drag handle, for screen
+  readers and Switch Access.
+- Backup (Android's own) holds the settings and the arranged assistants
+  (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`); `device_state` is left out.
+- No `QUERY_ALL_PACKAGES`: each supported app is listed in the manifest's `<queries>`. A new
+  assistant needs a line there; `AssistantsMapTest` fails without it.

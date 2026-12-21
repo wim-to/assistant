@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import com.wstxda.switchai.R
+import com.wstxda.switchai.logic.AssistantSelection
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.widget.utils.WidgetAssistants
@@ -16,7 +17,7 @@ import com.wstxda.switchai.widget.utils.WidgetAssistants
  */
 class WidgetAssistantList(
     private val context: Context,
-    private val maxModes: Int = WidgetAssistants.MAX_FOLDED_MODES,
+    private val maxModes: Int = AssistantSelection.MAX_FOLDED_MODES,
 ) : RemoteViewsService.RemoteViewsFactory {
 
     companion object {
@@ -32,7 +33,7 @@ class WidgetAssistantList(
     }
 
     override fun onDataSetChanged() {
-        assistants = WidgetAssistants.shortcuts(context, maxModes)
+        assistants = WidgetAssistants.load(context).smallButtons(maxModes)
     }
 
     override fun onDestroy() {}

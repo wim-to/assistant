@@ -39,7 +39,7 @@ class MainPreferencesFragment : BasePreferenceFragment() {
     private fun updateStateSummaries() {
         val context = requireContext()
         findPreference<Preference>(NAV_ASSISTANTS_PREF_KEY)?.summary =
-            AssistantResourcesManager(context).getAssistantName(WidgetAssistants.defaultAssistant(context))
+            AssistantResourcesManager(context).getAssistantName(WidgetAssistants.load(context).main)
         val theme = when (PreferenceHelper(context).getString(Constants.THEME_PREF_KEY, Constants.THEME_SYSTEM)) {
             Constants.THEME_LIGHT -> R.string.theme_light
             Constants.THEME_DARK -> R.string.theme_dark

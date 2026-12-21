@@ -2,6 +2,7 @@ package com.wstxda.switchai.preference
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.View
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import androidx.recyclerview.widget.RecyclerView
@@ -15,7 +16,7 @@ class PinnedAssistantsPreference @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null,
 ) : Preference(context, attrs) {
 
-    var onBindList: ((RecyclerView) -> Unit)? = null
+    var onBindList: ((RecyclerView, View) -> Unit)? = null
 
     init {
         layoutResource = R.layout.preference_pinned_assistants
@@ -28,6 +29,6 @@ class PinnedAssistantsPreference @JvmOverloads constructor(
         holder.isDividerAllowedAbove = false
         holder.isDividerAllowedBelow = false
         val list = holder.findViewById(R.id.pinned_assistants_list) as? RecyclerView ?: return
-        onBindList?.invoke(list)
+        onBindList?.invoke(list, holder.findViewById(R.id.pinned_assistants_empty))
     }
 }

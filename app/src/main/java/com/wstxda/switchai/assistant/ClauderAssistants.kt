@@ -4,7 +4,7 @@ import android.content.ComponentName
 import android.content.Intent
 import com.wstxda.switchai.utils.AssistantProperties
 
-// Clauder is Wim's companion app for Claude (github.com/wimvdon/clauder). Its main screen is
+// Clauder is Wim's companion app for Claude (github.com/wim-to/clauder). Its main screen is
 // exported and takes the same actions as its own long-press shortcuts, so these entries open
 // Clauder itself or its Sessions tab.
 private const val CLAUDER = "to.wim.clauder"

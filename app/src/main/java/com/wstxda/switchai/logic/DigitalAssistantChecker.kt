@@ -1,17 +1,21 @@
 package com.wstxda.switchai.logic
 
 import android.app.role.RoleManager
+import android.content.ComponentName
 import android.content.Context
 import android.os.Build
-import com.wstxda.switchai.utils.Constants
+import android.provider.Settings
 
 object DigitalAssistantChecker {
 
+    /** Whether this app is the phone's digital assistant app right now. */
     fun isSetupDone(context: Context): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             context.getSystemService(RoleManager::class.java)
                 ?.isRoleHeld(RoleManager.ROLE_ASSISTANT) == true
         } else {
-            PreferenceHelper(context).getBoolean(Constants.IS_ASSIST_SETUP_DONE, false)
+            // Settings.Secure.ASSISTANT, which has no public constant.
+            Settings.Secure.getString(context.contentResolver, "assistant")
+                ?.let(ComponentName::unflattenFromString)?.packageName == context.packageName
         }
 }

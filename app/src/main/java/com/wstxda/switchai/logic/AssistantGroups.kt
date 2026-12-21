@@ -29,4 +29,18 @@ object AssistantGroups {
         val set = chosen.toSet()
         return listed.filter { it in set } + chosen.filterNot { it in listed }.distinct()
     }
+
+    /**
+     * [visible] as the new order of the cards. Apps of [stored] that aren't visible, because they
+     * aren't installed now, stay behind the app they followed, but never above the top card.
+     */
+    fun mergeOrder(stored: List<String>, visible: List<String>): List<String> {
+        val result = visible.distinct().toMutableList()
+        var previous = visible.firstOrNull()
+        stored.distinct().forEach { app ->
+            if (app !in visible) result.add(result.indexOf(previous) + 1, app)
+            previous = app
+        }
+        return result
+    }
 }

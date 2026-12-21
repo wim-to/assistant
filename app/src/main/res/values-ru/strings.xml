@@ -119,8 +119,6 @@
 
     <string name="assistant_selector_title">Выберите ассистента</string>
     <!--search-->
-    <string name="selector_search_hint">Поиск ассистентов</string>
-    <string name="selector_search_empty">Ассистенты не найдены</string>
     <string name="selector_empty">Здесь пока пусто. Включите «Выбор» для ассистента в Настройках, раздел Ассистенты.</string>
     <string name="selector_pin">Закрепить %1$s</string>
     <string name="selector_unpin">Открепить %1$s</string>
@@ -170,6 +168,9 @@
     <string name="assistants_chip_widget">Виджет</string>
     <string name="assistants_chip_picker">Выбор</string>
     <string name="assistants_move">Переместить %1$s</string>
+    <string name="assistants_move_up">Переместить вверх</string>
+    <string name="assistants_move_down">Переместить вниз</string>
+    <string name="assistants_none_installed">Ни одно из поддерживаемых приложений не установлено</string>
     <string name="assistants_show_on_widget">Показывать %1$s в виджете</string>
     <string name="assistants_pin_in_picker">Закрепить %1$s в выборе</string>
     <string name="selector_show_grid">Показать сеткой</string>
