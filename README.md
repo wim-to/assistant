@@ -10,7 +10,7 @@
 
 The workflows come from Wim's Android app template:
 
-- **CI** (every pull request and push to `main`): runs the unit tests, lint and both builds, and attaches a debug APK.
+- **CI** (every pull request and push to `main`): runs the unit tests, lint and both builds, and attaches a debug APK. A pull request from a Claude session (branch `claude/…`) skips the tests and lint, which the session already ran; Release checks that CI passed on the commit it releases instead of testing again.
 - **Release** (started by hand): builds a signed APK and publishes it as a GitHub release.
 - **Emulator tests** (started by hand): walks through the app on an Android emulator and keeps screenshots (`scripts/emulator-flows.sh`).
 
