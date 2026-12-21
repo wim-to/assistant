@@ -4,8 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.MotionEvent
+import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.edit
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -17,10 +19,10 @@ import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.ItemAssistantCardBinding
 import com.wstxda.switchai.databinding.ItemAssistantCardRowBinding
 import com.wstxda.switchai.logic.AssistantGroups
-import com.wstxda.switchai.logic.PackageChecker
+import com.wstxda.switchai.logic.AssistantSelection
+import com.wstxda.switchai.logic.StoredChoices
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.ui.utils.VibrationService.buttonVibration
-import com.wstxda.switchai.utils.Constants
 import com.wstxda.switchai.widget.utils.WidgetAssistants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -46,18 +48,25 @@ class AssistantCardsEditor(private val context: Context) {
         val isMain: Boolean,
     )
 
-    data class Card(val app: String, val title: String, val rows: List<Row>)
+    data class Card(
+        val app: String,
+        val title: String,
+        val rows: List<Row>,
+        val canMoveUp: Boolean,
+        val canMoveDown: Boolean,
+    )
 
     private val resources = AssistantResourcesManager(context)
     private val adapter = CardsAdapter()
     private val touchHelper = ItemTouchHelper(ReorderCallback())
     private var attached: RecyclerView? = null
-    private var defaultKey = ""
-    private var groups = listOf<List<String>>()
-    private var onWidget = listOf<String>()
-    private var pinned = listOf<String>()
+    private var empty: View? = null
+    private var selection: AssistantSelection? = null
 
-    fun attach(list: RecyclerView) {
+    /** Shows the cards in [list], or [empty] when none of the supported apps is installed. */
+    fun attach(list: RecyclerView, empty: View) {
+        this.empty = empty
+        empty.isVisible = selection?.cards?.isEmpty() == true
         if (attached === list) return
         attached?.let { touchHelper.attachToRecyclerView(null) }
         attached = list
@@ -68,71 +77,41 @@ class AssistantCardsEditor(private val context: Context) {
 
     suspend fun load() {
         val app = context.applicationContext
-        val installed = withContext(Dispatchers.IO) { PackageChecker(app).installedAssistants() }
-        defaultKey = WidgetAssistants.defaultAssistant(app)
-        onWidget = WidgetAssistants.onWidget(app)
-        pinned = WidgetAssistants.pinned(app)
-        // Until the cards are arranged, apps follow their first place on the widget or in the picker.
-        val order = WidgetAssistants.cardOrder(app)
-            .ifEmpty { (onWidget + pinned).map(AssistantGroups::appOf).distinct() }
-        groups = AssistantGroups.group(installed, order, resources::getAssistantName)
-        moveDefaultToTopOnce(app)
-        syncMainButton()
-        publish()
+        publish(withContext(Dispatchers.IO) { WidgetAssistants.load(app) })
     }
 
     private fun toggleWidget(key: String) {
-        if (key == defaultKey) return
-        onWidget = if (key in onWidget) onWidget - key else onWidget + key
-        WidgetAssistants.setOnWidget(context, AssistantGroups.arrange(onWidget, groups))
-        publish()
+        if (key != selection?.main) edit { it.toggleWidget(key) }
     }
 
-    private fun togglePicker(key: String) {
-        pinned = if (key in pinned) pinned - key else pinned + key
-        WidgetAssistants.setPinned(context, AssistantGroups.arrange(pinned, groups))
-        publish()
+    private fun togglePicker(key: String) = edit { it.togglePicker(key) }
+
+    private fun shownApps() = selection?.cards.orEmpty().map { AssistantGroups.appOf(it.first()) }
+
+    /** Moves the card of [app] one place, for people who can't drag it. */
+    private fun moveCard(app: String, step: Int): Boolean {
+        val apps = shownApps().toMutableList()
+        val from = apps.indexOf(app)
+        val to = from + step
+        if (from < 0 || to !in apps.indices) return false
+        Collections.swap(apps, from, to)
+        saveOrder(apps)
+        return true
     }
 
-    private fun saveOrder(apps: List<String>) {
-        val byApp = groups.associateBy { it.first().let(AssistantGroups::appOf) }
-        groups = apps.mapNotNull { byApp[it] }
-        WidgetAssistants.setCardOrder(context, apps)
-        onWidget = AssistantGroups.arrange(onWidget, groups)
-        pinned = AssistantGroups.arrange(pinned, groups)
-        WidgetAssistants.setOnWidget(context, onWidget)
-        WidgetAssistants.setPinned(context, pinned)
-        syncMainButton()
-        publish()
+    private fun saveOrder(apps: List<String>) = edit { it.arrangeCards(apps) }
+
+    private fun edit(change: (AssistantSelection) -> StoredChoices) {
+        val current = selection ?: return
+        val choices = change(current)
+        WidgetAssistants.save(context, choices)
+        publish(AssistantSelection(choices, current.installed, resources::getAssistantName))
     }
 
-    /**
-     * Before 0.18 the main button was chosen separately. Bring its card to the top once, so the
-     * main button stays the same after updating.
-     */
-    private fun moveDefaultToTopOnce(app: Context) {
-        val prefs = app.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
-        if (prefs.getBoolean(Constants.MAIN_IS_TOP_CARD_KEY, false)) return
-        val stored = WidgetAssistants.defaultAssistant(app)
-        val index = groups.indexOfFirst { stored in it }
-        if (index > 0) {
-            groups = listOf(groups[index]) + groups.filterIndexed { i, _ -> i != index }
-            WidgetAssistants.setCardOrder(app, groups.map { AssistantGroups.appOf(it.first()) })
-        }
-        prefs.edit { putBoolean(Constants.MAIN_IS_TOP_CARD_KEY, true) }
-    }
-
-    /** The main button is the first entry of the top card. */
-    private fun syncMainButton() {
-        val first = groups.firstOrNull()?.firstOrNull() ?: return
-        if (first != defaultKey) {
-            defaultKey = first
-            WidgetAssistants.setDefaultAssistant(context, first)
-        }
-    }
-
-    private fun publish() {
-        adapter.submitList(groups.map { keys ->
+    private fun publish(new: AssistantSelection) {
+        selection = new
+        empty?.isVisible = new.cards.isEmpty()
+        adapter.submitList(new.cards.mapIndexed { index, keys ->
             val app = AssistantGroups.appOf(keys.first())
             Card(
                 app = app,
@@ -142,11 +121,13 @@ class AssistantCardsEditor(private val context: Context) {
                         key = key,
                         title = resources.getAssistantMode(key) ?: resources.getAssistantName(key),
                         iconRes = resources.getAssistantIcon(key),
-                        onWidget = key == defaultKey || key in onWidget,
-                        inPicker = key in pinned,
-                        isMain = key == defaultKey,
+                        onWidget = key == new.main || key in new.widget,
+                        inPicker = key in new.picker,
+                        isMain = key == new.main,
                     )
                 },
+                canMoveUp = index > 0,
+                canMoveDown = index < new.cards.lastIndex,
             )
         })
     }
@@ -178,6 +159,8 @@ class AssistantCardsEditor(private val context: Context) {
                 if (event.actionMasked == MotionEvent.ACTION_DOWN) touchHelper.startDrag(this)
                 false
             }
+            bindMove(R.id.action_move_up, R.string.assistants_move_up, card.canMoveUp) { moveCard(card.app, -1) }
+            bindMove(R.id.action_move_down, R.string.assistants_move_down, card.canMoveDown) { moveCard(card.app, 1) }
             val inflater = LayoutInflater.from(binding.root.context)
             val rows = binding.cardRows
             while (rows.childCount > card.rows.size) rows.removeViewAt(rows.childCount - 1)
@@ -186,6 +169,18 @@ class AssistantCardsEditor(private val context: Context) {
             }
             card.rows.forEachIndexed { index, row ->
                 bindRow(ItemAssistantCardRowBinding.bind(rows.getChildAt(index)), row, index)
+            }
+        }
+
+        /** Offers the move to screen readers, except where the card has nowhere to go. */
+        private fun bindMove(actionId: Int, label: Int, enabled: Boolean, move: () -> Boolean) {
+            val handle = binding.cardDragHandle
+            if (enabled) {
+                ViewCompat.replaceAccessibilityAction(
+                    handle, AccessibilityActionCompat(actionId, null), context.getString(label),
+                ) { _, _ -> move() }
+            } else {
+                ViewCompat.removeAccessibilityAction(handle, actionId)
             }
         }
 
@@ -205,7 +200,9 @@ class AssistantCardsEditor(private val context: Context) {
                 if (item.isMain) R.string.widget_settings_main_button else R.string.assistants_chip_widget
             )
             row.rowWidgetChip.bindToggle(
-                item.onWidget, context.getString(R.string.assistants_show_on_widget, fullName),
+                item.onWidget,
+                if (item.isMain) "$fullName, ${context.getString(R.string.widget_settings_main_button)}"
+                else context.getString(R.string.assistants_show_on_widget, fullName),
             ) { toggleWidget(item.key) }
             // The main button is always on the widget: show it as on, but don't let it toggle.
             // Disabling it instead would grey it out and make it read as off.
@@ -258,7 +255,7 @@ class AssistantCardsEditor(private val context: Context) {
         override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
             super.clearView(recyclerView, viewHolder)
             val apps = adapter.currentList.map { it.app }
-            if (apps != groups.map { AssistantGroups.appOf(it.first()) }) saveOrder(apps)
+            if (apps != shownApps()) saveOrder(apps)
         }
     }
 

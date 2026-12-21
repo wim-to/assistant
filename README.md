@@ -149,7 +149,15 @@ Quickly choose between installed AI assistant apps from your device's digital as
 Select which assistant to use each time you trigger your digital assistant—perfect for optimizing different workflows.
 
 #### Shortcuts & Widgets
-Launch your selected assistant or the assistant selector directly from your home screen widget or Quick Settings tile. The widget shows its main button big, with your pinned assistants beside it; the top entry on the Assistants screen is the main button (drag another card to the top to change it), and filled chips there show what is on the widget and in the picker, each one tap away, and it resizes from a single cell to a tall grid, with a layout drawn for each size: the more room, the more pins it shows. The picker and the widget share one ordered pinned list: pin and reorder in the picker, or on the Assistants screen in the app, which also opens from the widget itself (long-press, then Settings). Each pinned assistant sits in its own circle, and on the larger widget an entry that opens one mode of an app, such as Claude New chat, shows that mode in small type under its name. Pinned modes of your default assistant join the big button as a split button, up to two of them. In the picker, an app's modes always sit on its row as round buttons. It works whether or not Assistant is your device assistant.
+Launch your main assistant or the picker directly from your home screen widget, the app icon's long-press menu or the Quick Settings tile. It works whether or not Assistant is your device assistant.
+
+- **Assistants screen** (Settings › Assistants, or long-press the widget and tap Settings): one card per installed app, with its modes, such as Claude New chat. Two chips on each say whether it shows on the **Widget** and in the **Picker**, each chosen on its own. Drag a card to reorder both. The first entry of the top card is the widget's main button. With a screen reader, the drag handle offers Move up and Move down.
+- **Widget**: from a single cell to a tall grid, with a layout for each size: the more room, the more assistants it shows. Up to two modes of the main assistant join its button as a split button.
+- **Picker**: a list or a grid, with an app's modes as round buttons on its row.
+- **Apps that come and go**: an uninstalled app disappears from the widget, the picker and the icon's menu, and returns to its place when you install it again.
+
+#### Your data
+Assistant has no accounts, no sync and no internet permission: it only opens other apps. Your settings stay on the phone, apart from Android's own backup (when you have it turned on), which carries them to a new phone.
 
 #### Broad compatibility
 Supports 40+ popular AI assistant apps including ChatGPT, Claude, DeepSeek, Gemini, and many more.

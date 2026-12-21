@@ -78,8 +78,6 @@
     <string name="digital_assistant_setup_message">Wähle in den Einstellungen <b>Assistant</b> als Standard-App für den digitalen Assistenten. Dann öffnest du den gewählten Assistenten schnell per Geste, Taste und mehr.</string>
     <string name="digital_assistant_setup_button">Als Standard festlegen</string>
     <string name="assistant_selector_title">Assistent wählen</string>
-    <string name="selector_search_hint">Assistenten suchen</string>
-    <string name="selector_search_empty">Keine Assistenten gefunden</string>
     <string name="selector_empty">Noch nichts hier. Schalte in den Einstellungen unter Assistenten bei einem Assistenten Auswahl ein.</string>
     <string name="selector_pin">%1$s anheften</string>
     <string name="selector_unpin">%1$s lösen</string>
@@ -110,6 +108,9 @@
     <string name="assistants_chip_widget">Widget</string>
     <string name="assistants_chip_picker">Auswahl</string>
     <string name="assistants_move">%1$s verschieben</string>
+    <string name="assistants_move_up">Nach oben</string>
+    <string name="assistants_move_down">Nach unten</string>
+    <string name="assistants_none_installed">Keine der unterstützten Apps ist installiert</string>
     <string name="assistants_show_on_widget">%1$s im Widget zeigen</string>
     <string name="assistants_pin_in_picker">%1$s in der Auswahl anheften</string>
     <string name="selector_show_grid">Als Raster anzeigen</string>

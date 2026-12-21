@@ -1,17 +1,15 @@
 package com.wstxda.switchai
 
 import android.app.Application
-import android.content.SharedPreferences
 import com.google.android.material.color.DynamicColors
 import com.wstxda.switchai.logic.PreferenceHelper
 import com.wstxda.switchai.ui.ShortcutManager
 import com.wstxda.switchai.ui.ThemeManager
 import com.wstxda.switchai.utils.Constants
 
-class SwitchAI : Application(), SharedPreferences.OnSharedPreferenceChangeListener {
+class SwitchAI : Application() {
 
     private val prefs by lazy { PreferenceHelper(this) }
-    private val shortcuts by lazy { ShortcutManager(this) }
 
     override fun onCreate() {
         super.onCreate()
@@ -20,18 +18,6 @@ class SwitchAI : Application(), SharedPreferences.OnSharedPreferenceChangeListen
                 ?: Constants.THEME_SYSTEM
         )
         DynamicColors.applyToActivitiesIfAvailable(this, ThemeManager.dynamicColorOptions(prefs))
-        shortcuts.updateDynamicShortcuts()
-        prefs.registerListener(this)
-    }
-
-    override fun onTerminate() {
-        super.onTerminate()
-        prefs.unregisterListener(this)
-    }
-
-    override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
-        if (key == Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY) {
-            shortcuts.updateDynamicShortcuts()
-        }
+        ShortcutManager.requestUpdate(this)
     }
 }

@@ -15,6 +15,7 @@ import com.google.android.material.transition.MaterialSharedAxis
 import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.FragmentPreferencesBinding
 import com.wstxda.switchai.ui.ThemeManager
+import kotlin.math.max
 
 abstract class BasePreferenceFragment : PreferenceFragmentCompat() {
 
@@ -94,12 +95,20 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat() {
 
     protected fun applySystemBarInsets(target: View) {
         ViewCompat.setOnApplyWindowInsetsListener(target) { v, insets ->
-            val systemBarsInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(
-                systemBarsInsets.left, 0, systemBarsInsets.right, systemBarsInsets.bottom
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
+            // Rows stay readable on tablets and in landscape: a column in the middle.
+            val config = resources.configuration
+            val density = resources.displayMetrics.density
+            val side = ((config.screenWidthDp - MAX_CONTENT_WIDTH_DP) / 2 * density).toInt()
+            v.setPadding(max(bars.left, side), 0, max(bars.right, side), bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
+    }
+
+    private companion object {
+        const val MAX_CONTENT_WIDTH_DP = 640
     }
 
     override fun onDestroyView() {

@@ -131,8 +131,6 @@
 
     <string name="assistant_selector_title">Select assistant</string>
     <!--search-->
-    <string name="selector_search_hint">Search assistants</string>
-    <string name="selector_search_empty">No assistants found</string>
     <string name="selector_empty">Nothing here yet. Turn on Picker for an assistant in Settings, Assistants.</string>
     <string name="selector_pin">Pin %1$s</string>
     <string name="selector_unpin">Unpin %1$s</string>
@@ -180,6 +178,9 @@
     <string name="assistants_chip_widget">Widget</string>
     <string name="assistants_chip_picker">Picker</string>
     <string name="assistants_move">Move %1$s</string>
+    <string name="assistants_move_up">Move up</string>
+    <string name="assistants_move_down">Move down</string>
+    <string name="assistants_none_installed">None of the supported apps is installed</string>
     <string name="assistants_show_on_widget">Show %1$s on the widget</string>
     <string name="assistants_pin_in_picker">Pin %1$s in the picker</string>
     <string name="selector_show_grid">Show as grid</string>

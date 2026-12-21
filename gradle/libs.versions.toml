@@ -10,6 +10,7 @@ navigation = "2.10.2"
 transition = "1.7.2"
 splashScreen = "1.2.0"
 material = "1.14.0"
+junit = "4.13.2"
 
 [libraries]
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlinReflect"}
@@ -21,6 +22,7 @@ androidx-navigation = { group = "androidx.navigation", name = "navigation-fragme
 androidx-transition = { module = "androidx.transition:transition", version.ref = "transition" }
 androidx-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashScreen" }
 google-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

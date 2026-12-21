@@ -28,7 +28,7 @@ object Constants {
     // Preferences keys: footer
 
     const val FOOTER_PREF_KEY = "footer"
-    const val SOURCE_CODE_URL = "https://github.com/wimvdon/assistant"
+    const val SOURCE_CODE_URL = "https://github.com/wim-to/assistant"
 
     // Entries on the main screen; each one navigates to its sub-screen.
 
@@ -57,10 +57,6 @@ object Constants {
     const val WIDGET_ASSISTANTS_KEY = "widget_assistants"
     const val WIDGET_SHORTCUTS_KEY = "widget_shortcuts"
     const val ASSISTANT_ORDER_KEY = "assistant_order"
-    const val CAT_RECENTLY_USED_ASSISTANTS_KEY = "recently_used_assistants"
-
-    /** Persistence key for the reorder tip dismissal state. */
-    const val REORDER_TIP_DISMISSED_KEY = "reorder_tip_dismissed"
 
 
 
@@ -78,8 +74,9 @@ object Constants {
 
     // SharedPreferences
 
-    const val IS_ASSIST_SETUP_DONE = "is_assist_setup_done"
-
     const val PREFS_NAME = "assistant_selector_prefs"
-    const val MAIN_IS_TOP_CARD_KEY = "main_is_top_card"
+
+    /** Device-only state, left out of the backup. */
+    const val DEVICE_PREFS_NAME = "device_state"
+    const val INSTALLED_ASSISTANTS_KEY = "installed_assistants"
 }

@@ -119,8 +119,6 @@
 
     <string name="assistant_selector_title">Asistan seç</string>
     <!--search-->
-    <string name="selector_search_hint">Asistanları ara</string>
-    <string name="selector_search_empty">Asistan bulunamadı</string>
     <string name="selector_empty">Burada henüz bir şey yok. Ayarlar, Asistanlar bölümünde bir asistan için Seçici\'yi açın.</string>
     <string name="selector_pin">%1$s sabitle</string>
     <string name="selector_unpin">%1$s sabitlemesini kaldır</string>
@@ -170,6 +168,9 @@
     <string name="assistants_chip_widget">Widget</string>
     <string name="assistants_chip_picker">Seçici</string>
     <string name="assistants_move">%1$s öğesini taşı</string>
+    <string name="assistants_move_up">Yukarı taşı</string>
+    <string name="assistants_move_down">Aşağı taşı</string>
+    <string name="assistants_none_installed">Desteklenen uygulamaların hiçbiri yüklü değil</string>
     <string name="assistants_show_on_widget">%1$s öğesini widget\'ta göster</string>
     <string name="assistants_pin_in_picker">%1$s öğesini seçicide sabitle</string>
     <string name="selector_show_grid">Izgara olarak göster</string>

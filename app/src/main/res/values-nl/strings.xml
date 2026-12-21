@@ -81,8 +81,6 @@
     <string name="digital_assistant_setup_message">Kies in de instellingen <b>Assistant</b> als standaard-app voor digitale assistent. Dan open je de gekozen assistent snel met gebaren, knoppen en meer.</string>
     <string name="digital_assistant_setup_button">Als standaard instellen</string>
     <string name="assistant_selector_title">Assistent kiezen</string>
-    <string name="selector_search_hint">Assistenten zoeken</string>
-    <string name="selector_search_empty">Geen assistenten gevonden</string>
     <string name="selector_empty">Hier staat nog niets. Zet Kiezer aan voor een assistent in Instellingen, Assistenten.</string>
     <string name="selector_pin">%1$s vastzetten</string>
     <string name="selector_unpin">%1$s losmaken</string>
@@ -113,6 +111,9 @@
     <string name="assistants_chip_widget">Widget</string>
     <string name="assistants_chip_picker">Kiezer</string>
     <string name="assistants_move">%1$s verplaatsen</string>
+    <string name="assistants_move_up">Omhoog</string>
+    <string name="assistants_move_down">Omlaag</string>
+    <string name="assistants_none_installed">Geen van de ondersteunde apps is geïnstalleerd</string>
     <string name="assistants_show_on_widget">%1$s op de widget tonen</string>
     <string name="assistants_pin_in_picker">%1$s vastzetten in de kiezer</string>
     <string name="selector_show_grid">Als raster tonen</string>

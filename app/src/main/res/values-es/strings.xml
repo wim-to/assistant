@@ -78,8 +78,6 @@
     <string name="digital_assistant_setup_message">En los ajustes, elige <b>Assistant</b> como app de asistente digital predeterminada para abrir rápido el asistente elegido con gestos, botones y más.</string>
     <string name="digital_assistant_setup_button">Establecer</string>
     <string name="assistant_selector_title">Elegir asistente</string>
-    <string name="selector_search_hint">Buscar asistentes</string>
-    <string name="selector_search_empty">No se han encontrado asistentes</string>
     <string name="selector_empty">Aún no hay nada. Activa Selector para un asistente en Ajustes, Asistentes.</string>
     <string name="selector_pin">Fijar %1$s</string>
     <string name="selector_unpin">Dejar de fijar %1$s</string>
@@ -110,6 +108,9 @@
     <string name="assistants_chip_widget">Widget</string>
     <string name="assistants_chip_picker">Selector</string>
     <string name="assistants_move">Mover %1$s</string>
+    <string name="assistants_move_up">Subir</string>
+    <string name="assistants_move_down">Bajar</string>
+    <string name="assistants_none_installed">No hay ninguna de las apps compatibles instalada</string>
     <string name="assistants_show_on_widget">Mostrar %1$s en el widget</string>
     <string name="assistants_pin_in_picker">Fijar %1$s en el selector</string>
     <string name="selector_show_grid">Ver como cuadrícula</string>

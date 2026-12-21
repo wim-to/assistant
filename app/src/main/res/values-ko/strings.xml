@@ -119,8 +119,6 @@
 
     <string name="assistant_selector_title">어시스턴트 선택</string>
     <!--search-->
-    <string name="selector_search_hint">어시스턴트 검색</string>
-    <string name="selector_search_empty">어시스턴트를 찾을 수 없습니다</string>
     <string name="selector_empty">아직 아무것도 없어요. 설정의 어시스턴트에서 선택기를 켜세요.</string>
     <string name="selector_pin">%1$s 고정</string>
     <string name="selector_unpin">%1$s 고정 해제</string>
@@ -170,6 +168,9 @@
     <string name="assistants_chip_widget">위젯</string>
     <string name="assistants_chip_picker">선택기</string>
     <string name="assistants_move">%1$s 이동</string>
+    <string name="assistants_move_up">위로 이동</string>
+    <string name="assistants_move_down">아래로 이동</string>
+    <string name="assistants_none_installed">지원되는 앱이 설치되어 있지 않아요</string>
     <string name="assistants_show_on_widget">위젯에 %1$s 표시</string>
     <string name="assistants_pin_in_picker">선택기에 %1$s 고정</string>
     <string name="selector_show_grid">격자로 보기</string>

@@ -17,12 +17,15 @@ import com.wstxda.switchai.service.AssistantService
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.AssistantsMap
 import com.wstxda.switchai.utils.Constants
+import com.wstxda.switchai.widget.utils.AssistantWidgetUpdater
 import com.wstxda.switchai.widget.utils.WidgetAssistants
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
-class ShortcutManager(private val context: Context) {
+class ShortcutManager private constructor(private val context: Context) {
     private val resources by lazy { AssistantResourcesManager(context) }
 
-    fun updateDynamicShortcuts() {
+    private fun updateDynamicShortcuts() {
         if (ShortcutManagerCompat.isRateLimitingActive(context)) {
             return
         }
@@ -38,7 +41,7 @@ class ShortcutManager(private val context: Context) {
             target = AssistantSelectorActivity::class.java,
             rank = 0,
         )
-        val assistants = WidgetAssistants.launcherShortcuts(context).mapIndexed { index, key ->
+        val assistants = WidgetAssistants.load(context).launcherShortcuts.take((max - 1).coerceAtLeast(0)).mapIndexed { index, key ->
             createShortcut(
                 id = ASSISTANT_PREFIX + key,
                 label = resources.getAssistantMode(key) ?: resources.getAssistantName(key),
@@ -49,7 +52,7 @@ class ShortcutManager(private val context: Context) {
                 rank = index + 1,
             )
         }
-        val shortcuts = (listOf(selector) + assistants).filterNotNull().take(max)
+        val shortcuts = (listOf(selector) + assistants).filterNotNull()
         runCatching { ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts) }
         disableRetired()
     }
@@ -71,9 +74,26 @@ class ShortcutManager(private val context: Context) {
         }
     }
 
-    private companion object {
-        const val SELECTOR_ID = "assistant_selector_shortcut"
-        const val ASSISTANT_PREFIX = "assistant_"
+    companion object {
+        private const val SELECTOR_ID = "assistant_selector_shortcut"
+        private const val ASSISTANT_PREFIX = "assistant_"
+
+        private val worker = Executors.newSingleThreadExecutor()
+        private val waiting = AtomicBoolean()
+
+        /**
+         * Updates the shortcuts, and the widgets when an app came or went, in the background.
+         * Requests made before it starts share one update.
+         */
+        fun requestUpdate(context: Context) {
+            val app = context.applicationContext
+            if (!waiting.compareAndSet(false, true)) return
+            worker.execute {
+                waiting.set(false)
+                runCatching { ShortcutManager(app).updateDynamicShortcuts() }
+                runCatching { AssistantWidgetUpdater.updateIfAppsChanged(app) }
+            }
+        }
     }
 
     private fun createShortcut(

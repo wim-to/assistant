@@ -13,6 +13,7 @@ import android.widget.RemoteViews
 import androidx.core.net.toUri
 import com.wstxda.switchai.R
 import com.wstxda.switchai.activity.AssistantSelectorActivity
+import com.wstxda.switchai.logic.AssistantSelection
 import com.wstxda.switchai.service.AssistantService
 import com.wstxda.switchai.ui.utils.AssistantResourcesManager
 import com.wstxda.switchai.utils.AssistantsMap
@@ -44,13 +45,14 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int,
     ) {
         val resources = AssistantResourcesManager(context)
+        val selection = WidgetAssistants.load(context)
         val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // Let the launcher pick the layout for the size the widget really has, in either
             // orientation. It takes the closest size that fits, and since these sizes form a
             // grid, that is the one with the most columns and rows the widget has room for.
             RemoteViews(SIZES.associate { (width, height) ->
                 SizeF(width, height) to buildViews(
-                    context, appWidgetManager, appWidgetId, Layout.forSize(width, height), resources
+                    context, appWidgetManager, appWidgetId, Layout.forSize(width, height), resources, selection
                 )
             })
         } else {
@@ -63,7 +65,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             } else {
                 Layout.forSize(width.toFloat(), height.toFloat())
             }
-            buildViews(context, appWidgetManager, appWidgetId, layout, resources)
+            buildViews(context, appWidgetManager, appWidgetId, layout, resources, selection)
         }
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
@@ -75,6 +77,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         AppWidgetManager.INVALID_APPWIDGET_ID,
         Layout.forSize(WIDE, if (tall) TALL_ROW else 0f),
         AssistantResourcesManager(context),
+        WidgetAssistants.load(context),
     )
 
     private fun buildViews(
@@ -83,10 +86,11 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         appWidgetId: Int,
         layout: Layout,
         resources: AssistantResourcesManager,
+        selection: AssistantSelection,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, layout.resId)
 
-        val default = WidgetAssistants.defaultAssistant(context)
+        val default = selection.main
         val defaultName = resources.getAssistantName(default)
         views.setImageViewResource(R.id.button_assistant_icon, resources.getAssistantIcon(default))
         views.setTextViewText(R.id.button_assistant_title, defaultName)
@@ -99,7 +103,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         )
         views.setOnClickPendingIntent(R.id.button_more, pickerPendingIntent(context, appWidgetId))
 
-        val modes = foldedModes(context, default, resources).take(layout.maxModes)
+        val modes = selection.foldedModes.filter { resources.getModeBadge(it) != null }.take(layout.maxModes)
         setupModeButtons(context, appWidgetId, views, layout, resources, modes)
         if (layout.kind == Kind.ROW) {
             val showTitle = layout.rowTitle && modes.size <= 1
@@ -126,8 +130,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                 layout.slots
             }
             setupSlots(
-                context, appWidgetId, views, layout, shown, resources,
-                WidgetAssistants.shortcuts(context, layout.maxModes),
+                context, appWidgetId, views, layout, shown, resources, selection,
             )
         }
         return views
@@ -155,8 +158,10 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         layout: Layout,
         shown: List<Int>,
         resources: AssistantResourcesManager,
-        pinned: List<String>,
+        selection: AssistantSelection,
     ) {
+        val pinned = selection.smallButtons(layout.maxModes)
+        val visible = pinned.take(shown.size) + selection.main
         views.setViewVisibility(R.id.slot_row, if (shown.isEmpty()) View.GONE else View.VISIBLE)
 
         SLOT_IDS.take(layout.slotsInLayout).forEachIndexed { index, slot ->
@@ -169,9 +174,15 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
                 key != null -> {
                     val name = resources.getAssistantFullName(key)
                     views.setViewVisibility(slotId, View.VISIBLE)
-                    views.setImageViewResource(iconId, resources.getAssistantIcon(key))
-                    // The app's name, and in small type under it the mode or where it opens.
-                    views.setTextViewText(labelId, resources.getAssistantName(key))
+                    // The app's name, and in small type under it the mode or where it opens. Without
+                    // room for that line, a mode next to its own app shows its mode instead.
+                    val asMode = !layout.subtitles && selection.needsMode(key, visible)
+                    val glyph = resources.getModeBadge(key).takeIf { asMode && layout.kind == Kind.ROW }
+                    views.setImageViewResource(iconId, glyph ?: resources.getAssistantIcon(key))
+                    views.setTextViewText(
+                        labelId,
+                        resources.getAssistantMode(key).takeIf { asMode } ?: resources.getAssistantName(key),
+                    )
                     setSubtitle(
                         views, subtitleId,
                         resources.getAssistantSubtitle(key).takeIf { layout.subtitles },
@@ -201,12 +212,6 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
             }
         }
     }
-
-    /** Modes of the main assistant chosen for the widget, shown on its main button. */
-    private fun foldedModes(
-        context: Context, default: String, resources: AssistantResourcesManager,
-    ): List<String> = WidgetAssistants.foldedModes(default, WidgetAssistants.onWidget(context))
-        .filter { resources.getModeBadge(it) != null }
 
     private fun setupModeButtons(
         context: Context,
@@ -279,7 +284,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
     ) {
         val serviceIntent = Intent(context, WidgetAssistantListService::class.java).apply {
             putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
-            // Modes that don't fit on the main button show in the grid (see WidgetAssistants.shortcuts).
+            // Modes that don't fit on the main button show in the grid (see AssistantSelection.smallButtons).
             putExtra(WidgetAssistantList.EXTRA_MAX_MODES, maxModes)
             data = toUri(Intent.URI_INTENT_SCHEME).toUri()
         }
@@ -339,7 +344,7 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         val shape: Shape,
         val slots: List<Int> = emptyList(),
         val slotsInLayout: Int = 0,
-        val maxModes: Int = WidgetAssistants.MAX_FOLDED_MODES,
+        val maxModes: Int = AssistantSelection.MAX_FOLDED_MODES,
         val rowTitle: Boolean = false,
         /** A row's usual width on a Pixel (dp), to work out how many pins fit beside the button. */
         val rowWidth: Float = 0f,
@@ -349,14 +354,14 @@ class AssistantMaterialWidgetProvider : AppWidgetProvider() {
         /** 1 column: the main assistant alone. */
         TINY(R.layout.widget_assistants_tiny, Kind.TINY, Shape.BLOCK, maxModes = 0),
 
-        /** 2×1: the split pill as icons and the picker. */
+        /** 2×1: the main button and the picker; no room for a mode beside them. */
         ROW_NARROW_SHORT(
             R.layout.widget_assistants_row_short, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1, rowWidth = 141f,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 0, rowWidth = 141f,
         ),
         ROW_NARROW(
             R.layout.widget_assistants_row, Kind.ROW, Shape.PILL,
-            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 1, rowWidth = 141f,
+            slots = listOf(0, 1, 2), slotsInLayout = 3, maxModes = 0, rowWidth = 141f,
         ),
 
         /** 3×1: the split pill as icons, then as many pins as keep their gaps. */

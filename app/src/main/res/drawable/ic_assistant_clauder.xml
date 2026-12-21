@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Clauder's own icon (wimvdon/clauder, ic_launcher_monochrome): a ring of six segments, four
+<!-- Clauder's own icon (wim-to/clauder, ic_launcher_monochrome): a ring of six segments, four
      done and two half transparent, around a check. Cropped from its 108 canvas to 54. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

@@ -1,3 +1,20 @@
+# Round 2, 2026-12-22
+
+| Severity | Found | Fixed | Open | Won't fix |
+| --- | --- | --- | --- | --- |
+| Critical | 0 | 0 | 0 | 0 |
+| High | 2 | 2 | 0 | 0 |
+| Medium | 14 | 14 | 0 | 0 |
+| Low | 8 | 4 | 2 | 2 |
+
+The findings and what was verified as sound are in `findings.md`, the gate numbers in `baseline.md`.
+
+Residual risks: nothing was run on a phone, so whether each of the 50 or so assistants still opens on
+the intended screen is not verified; if one doesn't, its main screen opens instead. Dependencies were
+not checked against the OSV database.
+
+# Round 1, 2026-12-04
+
 Full audit of Assistant, 2026-12-04. Areas: functional bugs, visual bugs, architecture, account and data security.
 
 # Counts

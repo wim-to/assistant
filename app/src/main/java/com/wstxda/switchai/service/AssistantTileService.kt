@@ -29,7 +29,7 @@ class AssistantTileService : BaseTileService(), SharedPreferences.OnSharedPrefer
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         if (!isListening) return
         when (key) {
-            Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, Constants.IS_ASSIST_SETUP_DONE, null -> updateTile()
+            Constants.DIGITAL_ASSISTANT_SELECT_PREF_KEY, null -> updateTile()
         }
     }
 

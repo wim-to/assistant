@@ -1,4 +1,44 @@
-# Findings: assistant
+# Round 2, 2026-12-22
+
+Replaces the statuses in round 1 below. Checked with unit tests and with screens rendered from the real layouts (light, dark, right-to-left, large text, landscape, tablet); not on a phone or emulator.
+
+| id | area | title | severity | status | where |
+| --- | --- | --- | --- | --- | --- |
+| B-1 | Data | Turning something on or off in the picker also changed a widget that had never been arranged | High | FIXED | AssistantSelection.togglePicker |
+| B-2 | Data | Uninstalled apps kept their place on the widget and in the app icon's menu; tapping them opened the store | High | FIXED | AssistantSelection, AppRemovedReceiver |
+| B-3 | Data | First use: picker, widget and Assistants screen each fell back to a different list, with ChatGPT as main button even when not installed | Medium | FIXED | AssistantSelection |
+| B-4 | Launching | A renamed or closed screen in an assistant app led to the store although the app is installed (was A-1) | Medium | FIXED | AssistantLauncher, InstinctAssistant |
+| B-5 | Picker | Two loads at once could show an old list (was A-3); the picker also listened to the wrong settings | Medium | FIXED | AssistantSelectorViewModel |
+| B-6 | Data | Settings were lost on a new phone: backup was off | Medium | FIXED | AndroidManifest.xml, res/xml |
+| B-7 | Setup | "Set as digital assistant" trusted that the button had been tapped before Android 13 (was A-2) | Low | FIXED | DigitalAssistantChecker |
+| B-8 | Tasks | Opening an assistant or the picker could bring the settings left open in the background to the front | Medium | FIXED | AndroidManifest.xml taskAffinity |
+| B-9 | Performance | Shortcut icons were drawn on the main thread at every start, for entries no launcher shows | Low | FIXED | ShortcutManager |
+| B-10 | Privacy | The app could see every app on the phone (QUERY_ALL_PACKAGES) | Medium | FIXED | AndroidManifest.xml queries |
+| B-11 | Widget | A replaced main button could leave the widget without its old app | Low | FIXED | AssistantSelection.arrangeCards |
+| B-12 | Security | Any app can ask AssistantService to open one of the supported assistants (was A-4) | Low | WON'T FIX: same as opening that app itself | AndroidManifest.xml |
+| B-13 | Security | Debug build exports two preview screens (was A-5) | Low | WON'T FIX: not in releases | src/debug |
+| V-1 | Widget | An app and its mode looked identical on sizes without room for the mode's name | Medium | FIXED | AssistantMaterialWidgetProvider |
+| V-2 | Widget | 2×1: buttons did not fit beside the split button | Medium | FIXED | AssistantMaterialWidgetProvider |
+| V-3 | Widget, picker | Right-to-left languages: split buttons rounded on the wrong side, grid cards unevenly spaced | Medium | FIXED | drawable-ldrtl, AssistantSelectorBottomSheet |
+| V-4 | Picker | Landscape showed little more than the title | Medium | FIXED | AssistantSelectorBottomSheet |
+| V-5 | Picker | Large text broke names in the grid | Medium | FIXED | AssistantSelectorBottomSheet |
+| V-6 | Picker | An empty picker explained what to do but had no button for it | Medium | FIXED | dialog_assistant_selector.xml |
+| V-7 | Assistants screen | Blank when no supported app is installed | Medium | FIXED | AssistantCardsEditor |
+| V-8 | Accessibility | Cards could only be reordered by dragging; the main button's state was not announced | Medium | FIXED | AssistantCardsEditor |
+| V-9 | Settings | Stretched over the full width of tablets, and under the camera cutout in landscape | Low | FIXED | BasePreferenceFragment |
+| V-10 | Widget | Largest text size: long names on the widget are cut off with an ellipsis | Low | OPEN: the button still shows the icon | widget layouts |
+| V-11 | Code | Unused picker code and resources from the original project (pins, tip, categories) | Low | OPEN: no effect for users | AssistantSelectorAdapter, res |
+
+## Verified sound
+
+- **Accounts, sync, leaks**: there are none to leak between. The app has no sign-in, server, token or
+  internet permission; everything it stores is the two settings files and `device_state`.
+- Stored lists are written in one go per file; unknown or removed entries are ignored when read, and
+  older formats (unordered set, separate widget list) still load.
+- PendingIntents are immutable, except the widget list's template, which names its own screen.
+- No secrets in the full git history (gitleaks).
+
+# Round 1, 2026-12-04
 
 | id | area | title | severity | status | file:line |
 | --- | --- | --- | --- | --- | --- |

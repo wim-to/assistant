@@ -1,13 +1,10 @@
 package com.wstxda.switchai.ui.component
 
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import androidx.fragment.app.FragmentManager
-import androidx.preference.PreferenceFragmentCompat
 import com.wstxda.switchai.R
 import com.wstxda.switchai.databinding.DialogAssistantSetupBinding
-import com.wstxda.switchai.preference.DigitalAssistantPreference
 import com.wstxda.switchai.utils.Constants
 
 class DigitalAssistantSetupDialog : BaseDialog<DialogAssistantSetupBinding>() {
@@ -40,11 +37,6 @@ class DigitalAssistantSetupDialog : BaseDialog<DialogAssistantSetupBinding>() {
     }
 
     private fun onPositiveClicked() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            (parentFragment as? PreferenceFragmentCompat)?.let {
-                DigitalAssistantPreference(it).setDigitalAssistSetupStatus(true)
-            }
-        }
         // The host opens the settings: its launcher survives a rotation, a reference kept here doesn't.
         parentFragmentManager.setFragmentResult(REQUEST_OPEN_SETTINGS, Bundle.EMPTY)
         dismiss()
